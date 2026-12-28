@@ -13,6 +13,7 @@ import { CreatorApp } from './components/creator/CreatorApp';
 import { OnboardingTutorial } from './components/tutorial/OnboardingTutorial';
 import { P2pBackgroundSeeder } from './lib/p2p/p2pSwarmClient';
 import { registerAndroidLifecycleHandlers } from './lib/android/capacitorBridge';
+import { attachPushDeepLinkListeners } from './lib/pushNotifications';
 
 type TellTvTab = 'live' | 'turnos' | 'profile';
 type PublicFlow = 'welcome' | 'auth' | 'app';
@@ -41,15 +42,33 @@ function TellTvShell() {
     }
     return 'live';
   });
+  const [uploadTargetReservationId, setUploadTargetReservationId] = useState<string | null>(() => {
+    const params = new URLSearchParams(window.location.search);
+    const upload = params.get('upload');
+    return upload && upload.trim() ? upload.trim() : null;
+  });
   const [visitorUid, setVisitorUid] = useState<string | null>(null);
   const [authGateBypassed, setAuthGateBypassed] = useState(false);
   const [splashDoneOnce, setSplashDoneOnce] = useState(false);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    if (params.has('tab') || params.has('checkout')) {
+    if (params.has('tab') || params.has('checkout') || params.has('upload')) {
       window.history.replaceState({}, '', window.location.pathname || '/');
     }
+  }, []);
+
+  useEffect(() => {
+    return attachPushDeepLinkListeners((reservationId) => {
+      if (reservationId) {
+        setUploadTargetReservationId(reservationId);
+      }
+      setActiveTab('turnos');
+      if (window.location.pathname.startsWith('/creator')) {
+        window.history.pushState({}, '', '/');
+        setRoutePath('/');
+      }
+    });
   }, []);
 
   useEffect(() => {
@@ -309,7 +328,11 @@ function TellTvShell() {
           />
         )}
         {activeTab === 'turnos' && (
-          <TurnosView onRequireLogin={openRequireLogin} />
+          <TurnosView
+            onRequireLogin={openRequireLogin}
+            uploadTargetReservationId={uploadTargetReservationId}
+            onConsumeUploadTarget={() => setUploadTargetReservationId(null)}
+          />
         )}
         {activeTab === 'profile' && (
           <div className="space-y-2">

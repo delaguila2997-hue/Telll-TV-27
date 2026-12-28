@@ -1086,6 +1086,45 @@ export async function ackUploadQueueNotification(reservationId?: string) {
   );
 }
 
+export async function fetchFcmPushStatus() {
+  return apiRequest<{
+    ok: boolean;
+    notificationsEnabled: boolean;
+    registeredDevicesCount: number;
+    platforms: Array<'web' | 'android' | 'ios'>;
+    serverConfigured: boolean;
+  }>('/api/push/fcm-status', {
+    requireAuth: true,
+  });
+}
+
+export async function registerFcmPushToken(params: {
+  token: string;
+  platform: 'web' | 'android' | 'ios';
+}) {
+  return apiRequest<{
+    ok: boolean;
+    registeredDevicesCount: number;
+    serverConfigured: boolean;
+  }>('/api/push/fcm-token', {
+    method: 'POST',
+    requireAuth: true,
+    body: JSON.stringify(params),
+  });
+}
+
+export async function unregisterFcmPushToken(params: { token?: string; all?: boolean }) {
+  return apiRequest<{
+    ok: boolean;
+    removed: number;
+    registeredDevicesCount: number;
+  }>('/api/push/fcm-token', {
+    method: 'DELETE',
+    requireAuth: true,
+    body: JSON.stringify(params),
+  });
+}
+
 
 export async function toggleVideoLike(videoId: string) {
   return apiRequest<{

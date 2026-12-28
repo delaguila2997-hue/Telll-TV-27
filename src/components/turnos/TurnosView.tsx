@@ -19,6 +19,12 @@ import {
   fetchUploadQueueStatus,
   setUploadQueueNotificationPreference,
 } from '../../lib/api';
+import {
+  enableAndRegisterFcmPush,
+  refreshFcmTokenIfEnabled,
+  unregisterFcmPush,
+  type FcmPushRegistrationStatus,
+} from '../../lib/pushNotifications';
 import { resolveApiUrl } from '../../lib/runtimeConfig';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
@@ -80,6 +86,8 @@ interface TodayScheduleResponse {
 
 interface TurnosViewProps {
   onRequireLogin: () => void;
+  uploadTargetReservationId?: string | null;
+  onConsumeUploadTarget?: () => void;
 }
 
 const SLOT_RANGE_BOUNDS = [
@@ -171,7 +179,7 @@ async function showTurnReadySystemNotification(params: {
       body: params.body,
       tag,
       reservationId: params.reservationId,
-      url: '/',
+      url: `/?tab=turnos&upload=${encodeURIComponent(params.reservationId)}`,
     });
     return;
   }
@@ -193,7 +201,11 @@ async function showTurnReadySystemNotification(params: {
   }
 }
 
-export function TurnosView({ onRequireLogin }: TurnosViewProps) {
+export function TurnosView({
+  onRequireLogin,
+  uploadTargetReservationId,
+  onConsumeUploadTarget,
+}: TurnosViewProps) {
   const { firebaseUser, publicProfile, isAdmin } = useAuth();
   const { lang, t } = useLanguage();
   const [clock, setClock] = useState<BroadcastClockState | null>(null);
@@ -203,6 +215,7 @@ export function TurnosView({ onRequireLogin }: TurnosViewProps) {
   const [myVideos, setMyVideos] = useState<VideoItem[]>([]);
   const [uploadQueue, setUploadQueue] = useState<UploadQueueSnapshot | null>(null);
   const [notifUpdating, setNotifUpdating] = useState(false);
+  const [pushStatus, setPushStatus] = useState<FcmPushRegistrationStatus | null>(null);
   const [browserNotifPermission, setBrowserNotifPermission] = useState<NotificationPermission | 'unsupported'>(() =>
     typeof window !== 'undefined' && 'Notification' in window ? Notification.permission : 'unsupported',
   );
@@ -334,24 +347,41 @@ export function TurnosView({ onRequireLogin }: TurnosViewProps) {
     void loadData();
   }, [loadData]);
 
-  // Register SW lazily when user has notifications enabled
+  // Register SW & refresh FCM device token silently when user has notifications enabled
   useEffect(() => {
     if (!firebaseUser || !uploadQueue?.notificationsEnabled || swRegisteredRef.current) return;
     swRegisteredRef.current = true;
     void ensureTellTvServiceWorker();
+    void refreshFcmTokenIfEnabled().then((res) => {
+      if (res) {
+        setPushStatus(res.status);
+        if (typeof window !== 'undefined' && 'Notification' in window) {
+          setBrowserNotifPermission(Notification.permission);
+        }
+      }
+    });
   }, [firebaseUser, uploadQueue?.notificationsEnabled]);
 
-  // Listen to SW notification clicks
+  // Listen to SW notification clicks & foreground FCM messages
   useEffect(() => {
-    if (typeof window === 'undefined' || !('serviceWorker' in navigator)) return;
+    if (typeof window === 'undefined') return;
     const onSwMessage = (event: MessageEvent) => {
       if (event.data?.type === 'TELLTV_NOTIFICATION_CLICKED') {
         void loadData();
       }
     };
-    navigator.serviceWorker.addEventListener('message', onSwMessage);
+    const onForegroundPush = () => {
+      void loadData();
+    };
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.addEventListener('message', onSwMessage);
+    }
+    window.addEventListener('telltv:push-received', onForegroundPush);
     return () => {
-      navigator.serviceWorker.removeEventListener('message', onSwMessage);
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.removeEventListener('message', onSwMessage);
+      }
+      window.removeEventListener('telltv:push-received', onForegroundPush);
     };
   }, [loadData]);
 
@@ -517,14 +547,15 @@ export function TurnosView({ onRequireLogin }: TurnosViewProps) {
       const nextEnabled = !(uploadQueue?.notificationsEnabled ?? false);
       if (nextEnabled) {
         await ensureTellTvServiceWorker();
+        const pushRes = await enableAndRegisterFcmPush();
+        setPushStatus(pushRes.status);
         if (typeof window !== 'undefined' && 'Notification' in window) {
-          if (Notification.permission === 'default') {
-            const perm = await Notification.requestPermission();
-            setBrowserNotifPermission(perm);
-          } else {
-            setBrowserNotifPermission(Notification.permission);
-          }
+          setBrowserNotifPermission(Notification.permission);
         }
+        swRegisteredRef.current = true;
+      } else {
+        await unregisterFcmPush().catch(() => {});
+        setPushStatus(null);
       }
       const prefRes = await setUploadQueueNotificationPreference(nextEnabled);
       setUploadQueue((prev) =>
@@ -581,6 +612,33 @@ export function TurnosView({ onRequireLogin }: TurnosViewProps) {
       .catch(() => {});
     setUploadTarget(reservation);
   };
+
+  useEffect(() => {
+    if (!uploadTargetReservationId || loading) return;
+    const match = myReservations.find((r) => r.reservationId === uploadTargetReservationId);
+    if (!match) {
+      return;
+    }
+    const queueItem = queueByReservationId.get(match.reservationId);
+    if (queueItem?.status === 'WAITING') {
+      setFeedback({
+        type: 'err',
+        text: `${t.turnos.waitingNote} (#${queueItem.queuePosition ?? 1})`,
+      });
+    } else if (match.status === 'reserved_pending_video') {
+      saveDispatchedGrantId(match.reservationId);
+      void ackUploadQueueNotification(match.reservationId).catch(() => {});
+      setUploadTarget(match);
+    }
+    onConsumeUploadTarget?.();
+  }, [
+    loading,
+    myReservations,
+    onConsumeUploadTarget,
+    queueByReservationId,
+    t.turnos.waitingNote,
+    uploadTargetReservationId,
+  ]);
 
   const handleReserveSlot = async (slot: AvailableSlotItem) => {
     setFeedback(null);
@@ -786,9 +844,17 @@ export function TurnosView({ onRequireLogin }: TurnosViewProps) {
         </div>
         {firebaseUser && (
           <p className="text-[11px] text-zinc-400">
-            {notificationsEnabled && browserNotifPermission === 'denied'
+            {notificationsEnabled && (pushStatus === 'denied' || browserNotifPermission === 'denied')
               ? t.turnos.bellPermissionDeniedHint
-              : t.turnos.bellOptionalHint}
+              : notificationsEnabled && pushStatus === 'missing_vapid'
+                ? t.turnos.bellPushMissingVapidHint
+                : notificationsEnabled && pushStatus === 'unsupported'
+                  ? t.turnos.bellPushUnsupportedHint
+                  : notificationsEnabled && pushStatus === 'error'
+                    ? t.turnos.bellPushErrorHint
+                    : notificationsEnabled && pushStatus === 'registered'
+                      ? t.turnos.bellPushReadyHint
+                      : t.turnos.bellOptionalHint}
           </p>
         )}
       </div>

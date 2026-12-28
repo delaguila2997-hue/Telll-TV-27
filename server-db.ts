@@ -1237,6 +1237,35 @@ export class TellTvDb {
         updated_at TEXT NOT NULL
       );
 
+      CREATE TABLE IF NOT EXISTS fcm_device_tokens (
+        token TEXT PRIMARY KEY,
+        uid TEXT NOT NULL,
+        platform TEXT NOT NULL DEFAULT 'web',
+        user_agent TEXT,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        last_seen_at TEXT NOT NULL
+      );
+      CREATE INDEX IF NOT EXISTS idx_fcm_device_tokens_uid
+        ON fcm_device_tokens(uid);
+
+      CREATE TABLE IF NOT EXISTS upload_fcm_push_deliveries (
+        reservation_id TEXT PRIMARY KEY,
+        uid TEXT NOT NULL,
+        cycle_id TEXT NOT NULL,
+        segment_number INTEGER NOT NULL,
+        status TEXT NOT NULL,
+        tokens_targeted INTEGER NOT NULL DEFAULT 0,
+        tokens_sent INTEGER NOT NULL DEFAULT 0,
+        tokens_failed INTEGER NOT NULL DEFAULT 0,
+        tokens_pruned INTEGER NOT NULL DEFAULT 0,
+        last_error TEXT,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+      CREATE INDEX IF NOT EXISTS idx_upload_fcm_push_deliveries_uid
+        ON upload_fcm_push_deliveries(uid);
+
       CREATE TABLE IF NOT EXISTS user_tutorial_state (
         uid TEXT PRIMARY KEY,
         tutorial_version INTEGER NOT NULL DEFAULT 0,
@@ -3923,6 +3952,7 @@ export class TellTvDb {
     this.db.prepare('DELETE FROM upload_job_states WHERE uid = ?').run(uid);
     this.db.prepare('DELETE FROM upload_queue_grants WHERE uid = ?').run(uid);
     this.db.prepare('DELETE FROM user_upload_preferences WHERE uid = ?').run(uid);
+    this.db.prepare('DELETE FROM fcm_device_tokens WHERE uid = ?').run(uid);
     this.db.prepare('DELETE FROM user_follows WHERE follower_id = ? OR target_user_id = ?').run(uid, uid);
     this.db.prepare('DELETE FROM video_likes WHERE liker_uid = ? OR owner_id = ?').run(uid, uid);
     this.db.prepare('DELETE FROM cycle_video_stats WHERE owner_id = ?').run(uid);
@@ -4633,6 +4663,197 @@ export class TellTvDb {
       )
       .run(uid, enabled ? 1 : 0, nowIso);
     return enabled;
+  }
+
+  public upsertFcmDeviceToken(params: {
+    uid: string;
+    token: string;
+    platform: 'web' | 'android' | 'ios';
+    userAgent?: string | null;
+  }): { token: string; uid: string; platform: 'web' | 'android' | 'ios'; updatedAt: string } {
+    const nowIso = new Date().toISOString();
+    const safePlatform: 'web' | 'android' | 'ios' =
+      params.platform === 'android' || params.platform === 'ios' ? params.platform : 'web';
+    const safeUa =
+      typeof params.userAgent === 'string' && params.userAgent.trim()
+        ? params.userAgent.trim().slice(0, 240)
+        : null;
+    this.db
+      .prepare(
+        `INSERT INTO fcm_device_tokens (token, uid, platform, user_agent, created_at, updated_at, last_seen_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT(token) DO UPDATE SET
+           uid = excluded.uid,
+           platform = excluded.platform,
+           user_agent = COALESCE(excluded.user_agent, fcm_device_tokens.user_agent),
+           updated_at = excluded.updated_at,
+           last_seen_at = excluded.last_seen_at`,
+      )
+      .run(params.token, params.uid, safePlatform, safeUa, nowIso, nowIso, nowIso);
+    return {
+      token: params.token,
+      uid: params.uid,
+      platform: safePlatform,
+      updatedAt: nowIso,
+    };
+  }
+
+  public deleteFcmDeviceToken(uid: string, token: string): number {
+    const res = this.db
+      .prepare('DELETE FROM fcm_device_tokens WHERE uid = ? AND token = ?')
+      .run(uid, token);
+    return Number(res.changes || 0);
+  }
+
+  public deleteFcmTokensByValues(tokens: string[]): number {
+    const unique = Array.from(new Set(tokens.filter((t) => typeof t === 'string' && t.length > 0)));
+    if (unique.length === 0) return 0;
+    let deleted = 0;
+    const stmt = this.db.prepare('DELETE FROM fcm_device_tokens WHERE token = ?');
+    this.transaction(() => {
+      for (const token of unique) {
+        const res = stmt.run(token);
+        deleted += Number(res.changes || 0);
+      }
+    });
+    return deleted;
+  }
+
+  public purgeFcmTokensForUser(uid: string): number {
+    const res = this.db.prepare('DELETE FROM fcm_device_tokens WHERE uid = ?').run(uid);
+    return Number(res.changes || 0);
+  }
+
+  public getFcmDeviceTokensByUid(uid: string): Array<{
+    token: string;
+    platform: 'web' | 'android' | 'ios';
+    updatedAt: string;
+  }> {
+    const rows = this.db
+      .prepare(
+        `SELECT token, platform, updated_at
+         FROM fcm_device_tokens
+         WHERE uid = ?
+         ORDER BY updated_at DESC
+         LIMIT 20`,
+      )
+      .all(uid) as Array<{ token: string; platform: string; updated_at: string }>;
+    return rows.map((r) => ({
+      token: r.token,
+      platform: r.platform === 'android' || r.platform === 'ios' ? r.platform : 'web',
+      updatedAt: r.updated_at,
+    }));
+  }
+
+  public countFcmDeviceTokensByUid(uid: string): number {
+    const row = this.db
+      .prepare('SELECT COUNT(*) AS cnt FROM fcm_device_tokens WHERE uid = ?')
+      .get(uid) as { cnt?: number } | undefined;
+    return Number(row?.cnt || 0);
+  }
+
+  public claimFcmPushDeliverySlot(params: {
+    reservationId: string;
+    uid: string;
+    cycleId: string;
+    segmentNumber: number;
+  }): boolean {
+    const nowIso = new Date().toISOString();
+    const res = this.db
+      .prepare(
+        `INSERT OR IGNORE INTO upload_fcm_push_deliveries
+         (reservation_id, uid, cycle_id, segment_number, status, created_at, updated_at)
+         VALUES (?, ?, ?, ?, 'pending', ?, ?)`,
+      )
+      .run(
+        params.reservationId,
+        params.uid,
+        params.cycleId,
+        params.segmentNumber,
+        nowIso,
+        nowIso,
+      );
+    return Number(res.changes || 0) > 0;
+  }
+
+  public updateFcmPushDeliveryResult(params: {
+    reservationId: string;
+    status:
+      | 'sent'
+      | 'skipped_disabled'
+      | 'skipped_no_tokens'
+      | 'skipped_unconfigured'
+      | 'failed';
+    tokensTargeted?: number;
+    tokensSent?: number;
+    tokensFailed?: number;
+    tokensPruned?: number;
+    lastError?: string | null;
+  }): void {
+    const nowIso = new Date().toISOString();
+    this.db
+      .prepare(
+        `UPDATE upload_fcm_push_deliveries
+         SET status = ?,
+             tokens_targeted = ?,
+             tokens_sent = ?,
+             tokens_failed = ?,
+             tokens_pruned = ?,
+             last_error = ?,
+             updated_at = ?
+         WHERE reservation_id = ?`,
+      )
+      .run(
+        params.status,
+        Number(params.tokensTargeted || 0),
+        Number(params.tokensSent || 0),
+        Number(params.tokensFailed || 0),
+        Number(params.tokensPruned || 0),
+        params.lastError ? String(params.lastError).slice(0, 400) : null,
+        nowIso,
+        params.reservationId,
+      );
+  }
+
+  public getFcmPushDeliveryByReservation(reservationId: string): {
+    reservationId: string;
+    uid: string;
+    status: string;
+    tokensTargeted: number;
+    tokensSent: number;
+    tokensFailed: number;
+    tokensPruned: number;
+    lastError: string | null;
+  } | null {
+    const row = this.db
+      .prepare(
+        `SELECT reservation_id, uid, status, tokens_targeted, tokens_sent, tokens_failed, tokens_pruned, last_error
+         FROM upload_fcm_push_deliveries
+         WHERE reservation_id = ?`,
+      )
+      .get(reservationId) as
+      | {
+          reservation_id: string;
+          uid: string;
+          status: string;
+          tokens_targeted: number;
+          tokens_sent: number;
+          tokens_failed: number;
+          tokens_pruned: number;
+          last_error: string | null;
+        }
+      | undefined;
+    if (!row) return null;
+    return {
+      reservationId: row.reservation_id,
+      uid: row.uid,
+      status: row.status,
+      tokensTargeted: Number(row.tokens_targeted || 0),
+      tokensSent: Number(row.tokens_sent || 0),
+      tokensFailed: Number(row.tokens_failed || 0),
+      tokensPruned: Number(row.tokens_pruned || 0),
+      lastError: row.last_error || null,
+    };
   }
 
   public acknowledgeUploadQueueNotifications(uid: string, reservationId?: string): number {

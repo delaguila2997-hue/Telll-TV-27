@@ -430,6 +430,10 @@ export interface TranslationDictionary {
     bellDisabledBadge: string;
     bellOptionalHint: string;
     bellPermissionDeniedHint: string;
+    bellPushReadyHint: string;
+    bellPushMissingVapidHint: string;
+    bellPushUnsupportedHint: string;
+    bellPushErrorHint: string;
     turnReadyTitle: string;
     turnReadyBody: string;
     dismissAlertBtn: string;
@@ -953,8 +957,8 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     },
     broadcast: {
       cycleTransitionBadge: 'CYCLE TRANSITION',
-      dailyCloseTitle: 'Daily schedule closing window',
-      dailyCloseDesc: 'The synchronized broadcast schedule resumes at 12:03 PM.',
+      dailyCloseTitle: 'Programming will resume in 3 min',
+      dailyCloseDesc: 'Tell TV will be back on air shortly.',
       videoLoadInterrupted: 'Playback interrupted while loading this slot video.',
       retrySignal: 'Retry signal',
       contentCompletedWaiting: 'CONTENT FINISHED · WAITING FOR NEXT SLOT',
@@ -1092,6 +1096,14 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         'Optional: turn on alerts to be notified when your turn is enabled.',
       bellPermissionDeniedHint:
         'Alerts are blocked on your device, but your waiting position updates here.',
+      bellPushReadyHint:
+        'Push alerts active: you will receive a notification when your turn unlocks.',
+      bellPushMissingVapidHint:
+        'Alerts enabled in-app. Background Web Push requires the Firebase VAPID key to be configured.',
+      bellPushUnsupportedHint:
+        'Alerts enabled in-app. This browser does not support background push notifications.',
+      bellPushErrorHint:
+        'Alerts enabled in-app, but push registration could not finish. Try again later.',
       turnReadyTitle: 'You can now upload your video! Your turn is enabled.',
       turnReadyBody: 'You can now upload your video! Your turn is enabled.',
       dismissAlertBtn: 'Got it',
@@ -1627,8 +1639,8 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     },
     broadcast: {
       cycleTransitionBadge: 'TRANSICIÓN DE CICLO',
-      dailyCloseTitle: 'Cierre de programación diaria',
-      dailyCloseDesc: 'La nueva programación sincronizada comienza a las 12:03 p. m.',
+      dailyCloseTitle: 'La programación volverá a empezar en 3 min',
+      dailyCloseDesc: 'Tell TV volverá al aire en unos momentos.',
       videoLoadInterrupted: 'Interrupción al cargar el video de este turno.',
       retrySignal: 'Reintentar señal',
       contentCompletedWaiting: 'CONTENIDO COMPLETADO · ESPERANDO SIGUIENTE TURNO',
@@ -1766,6 +1778,14 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         'Opcional: activa la campanita para recibir un aviso cuando tu turno se habilite.',
       bellPermissionDeniedHint:
         'Los avisos están bloqueados en tu dispositivo, pero aquí verás tu posición en vivo.',
+      bellPushReadyHint:
+        'Avisos push activos: recibirás una notificación en tu dispositivo cuando tu turno se habilite.',
+      bellPushMissingVapidHint:
+        'Avisos activos dentro de la app. Para notificaciones push con la app cerrada falta configurar la clave VAPID de Firebase.',
+      bellPushUnsupportedHint:
+        'Avisos activos dentro de la app. Este navegador no admite notificaciones push en segundo plano.',
+      bellPushErrorHint:
+        'Avisos activos dentro de la app, pero no se pudo registrar el dispositivo para push. Intenta más tarde.',
       turnReadyTitle: '¡Ya puedes subir tu video! Tu turno está habilitado.',
       turnReadyBody: '¡Ya puedes subir tu video! Tu turno está habilitado.',
       dismissAlertBtn: 'Entendido',

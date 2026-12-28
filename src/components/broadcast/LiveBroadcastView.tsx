@@ -3,17 +3,15 @@ import {
   AlertTriangle,
   CalendarClock,
   ExternalLink,
-  Heart,
   Lock,
   Maximize2,
   Minimize2,
   RefreshCw,
-  Trophy,
   Tv,
   Volume2,
   VolumeX,
 } from 'lucide-react';
-import { apiRequest, fetchDailyRankings } from '../../lib/api';
+import { apiRequest } from '../../lib/api';
 import { resolveApiUrl } from '../../lib/runtimeConfig';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
@@ -39,7 +37,6 @@ import {
   type BroadcastClockState,
 } from '../../shared/schedule';
 import type {
-  DailyWinnerRanking,
   ReservationItem,
   VideoItem,
   VideoLikesSummary,
@@ -65,7 +62,6 @@ interface LiveScheduleResponse {
   currentVideo: VideoItem | null;
   nextVideo?: NextVideoPrefetch | null;
   likes?: VideoLikesSummary | null;
-  dailyPodium?: DailyWinnerRanking | null;
   p2pIceServers?: RTCIceServer[];
   muxEnabled?: boolean;
 }
@@ -219,7 +215,6 @@ function OwnerPrivateBroadcastView({
   const [failedAvatarUrl, setFailedAvatarUrl] = useState<string | null>(null);
   const lastSegmentKeyRef = useRef<string>('');
 
-  const [transitionRanking, setTransitionRanking] = useState<DailyWinnerRanking | null>(null);
   const activeVideoIdRef = useRef<string>('');
   const initialSeekVideoIdRef = useRef<string>('');
   const lastSyncSeekAtRef = useRef<number>(0);
@@ -264,9 +259,6 @@ function OwnerPrivateBroadcastView({
       const roundTripHalf = (t1 - t0) / 2;
       setClockOffsetMs(data.clock.serverTimeMs - (t1 - roundTripHalf));
       setLiveData(data);
-      if (data.dailyPodium) {
-        setTransitionRanking(data.dailyPodium);
-      }
       setFetchError(null);
     } catch (err) {
       setFetchError(err instanceof Error ? err.message : t.broadcast.syncErrorFallback);
@@ -564,22 +556,6 @@ function OwnerPrivateBroadcastView({
   ]);
 
   useEffect(() => {
-    if (liveClock?.phase !== 'transition' || !liveClock.previousCycleId) return;
-    if (transitionRanking && transitionRanking.cycleId === liveClock.previousCycleId) return;
-    let cancelled = false;
-    void fetchDailyRankings(liveClock.previousCycleId)
-      .then((res) => {
-        if (!cancelled && res.ranking) {
-          setTransitionRanking(res.ranking);
-        }
-      })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, [liveClock?.phase, liveClock?.previousCycleId, transitionRanking]);
-
-  useEffect(() => {
     return () => {
       if (retryTimerRef.current !== null) {
         window.clearTimeout(retryTimerRef.current);
@@ -796,103 +772,21 @@ function OwnerPrivateBroadcastView({
           {(isTransition || showBlackFiller) && (
             <div className="absolute inset-0 bg-black flex flex-col items-center justify-center p-5 sm:p-8 text-center overflow-y-auto">
               {isTransition ? (
-                <div className="w-full max-w-sm space-y-4 py-8">
-                  <div className="space-y-1.5">
-                    <p className="text-[11px] font-mono text-red-400 tracking-wider">{t.broadcast.cycleTransitionBadge}</p>
-                    <h2 className="text-lg sm:text-xl font-display font-bold text-white">
+                <div className="w-full max-w-sm flex flex-col items-center justify-center gap-6 py-8 px-4 text-center">
+                  <img
+                    src="/assets/aistudio/file_00000000df38821293e0bc26c516de92_7e169ac4_7e169ac4.png"
+                    alt="Tell TV"
+                    draggable={false}
+                    className="w-60 sm:w-72 h-auto object-contain select-none mix-blend-screen bg-transparent"
+                  />
+                  <div className="space-y-2">
+                    <h2 className="text-lg sm:text-xl font-display font-bold text-white leading-snug">
                       {t.broadcast.dailyCloseTitle}
                     </h2>
                     <p className="text-xs text-zinc-400">{t.broadcast.dailyCloseDesc}</p>
-                    <p className="text-2xl sm:text-3xl font-mono font-bold text-white tabular-nums pt-1">
+                    <p className="text-3xl sm:text-4xl font-mono font-bold text-red-400 tabular-nums pt-2">
                       {formatMMSS(remainingSeconds)}
                     </p>
-                  </div>
-
-                  {/* Daily Top-3 Winners Podium */}
-                  <div className="rounded-2xl border border-zinc-800 bg-zinc-950/90 p-3.5 text-left space-y-2.5">
-                    <div className="flex items-center justify-between gap-2 border-b border-zinc-800 pb-2">
-                      <div className="flex items-center gap-2">
-                        <Trophy className="w-4 h-4 text-amber-400 shrink-0" />
-                        <div>
-                          <p className="text-xs font-display font-bold text-white">
-                            {t.broadcast.podiumTitle}
-                          </p>
-                          <p className="text-[10px] text-zinc-400">{t.broadcast.podiumSubtitle}</p>
-                        </div>
-                      </div>
-                      {transitionRanking?.cycleId && (
-                        <span className="text-[10px] font-mono text-zinc-500 shrink-0">
-                          {transitionRanking.cycleId}
-                        </span>
-                      )}
-                    </div>
-
-                    {transitionRanking && transitionRanking.podium.length > 0 ? (
-                      <div className="space-y-2">
-                        {transitionRanking.podium.map((entry) => {
-                          const medalStyle =
-                            entry.medal === 'gold'
-                              ? 'border-amber-400/50 bg-amber-500/15 text-amber-300'
-                              : entry.medal === 'silver'
-                              ? 'border-zinc-300/40 bg-zinc-400/15 text-zinc-200'
-                              : 'border-orange-500/40 bg-orange-500/15 text-orange-300';
-                          const rankLabel =
-                            entry.rank === 1
-                              ? t.broadcast.rank1Label
-                              : entry.rank === 2
-                              ? t.broadcast.rank2Label
-                              : t.broadcast.rank3Label;
-
-                          return (
-                            <button
-                              key={entry.ownerId}
-                              type="button"
-                              onClick={() => onOpenPublicProfile(entry.ownerId)}
-                              className={`w-full rounded-xl border p-2.5 flex items-center justify-between gap-2.5 text-left transition-colors hover:brightness-110 ${medalStyle}`}
-                            >
-                              <div className="flex items-center gap-2.5 min-w-0">
-                                <span className="w-6 h-6 rounded-full bg-black/50 border border-current flex items-center justify-center text-xs font-mono font-bold shrink-0">
-                                  {entry.rank}
-                                </span>
-                                {entry.photoUrl ? (
-                                  <img
-                                    src={entry.photoUrl}
-                                    alt={entry.username}
-                                    referrerPolicy="no-referrer"
-                                    className="w-8 h-8 rounded-full object-cover border border-white/25 shrink-0"
-                                  />
-                                ) : (
-                                  <div className="w-8 h-8 rounded-full bg-zinc-900 border border-white/20 flex items-center justify-center text-[10px] font-bold text-white shrink-0">
-                                    {entry.username.slice(0, 2).toUpperCase()}
-                                  </div>
-                                )}
-                                <div className="min-w-0">
-                                  <p className="text-[10px] font-mono uppercase tracking-wider opacity-90">
-                                    {rankLabel}
-                                  </p>
-                                  <p className="text-xs font-semibold text-white truncate">
-                                    @{entry.username}
-                                  </p>
-                                </div>
-                              </div>
-                              <div className="text-right shrink-0">
-                                <p className="text-sm font-mono font-bold text-white tabular-nums inline-flex items-center gap-1">
-                                  <Heart className="w-3.5 h-3.5 fill-red-500 text-red-500" />
-                                  <span>{entry.totalLikes}</span>
-                                </p>
-                                <p className="text-[10px] text-zinc-400">
-                                  {t.broadcast.podiumLikesLabel}
-                                </p>
-                              </div>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    ) : (
-                      <p className="text-xs text-zinc-400 text-center py-3">
-                        {t.broadcast.podiumEmpty}
-                      </p>
-                    )}
                   </div>
                 </div>
               ) : activeBlockMessage ? (

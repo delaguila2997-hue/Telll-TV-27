@@ -12,8 +12,9 @@ import ffmpegStaticPath from 'ffmpeg-static';
 import ffprobeStaticInfo from 'ffprobe-static';
 import multer from 'multer';
 import { GoogleGenAI, Type } from '@google/genai';
-import { getApp, getApps, initializeApp } from 'firebase-admin/app';
+import { cert, getApp, getApps, initializeApp, type ServiceAccount } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
+import { getMessaging, type MulticastMessage } from 'firebase-admin/messaging';
 import {
   addDaysToCycleId,
   buildCycleSchedule,
@@ -1023,6 +1024,28 @@ export interface TellTvAppOptions {
   disableHlsPrewarm?: boolean;
   playbackDeliveryMode?: 'hybrid_http_p2p' | 'p2p_only';
   nowProvider?: () => number;
+  sendFcmOverride?: (payload: {
+    tokens: string[];
+    notification: { title: string; body: string };
+    data: Record<string, string>;
+    android: { priority: 'high'; notification: { channelId: string; tag: string; clickAction: string } };
+    webpush: {
+      headers: Record<string, string>;
+      fcmOptions: { link: string };
+      notification: {
+        title: string;
+        body: string;
+        icon: string;
+        badge: string;
+        tag: string;
+        renotify: boolean;
+      };
+    };
+  }) => Promise<{
+    successCount: number;
+    failureCount: number;
+    responses: Array<{ success: boolean; errorCode?: string; errorMessage?: string }>;
+  }>;
 }
 
 export async function createTellTvApp(options: TellTvAppOptions = {}): Promise<{
@@ -1106,11 +1129,41 @@ export async function createTellTvApp(options: TellTvAppOptions = {}): Promise<{
   const tellDb = new TellTvDb(sqliteDbPath, legacyStorePath, activeEnv);
   // Recover any stale deletion locks left in 'processing' by an earlier process/crash
   tellDb.recoverStaleDeletionLocks(0);
+  const parseServiceAccountFromEnv = (): ServiceAccount | null => {
+    const raw = String(process.env.FIREBASE_SERVICE_ACCOUNT_JSON || '').trim();
+    if (!raw) return null;
+    try {
+      const parsed = JSON.parse(raw) as Record<string, unknown>;
+      if (
+        parsed &&
+        typeof parsed.client_email === 'string' &&
+        typeof parsed.private_key === 'string'
+      ) {
+        return parsed as ServiceAccount;
+      }
+    } catch {
+      console.warn('[TELLTV-FCM] FIREBASE_SERVICE_ACCOUNT_JSON no es JSON válido.');
+    }
+    return null;
+  };
+  const serviceAccountFromEnv = parseServiceAccountFromEnv();
+  const hasGoogleApplicationCredentialsFile = Boolean(
+    process.env.GOOGLE_APPLICATION_CREDENTIALS &&
+      fs.existsSync(String(process.env.GOOGLE_APPLICATION_CREDENTIALS).trim()),
+  );
+  const isFcmServerCredentialsConfigured = (): boolean =>
+    Boolean(
+      options.sendFcmOverride ||
+        serviceAccountFromEnv ||
+        hasGoogleApplicationCredentialsFile ||
+        process.env.K_SERVICE,
+    );
   const adminApp = getApps().length
     ? getApp()
     : initializeApp({
         projectId: fbCfg.projectId,
         storageBucket: bucketName,
+        ...(serviceAccountFromEnv ? { credential: cert(serviceAccountFromEnv) } : {}),
       });
   const baseFirebaseAdapter =
     options.storageAdapter || new FirebaseAdminStorageAdapter(fbCfg.projectId, bucketName);
@@ -2448,7 +2501,190 @@ export async function createTellTvApp(options: TellTvAppOptions = {}): Promise<{
       }
     }
 
+    if (newlyNotified.length > 0) {
+      for (const grant of newlyNotified) {
+        void dispatchFcmUploadReadyPush(grant).catch((err) => {
+          console.warn(
+            '[TELLTV-FCM] Error inesperado al despachar push FIFO:',
+            err instanceof Error ? err.message : String(err),
+          );
+        });
+      }
+    }
+
     return result;
+  };
+
+  const INVALID_FCM_TOKEN_ERROR_CODES = new Set([
+    'messaging/registration-token-not-registered',
+    'messaging/invalid-registration-token',
+    'messaging/mismatched-credential',
+    'messaging/invalid-argument',
+  ]);
+
+  const dispatchFcmUploadReadyPush = async (grant: {
+    reservationId: string;
+    uid: string;
+    cycleId: string;
+    segmentNumber: number;
+    grantedAt: string;
+  }): Promise<void> => {
+    const claimed = tellDb.claimFcmPushDeliverySlot({
+      reservationId: grant.reservationId,
+      uid: grant.uid,
+      cycleId: grant.cycleId,
+      segmentNumber: grant.segmentNumber,
+    });
+    if (!claimed) {
+      // Already processed or claimed for this reservation: guarantee zero duplicate pushes
+      return;
+    }
+
+    if (!tellDb.getUploadNotificationsEnabled(grant.uid)) {
+      tellDb.updateFcmPushDeliveryResult({
+        reservationId: grant.reservationId,
+        status: 'skipped_disabled',
+      });
+      return;
+    }
+
+    const deviceRecords = tellDb.getFcmDeviceTokensByUid(grant.uid);
+    const tokens = deviceRecords.map((r) => r.token);
+    if (tokens.length === 0) {
+      tellDb.updateFcmPushDeliveryResult({
+        reservationId: grant.reservationId,
+        status: 'skipped_no_tokens',
+      });
+      return;
+    }
+
+    if (!isFcmServerCredentialsConfigured()) {
+      tellDb.updateFcmPushDeliveryResult({
+        reservationId: grant.reservationId,
+        status: 'skipped_unconfigured',
+        tokensTargeted: tokens.length,
+        lastError: 'Missing server Firebase credentials (GOOGLE_APPLICATION_CREDENTIALS or FIREBASE_SERVICE_ACCOUNT_JSON).',
+      });
+      return;
+    }
+
+    const userLang: 'es' | 'en' = tellDb.getAuthByUid(grant.uid)?.language === 'es' ? 'es' : 'en';
+    const slotLabel = `#${String(grant.segmentNumber).padStart(3, '0')}`;
+    const title =
+      userLang === 'es'
+        ? '¡Ya puedes subir tu video a Tell TV!'
+        : 'You can now upload your video to Tell TV!';
+    const body =
+      userLang === 'es'
+        ? `Tu turno ${slotLabel} está habilitado. Toca para abrir y subir tu video.`
+        : `Your slot ${slotLabel} is enabled. Tap to open and upload your video.`;
+    const deepLinkPath = `/?tab=turnos&upload=${encodeURIComponent(grant.reservationId)}`;
+    const tag = `telltv_turn_${grant.reservationId}`;
+
+    const messagePayload = {
+      tokens,
+      notification: { title, body },
+      data: {
+        type: 'upload_authorized',
+        reservationId: grant.reservationId,
+        cycleId: grant.cycleId,
+        segmentNumber: String(grant.segmentNumber),
+        url: deepLinkPath,
+        tag,
+        title,
+        body,
+      },
+      android: {
+        priority: 'high' as const,
+        notification: {
+          channelId: 'telltv_upload_ready',
+          tag,
+          clickAction: 'FCM_PLUGIN_ACTIVITY',
+        },
+      },
+      webpush: {
+        headers: {
+          Urgency: 'high',
+          TTL: '3600',
+        },
+        fcmOptions: {
+          link: deepLinkPath,
+        },
+        notification: {
+          title,
+          body,
+          icon: '/assets/telltv-logo-transparent.png',
+          badge: '/assets/telltv-logo-transparent.png',
+          tag,
+          renotify: false,
+        },
+      },
+      apns: {
+        headers: {
+          'apns-priority': '10',
+        },
+      },
+    };
+
+    try {
+      let successCount = 0;
+      let failureCount = 0;
+      let lastError: string | null = null;
+      const invalidTokens: string[] = [];
+
+      if (options.sendFcmOverride) {
+        const result = await options.sendFcmOverride(messagePayload);
+        successCount = Number(result.successCount || 0);
+        failureCount = Number(result.failureCount || 0);
+        result.responses.forEach((resp, idx) => {
+          if (!resp.success) {
+            const code = String(resp.errorCode || '');
+            lastError = code || resp.errorMessage || 'fcm_send_failed';
+            if (INVALID_FCM_TOKEN_ERROR_CODES.has(code) && tokens[idx]) {
+              invalidTokens.push(tokens[idx]);
+            }
+          }
+        });
+      } else {
+        const batchResponse = await getMessaging(adminApp).sendEachForMulticast(
+          messagePayload as MulticastMessage,
+        );
+        successCount = batchResponse.successCount;
+        failureCount = batchResponse.failureCount;
+        batchResponse.responses.forEach((resp, idx) => {
+          if (!resp.success) {
+            const errCode = String(resp.error?.code || '');
+            lastError = errCode || resp.error?.message || 'fcm_send_failed';
+            if (INVALID_FCM_TOKEN_ERROR_CODES.has(errCode) && tokens[idx]) {
+              invalidTokens.push(tokens[idx]);
+            }
+          }
+        });
+      }
+
+      const prunedCount =
+        invalidTokens.length > 0 ? tellDb.deleteFcmTokensByValues(invalidTokens) : 0;
+
+      tellDb.updateFcmPushDeliveryResult({
+        reservationId: grant.reservationId,
+        status: successCount > 0 ? 'sent' : 'failed',
+        tokensTargeted: tokens.length,
+        tokensSent: successCount,
+        tokensFailed: failureCount,
+        tokensPruned: prunedCount,
+        lastError: successCount > 0 ? null : lastError,
+      });
+    } catch (err) {
+      tellDb.updateFcmPushDeliveryResult({
+        reservationId: grant.reservationId,
+        status: 'failed',
+        tokensTargeted: tokens.length,
+        tokensSent: 0,
+        tokensFailed: tokens.length,
+        tokensPruned: 0,
+        lastError: err instanceof Error ? err.message : String(err),
+      });
+    }
   };
 
   const assertReservationUploadAuthorized = (
@@ -8061,6 +8297,95 @@ export async function createTellTvApp(options: TellTvAppOptions = {}): Promise<{
         : undefined;
     const acknowledged = tellDb.acknowledgeUploadQueueNotifications(authUser.uid, reservationId);
     res.json({ ok: true, acknowledged });
+  });
+
+  // --- Firebase Cloud Messaging (FCM) Device Token Registry ---
+  const isValidFcmToken = (value: unknown): value is string => {
+    if (typeof value !== 'string') return false;
+    const trimmed = value.trim();
+    return trimmed.length >= 20 && trimmed.length <= 4096 && !/\s/.test(trimmed);
+  };
+
+  app.get('/api/push/fcm-status', requireAuth, (req: AuthenticatedRequest, res) => {
+    const authUser = req.authUser!;
+    if (tellDb.isAccountDeleted(authUser.uid)) {
+      res.status(410).json({ code: 'ACCOUNT_DELETED', error: 'Esta cuenta fue eliminada.' });
+      return;
+    }
+    const devices = tellDb.getFcmDeviceTokensByUid(authUser.uid);
+    const platforms = Array.from(new Set(devices.map((d) => d.platform)));
+    res.json({
+      ok: true,
+      notificationsEnabled: tellDb.getUploadNotificationsEnabled(authUser.uid),
+      registeredDevicesCount: devices.length,
+      platforms,
+      serverConfigured: isFcmServerCredentialsConfigured(),
+    });
+  });
+
+  app.post('/api/push/fcm-token', requireAuth, (req: AuthenticatedRequest, res) => {
+    const authUser = req.authUser!;
+    if (tellDb.isAccountDeleted(authUser.uid)) {
+      res.status(410).json({ code: 'ACCOUNT_DELETED', error: 'Esta cuenta fue eliminada.' });
+      return;
+    }
+    if (!checkRateLimit(`fcm_reg:${authUser.uid}`, 40, 10 * 60_000)) {
+      res.status(429).json({ error: 'Demasiadas solicitudes. Intenta nuevamente en unos minutos.' });
+      return;
+    }
+    const body = (req.body || {}) as { token?: unknown; platform?: unknown };
+    if (!isValidFcmToken(body.token)) {
+      res.status(400).json({ error: 'Token FCM inválido.' });
+      return;
+    }
+    const rawPlatform = typeof body.platform === 'string' ? body.platform.trim().toLowerCase() : 'web';
+    const platform: 'web' | 'android' | 'ios' =
+      rawPlatform === 'android' || rawPlatform === 'ios' ? rawPlatform : 'web';
+    tellDb.upsertFcmDeviceToken({
+      uid: authUser.uid,
+      token: body.token.trim(),
+      platform,
+      userAgent: typeof req.headers['user-agent'] === 'string' ? req.headers['user-agent'] : null,
+    });
+    res.json({
+      ok: true,
+      registeredDevicesCount: tellDb.countFcmDeviceTokensByUid(authUser.uid),
+      serverConfigured: isFcmServerCredentialsConfigured(),
+    });
+  });
+
+  app.delete('/api/push/fcm-token', requireAuth, (req: AuthenticatedRequest, res) => {
+    const authUser = req.authUser!;
+    if (tellDb.isAccountDeleted(authUser.uid)) {
+      res.status(410).json({ code: 'ACCOUNT_DELETED', error: 'Esta cuenta fue eliminada.' });
+      return;
+    }
+    if (!checkRateLimit(`fcm_del:${authUser.uid}`, 40, 10 * 60_000)) {
+      res.status(429).json({ error: 'Demasiadas solicitudes. Intenta nuevamente en unos minutos.' });
+      return;
+    }
+    const body = (req.body || {}) as { token?: unknown; all?: unknown };
+    const queryToken = typeof req.query.token === 'string' ? req.query.token.trim() : '';
+    if (body.all === true) {
+      const removed = tellDb.purgeFcmTokensForUser(authUser.uid);
+      res.json({
+        ok: true,
+        removed,
+        registeredDevicesCount: tellDb.countFcmDeviceTokensByUid(authUser.uid),
+      });
+      return;
+    }
+    const candidate = typeof body.token === 'string' ? body.token.trim() : queryToken;
+    if (!isValidFcmToken(candidate)) {
+      res.status(400).json({ error: 'Token FCM inválido.' });
+      return;
+    }
+    const removed = tellDb.deleteFcmDeviceToken(authUser.uid, candidate);
+    res.json({
+      ok: true,
+      removed,
+      registeredDevicesCount: tellDb.countFcmDeviceTokensByUid(authUser.uid),
+    });
   });
 
   // --- Reservations & Private User Data (Tokens Disabled Temporarily) ---
