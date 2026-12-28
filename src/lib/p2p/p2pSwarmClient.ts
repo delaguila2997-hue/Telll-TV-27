@@ -10,6 +10,7 @@ import {
   containsRelayIceCandidate,
   decodeChunkSliceFrame,
   encodeChunkSliceFrame,
+  extractIceCandidateType,
   getExpectedChunkByteLength,
   getP2pFailureDiagnostic,
   isChunkSliceFrame,
@@ -69,6 +70,17 @@ export interface ClientP2pTelemetry {
   lastChunkError?: string;
   sctpMaxMessageSize?: number;
   iceStates?: string[];
+  iceGatheringStates?: string[];
+  signalingStates?: string[];
+  dcStates?: string[];
+  iceCandidateCounts?: {
+    localHost: number;
+    localSrflx: number;
+    remoteHost: number;
+    remoteSrflx: number;
+  };
+  iceFailedCount?: number;
+  iceCheckingTimeoutCount?: number;
   visibilityState?: string;
   failureReason?: P2pFailureReason;
   blockReason?: P2pFailureReason;
@@ -89,11 +101,14 @@ export interface PeerDataChannelLike {
 
 export interface PeerConnectionLike {
   iceConnectionState: string;
+  iceGatheringState?: string;
   connectionState?: string;
   signalingState?: string;
   sctp?: { maxMessageSize?: number } | null;
   onicecandidate: ((ev: { candidate: RTCIceCandidateInit | null }) => void) | null;
   oniceconnectionstatechange: (() => void) | null;
+  onicegatheringstatechange?: (() => void) | null;
+  onsignalingstatechange?: (() => void) | null;
   onconnectionstatechange?: (() => void) | null;
   ondatachannel: ((ev: { channel: PeerDataChannelLike }) => void) | null;
   createDataChannel: (label: string, init?: RTCDataChannelInit) => PeerDataChannelLike;
@@ -161,6 +176,14 @@ interface PeerSession {
   cancelledRequestIds: Set<string>;
   badStrikeCount: number;
   lastDataReceivedAtMs: number;
+  localHostCandidates: number;
+  localSrflxCandidates: number;
+  remoteHostCandidates: number;
+  remoteSrflxCandidates: number;
+  lastIceConnectionState: string;
+  lastIceGatheringState: string;
+  lastSignalingState: string;
+  lastDcState: string;
   closingExpected?: boolean;
 }
 
@@ -396,9 +419,20 @@ export class P2pSwarmClient {
   private corruptChunksRejected = 0;
   private relayCandidatesBlocked = 0;
   private iceFailedCount = 0;
+  private iceCheckingTimeoutCount = 0;
   private dcClosedCount = 0;
   private wsDisconnected = false;
   private neighborAttemptedCount = 0;
+  private localHostCandidatesTotal = 0;
+  private localSrflxCandidatesTotal = 0;
+  private remoteHostCandidatesTotal = 0;
+  private remoteSrflxCandidatesTotal = 0;
+  private lastIceSnapshot: {
+    iceStates: string[];
+    iceGatheringStates: string[];
+    signalingStates: string[];
+    dcStates: string[];
+  } | null = null;
   private lastFailureReason: P2pFailureReason | undefined;
   private lastDiagnosticMessage: string | undefined;
 
@@ -484,14 +518,36 @@ export class P2pSwarmClient {
     }
     let sctpMaxMessageSize: number | undefined;
     const iceStates: string[] = [];
+    const iceGatheringStates: string[] = [];
+    const signalingStates: string[] = [];
+    const dcStates: string[] = [];
     for (const p of this.peers.values()) {
-      if (p.pc?.iceConnectionState) iceStates.push(p.pc.iceConnectionState);
+      const iceSt = p.pc?.iceConnectionState || p.lastIceConnectionState;
+      const gathSt = p.pc?.iceGatheringState || p.lastIceGatheringState;
+      const sigSt = p.pc?.signalingState || p.lastSignalingState;
+      const dcSt = p.dc?.readyState || p.lastDcState;
+      if (iceSt) iceStates.push(iceSt);
+      if (gathSt) iceGatheringStates.push(gathSt);
+      if (sigSt) signalingStates.push(sigSt);
+      if (dcSt) dcStates.push(dcSt);
       const maxMsg = p.pc?.sctp?.maxMessageSize;
       if (typeof maxMsg === 'number' && Number.isFinite(maxMsg) && maxMsg > 0) {
         sctpMaxMessageSize =
           sctpMaxMessageSize === undefined ? maxMsg : Math.min(sctpMaxMessageSize, maxMsg);
       }
     }
+    const effectiveIceStates =
+      iceStates.length > 0 ? iceStates : this.lastIceSnapshot?.iceStates || [];
+    const effectiveGatheringStates =
+      iceGatheringStates.length > 0
+        ? iceGatheringStates
+        : this.lastIceSnapshot?.iceGatheringStates || [];
+    const effectiveSignalingStates =
+      signalingStates.length > 0
+        ? signalingStates
+        : this.lastIceSnapshot?.signalingStates || [];
+    const effectiveDcStates =
+      dcStates.length > 0 ? dcStates : this.lastIceSnapshot?.dcStates || [];
     const visibilityState =
       typeof document !== 'undefined' ? document.visibilityState : undefined;
     return {
@@ -521,7 +577,20 @@ export class P2pSwarmClient {
       localSeedState: this.localSeedState,
       ...(this.lastChunkError ? { lastChunkError: this.lastChunkError } : {}),
       ...(sctpMaxMessageSize !== undefined ? { sctpMaxMessageSize } : {}),
-      ...(iceStates.length > 0 ? { iceStates } : {}),
+      ...(effectiveIceStates.length > 0 ? { iceStates: effectiveIceStates } : {}),
+      ...(effectiveGatheringStates.length > 0
+        ? { iceGatheringStates: effectiveGatheringStates }
+        : {}),
+      ...(effectiveSignalingStates.length > 0 ? { signalingStates: effectiveSignalingStates } : {}),
+      ...(effectiveDcStates.length > 0 ? { dcStates: effectiveDcStates } : {}),
+      iceCandidateCounts: {
+        localHost: this.localHostCandidatesTotal,
+        localSrflx: this.localSrflxCandidatesTotal,
+        remoteHost: this.remoteHostCandidatesTotal,
+        remoteSrflx: this.remoteSrflxCandidatesTotal,
+      },
+      iceFailedCount: this.iceFailedCount,
+      iceCheckingTimeoutCount: this.iceCheckingTimeoutCount,
       ...(visibilityState ? { visibilityState } : {}),
       ...(this.lastFailureReason ? { failureReason: this.lastFailureReason } : {}),
       ...(this.stage === 'blocked' && this.lastFailureReason
@@ -538,6 +607,48 @@ export class P2pSwarmClient {
     return new P2pConnectionError(reason, diag, P2P_UNAVAILABLE_BLOCK_MESSAGE);
   }
 
+  private buildSafeIceSummary(): string {
+    const iceStates =
+      Array.from(this.peers.values())
+        .map((p) => p.pc?.iceConnectionState || p.lastIceConnectionState)
+        .filter(Boolean)
+        .join(',') ||
+      (this.lastIceSnapshot?.iceStates || []).join(',') ||
+      'none';
+    const gatherStates =
+      Array.from(this.peers.values())
+        .map((p) => p.pc?.iceGatheringState || p.lastIceGatheringState)
+        .filter(Boolean)
+        .join(',') ||
+      (this.lastIceSnapshot?.iceGatheringStates || []).join(',') ||
+      'none';
+    const sigStates =
+      Array.from(this.peers.values())
+        .map((p) => p.pc?.signalingState || p.lastSignalingState)
+        .filter(Boolean)
+        .join(',') ||
+      (this.lastIceSnapshot?.signalingStates || []).join(',') ||
+      'none';
+    return `ice=[${iceStates}] gathering=[${gatherStates}] signaling=[${sigStates}] candidates(localHost=${this.localHostCandidatesTotal},localSrflx=${this.localSrflxCandidatesTotal},remoteHost=${this.remoteHostCandidatesTotal},remoteSrflx=${this.remoteSrflxCandidatesTotal})`;
+  }
+
+  private capturePeerIceSnapshot(peer: PeerSession): void {
+    const iceState = peer.pc?.iceConnectionState || peer.lastIceConnectionState || '';
+    const gatherState = peer.pc?.iceGatheringState || peer.lastIceGatheringState || '';
+    const sigState = peer.pc?.signalingState || peer.lastSignalingState || '';
+    const dcState = peer.dc?.readyState || peer.lastDcState || '';
+    peer.lastIceConnectionState = iceState;
+    peer.lastIceGatheringState = gatherState;
+    peer.lastSignalingState = sigState;
+    peer.lastDcState = dcState;
+    this.lastIceSnapshot = {
+      iceStates: iceState ? [iceState] : [],
+      iceGatheringStates: gatherState ? [gatherState] : [],
+      signalingStates: sigState ? [sigState] : [],
+      dcStates: dcState ? [dcState] : [],
+    };
+  }
+
   private diagnoseConnectFailure(): P2pConnectionError {
     if (this.wsDisconnected) {
       return this.recordFailure('ws_disconnected');
@@ -549,7 +660,10 @@ export class P2pSwarmClient {
       return this.recordFailure('datachannel_closed');
     }
     if (this.iceFailedCount > 0) {
-      return this.recordFailure('ice_failed');
+      return this.recordFailure(
+        'ice_failed',
+        `${getP2pFailureDiagnostic('ice_failed')} ${this.buildSafeIceSummary()}`,
+      );
     }
     if (this.roomSize <= 1 && this.neighborAttemptedCount === 0) {
       return this.recordFailure('no_peers');
@@ -558,7 +672,11 @@ export class P2pSwarmClient {
       return this.recordFailure('no_seeders');
     }
     if (this.neighborAttemptedCount > 0) {
-      return this.recordFailure('ice_failed');
+      this.iceCheckingTimeoutCount += 1;
+      return this.recordFailure(
+        'ice_timeout_checking',
+        `${getP2pFailureDiagnostic('ice_timeout_checking')} ${this.buildSafeIceSummary()}`,
+      );
     }
     return this.recordFailure('no_seeders');
   }
@@ -580,7 +698,23 @@ export class P2pSwarmClient {
       return this.recordFailure('no_seeders');
     }
     if (this.getVerifiedDirectPeerCount() === 0) {
-      return this.recordFailure(this.iceFailedCount > 0 ? 'ice_failed' : 'datachannel_closed');
+      if (this.iceFailedCount > 0) {
+        return this.recordFailure(
+          'ice_failed',
+          `${getP2pFailureDiagnostic('ice_failed')} ${this.buildSafeIceSummary()}`,
+        );
+      }
+      const anyChecking = Array.from(this.peers.values()).some(
+        (p) => (p.pc?.iceConnectionState || p.lastIceConnectionState) === 'checking',
+      );
+      if (anyChecking) {
+        this.iceCheckingTimeoutCount += 1;
+        return this.recordFailure(
+          'ice_timeout_checking',
+          `${getP2pFailureDiagnostic('ice_timeout_checking')} ${this.buildSafeIceSummary()}`,
+        );
+      }
+      return this.recordFailure('datachannel_closed');
     }
     const detailSuffix = this.lastChunkError ? ` (${this.lastChunkError})` : '';
     return this.recordFailure(
@@ -690,10 +824,16 @@ export class P2pSwarmClient {
 
     this.lastFailureReason = undefined;
     this.lastDiagnosticMessage = undefined;
-    this.wsDisconnected = false;
     this.iceFailedCount = 0;
+    this.iceCheckingTimeoutCount = 0;
     this.dcClosedCount = 0;
+    this.wsDisconnected = false;
     this.neighborAttemptedCount = 0;
+    this.localHostCandidatesTotal = 0;
+    this.localSrflxCandidatesTotal = 0;
+    this.remoteHostCandidatesTotal = 0;
+    this.remoteSrflxCandidatesTotal = 0;
+    this.lastIceSnapshot = null;
 
     this.seedDiscoveryStartedAtMs = Date.now();
     this.localSeedState = this.role === 'seed' ? 'VERIFIED' : 'none';
@@ -940,11 +1080,18 @@ export class P2pSwarmClient {
     );
   }
 
+  private isPeerTransferReady(peer: PeerSession): boolean {
+    if (this.destroyed || this.bannedPeers.has(peer.peerId)) return false;
+    if (!peer.iceDirectVerified || !peer.pingVerified) return false;
+    const iceState = String(peer.pc?.iceConnectionState || '').toLowerCase();
+    if (iceState === 'failed' || iceState === 'closed' || iceState === 'disconnected') return false;
+    if (!peer.dc || peer.dc.readyState !== 'open') return false;
+    return true;
+  }
+
   private hasEligibleChunkPeer(idx: number): boolean {
     for (const peer of this.peers.values()) {
-      if (this.bannedPeers.has(peer.peerId)) continue;
-      if (!peer.iceDirectVerified || !peer.pingVerified) continue;
-      if (!peer.dc || peer.dc.readyState !== 'open') continue;
+      if (!this.isPeerTransferReady(peer)) continue;
       if (this.peerHasChunk(peer, idx)) return true;
     }
     return false;
@@ -955,9 +1102,7 @@ export class P2pSwarmClient {
     const ready: PeerSession[] = [];
     const coolingDown: PeerSession[] = [];
     for (const peer of this.peers.values()) {
-      if (this.bannedPeers.has(peer.peerId)) continue;
-      if (!peer.iceDirectVerified || !peer.pingVerified) continue;
-      if (!peer.dc || peer.dc.readyState !== 'open') continue;
+      if (!this.isPeerTransferReady(peer)) continue;
       if (peer.inFlightRequests >= this.limits.maxConcurrentRequestsPerPeer) continue;
       if (!this.peerHasChunk(peer, idx)) continue;
       if (peer.unresponsiveUntilMs > now) {
@@ -1009,6 +1154,19 @@ export class P2pSwarmClient {
 
   private requestChunkFromPeer(peer: PeerSession, idx: number): Promise<ArrayBuffer> {
     return new Promise((resolve, reject) => {
+      if (this.destroyed || !this.peers.has(peer.peerId) || this.bannedPeers.has(peer.peerId)) {
+        reject(new Error('Par no disponible para transferencia P2P'));
+        return;
+      }
+      const iceState = String(peer.pc?.iceConnectionState || '').toLowerCase();
+      if (iceState === 'failed' || iceState === 'closed' || iceState === 'disconnected') {
+        reject(new Error(`Estado ICE no listo (${iceState || 'unknown'})`));
+        return;
+      }
+      if (!peer.iceDirectVerified || !peer.pingVerified) {
+        reject(new Error('Par aún no verificado para transferencia P2P directa'));
+        return;
+      }
       if (!peer.dc || peer.dc.readyState !== 'open') {
         reject(new Error('DataChannel cerrada'));
         return;
@@ -1333,6 +1491,14 @@ export class P2pSwarmClient {
       cancelledRequestIds: new Set<string>(),
       badStrikeCount: 0,
       lastDataReceivedAtMs: Date.now(),
+      localHostCandidates: 0,
+      localSrflxCandidates: 0,
+      remoteHostCandidates: 0,
+      remoteSrflxCandidates: 0,
+      lastIceConnectionState: String(pc.iceConnectionState || ''),
+      lastIceGatheringState: String(pc.iceGatheringState || ''),
+      lastSignalingState: String(pc.signalingState || ''),
+      lastDcState: '',
     };
 
     if (session.role === 'seed' && session.canSeed && session.haveChunkCount >= this.manifest.chunkCount) {
@@ -1344,12 +1510,21 @@ export class P2pSwarmClient {
     pc.onicecandidate = (ev) => {
       if (!ev.candidate || this.destroyed) return;
       const candLine = String(ev.candidate.candidate || '');
-      if (containsRelayIceCandidate(candLine)) {
+      const candType = extractIceCandidateType(candLine);
+      if (candType === 'relay') {
         // Strictly block any TURN relay candidate from leaving client
         this.relayCandidatesBlocked += 1;
         this.emitTelemetry();
         return;
       }
+      if (candType === 'host') {
+        session.localHostCandidates += 1;
+        this.localHostCandidatesTotal += 1;
+      } else if (candType === 'srflx') {
+        session.localSrflxCandidates += 1;
+        this.localSrflxCandidatesTotal += 1;
+      }
+      this.capturePeerIceSnapshot(session);
       this.sendSignal({
         type: 'signal',
         targetPeerId: session.peerId,
@@ -1357,8 +1532,22 @@ export class P2pSwarmClient {
       });
     };
 
+    pc.onicegatheringstatechange = () => {
+      session.lastIceGatheringState = String(pc.iceGatheringState || '');
+      this.capturePeerIceSnapshot(session);
+      this.emitTelemetry();
+    };
+
+    pc.onsignalingstatechange = () => {
+      session.lastSignalingState = String(pc.signalingState || '');
+      this.capturePeerIceSnapshot(session);
+      this.emitTelemetry();
+    };
+
     pc.oniceconnectionstatechange = () => {
       const st = pc.iceConnectionState;
+      session.lastIceConnectionState = String(st || '');
+      this.capturePeerIceSnapshot(session);
       if (st === 'connected' || st === 'completed') {
         void this.verifyPeerDirectIce(session);
       } else if (st === 'failed' || st === 'closed') {
@@ -1367,6 +1556,8 @@ export class P2pSwarmClient {
         }
         this.teardownPeer(session.peerId);
         this.handlePeerCountChange();
+      } else {
+        this.emitTelemetry();
       }
     };
 
@@ -1457,11 +1648,20 @@ export class P2pSwarmClient {
           });
         }
       } else if (data.candidate) {
-        if (containsRelayIceCandidate(data.candidate.candidate)) {
+        const candType = extractIceCandidateType(data.candidate.candidate);
+        if (candType === 'relay') {
           this.relayCandidatesBlocked += 1;
           this.banPeer(fromPeerId, 'Candidato ICE relay/TURN bloqueado');
           return;
         }
+        if (candType === 'host') {
+          session.remoteHostCandidates += 1;
+          this.remoteHostCandidatesTotal += 1;
+        } else if (candType === 'srflx') {
+          session.remoteSrflxCandidates += 1;
+          this.remoteSrflxCandidatesTotal += 1;
+        }
+        this.capturePeerIceSnapshot(session);
         if (!session.ignoreOffer) {
           if (!session.remoteDescriptionSet) {
             if (session.pendingIceCandidates.length < 64) {
@@ -1547,9 +1747,12 @@ export class P2pSwarmClient {
 
   private bindDataChannel(session: PeerSession, dc: PeerDataChannelLike): void {
     session.dc = dc;
+    session.lastDcState = String(dc.readyState || '');
     dc.binaryType = 'arraybuffer';
 
     const onOpen = () => {
+      session.lastDcState = 'open';
+      this.capturePeerIceSnapshot(session);
       this.setStage('opening_datachannel');
       this.sendHaveMap(session);
       void this.verifyPeerDirectAndPing(session);
@@ -1563,6 +1766,8 @@ export class P2pSwarmClient {
     }
 
     dc.onclose = () => {
+      session.lastDcState = 'closed';
+      this.capturePeerIceSnapshot(session);
       if (!session.closingExpected && !this.destroyed) {
         this.dcClosedCount += 1;
       }
@@ -1571,6 +1776,8 @@ export class P2pSwarmClient {
     };
 
     dc.onerror = () => {
+      session.lastDcState = String(dc.readyState || 'error');
+      this.capturePeerIceSnapshot(session);
       if (!session.closingExpected && !this.destroyed) {
         this.dcClosedCount += 1;
         this.peerFailures += 1;
@@ -2288,6 +2495,7 @@ export class P2pSwarmClient {
   private teardownPeer(peerId: string): void {
     const peer = this.peers.get(peerId);
     if (!peer) return;
+    this.capturePeerIceSnapshot(peer);
     peer.closingExpected = true;
     this.peers.delete(peerId);
     for (const tr of peer.incomingTransfers.values()) {

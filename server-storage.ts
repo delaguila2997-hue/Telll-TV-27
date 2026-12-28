@@ -86,6 +86,7 @@ export interface FirebaseAdminCredentialResolution {
   hasExplicitCredential: boolean;
   blocked: boolean;
   error: string | null;
+  errorCode?: string | null;
   serviceAccount: ServiceAccount | null;
 }
 
@@ -97,7 +98,18 @@ export interface FirebaseAdminInitState {
   hasExplicitCredential: boolean;
   blocked: boolean;
   error: string | null;
+  errorCode?: string | null;
   initialized: boolean;
+}
+
+function extractSafeFsErrorCode(err: unknown): string {
+  const raw =
+    err && typeof err === 'object' && 'code' in err ? String((err as { code?: unknown }).code || '') : '';
+  const cleaned = raw.trim().toUpperCase();
+  if (/^[A-Z0-9_]{2,24}$/.test(cleaned)) {
+    return cleaned;
+  }
+  return 'UNKNOWN';
 }
 
 function validateParsedServiceAccount(
@@ -232,14 +244,22 @@ export function resolveFirebaseAdminCredentialConfig(
     try {
       const stat = fs.statSync(gacPath);
       isReadableFile = stat.isFile();
-    } catch {
+    } catch (statErr) {
+      const errorCode = extractSafeFsErrorCode(statErr);
+      const hint =
+        errorCode === 'ENOENT'
+          ? 'no existe'
+          : errorCode === 'EACCES' || errorCode === 'EPERM'
+          ? 'sin permisos de lectura para el usuario del proceso'
+          : 'no es accesible';
       return {
         mode: 'invalid_credentials_file',
         expectedProjectId: cleanExpectedProjectId,
         projectIdMatches: null,
         hasExplicitCredential: false,
         blocked: true,
-        error: 'El archivo indicado en GOOGLE_APPLICATION_CREDENTIALS no existe o no es accesible.',
+        error: `El archivo indicado en GOOGLE_APPLICATION_CREDENTIALS ${hint} (${errorCode}).`,
+        errorCode,
         serviceAccount: null,
       };
     }
@@ -250,21 +270,24 @@ export function resolveFirebaseAdminCredentialConfig(
         projectIdMatches: null,
         hasExplicitCredential: false,
         blocked: true,
-        error: 'La ruta indicada en GOOGLE_APPLICATION_CREDENTIALS no es un archivo regular.',
+        error: 'La ruta indicada en GOOGLE_APPLICATION_CREDENTIALS no es un archivo regular (NOT_REGULAR_FILE).',
+        errorCode: 'NOT_REGULAR_FILE',
         serviceAccount: null,
       };
     }
     let fileContent = '';
     try {
       fileContent = fs.readFileSync(gacPath, 'utf8').trim();
-    } catch {
+    } catch (readErr) {
+      const errorCode = extractSafeFsErrorCode(readErr);
       return {
         mode: 'invalid_credentials_file',
         expectedProjectId: cleanExpectedProjectId,
         projectIdMatches: null,
         hasExplicitCredential: false,
         blocked: true,
-        error: 'No se pudo leer el archivo indicado en GOOGLE_APPLICATION_CREDENTIALS.',
+        error: `No se pudo leer el archivo indicado en GOOGLE_APPLICATION_CREDENTIALS (${errorCode}).`,
+        errorCode,
         serviceAccount: null,
       };
     }
@@ -275,7 +298,8 @@ export function resolveFirebaseAdminCredentialConfig(
         projectIdMatches: null,
         hasExplicitCredential: false,
         blocked: true,
-        error: 'El archivo indicado en GOOGLE_APPLICATION_CREDENTIALS está vacío.',
+        error: 'El archivo indicado en GOOGLE_APPLICATION_CREDENTIALS está vacío (EMPTY_FILE).',
+        errorCode: 'EMPTY_FILE',
         serviceAccount: null,
       };
     }
@@ -330,12 +354,15 @@ export function initOrGetFirebaseAdminApp(params: {
       hasExplicitCredential: false,
       blocked: true,
       error: resolution.error,
+      errorCode: resolution.errorCode ?? null,
       initialized: false,
     };
     cachedFirebaseAdminState = blockedState;
     if (!cachedFirebaseAdminErrorLogged) {
       cachedFirebaseAdminErrorLogged = true;
-      console.error(`[TELLTV-FIREBASE-ADMIN] ${resolution.error}`);
+      console.error(
+        `[TELLTV-FIREBASE-ADMIN] mode=${resolution.mode} errorCode=${resolution.errorCode || 'NONE'} ${resolution.error}`,
+      );
     }
     return blockedState;
   }
@@ -949,7 +976,7 @@ function normalizeUploadMimeType(contentType: string, objectPath: string): strin
   return 'video/mp4';
 }
 
-function isPublicSupabaseKey(key: string): boolean {
+export function isPublicSupabaseKey(key: string): boolean {
   const trimmed = key.trim();
   if (!trimmed) return false;
   if (trimmed.startsWith('sb_publishable_')) return true;
@@ -1172,14 +1199,20 @@ export class SupabaseStorageAdapter implements StorageObjectAdapter {
     const url = sanitizeSupabaseUrl(readEnvValue('SUPABASE_URL'));
     const rawSecret = readEnvValue('SUPABASE_SECRET_KEY');
     const rawServiceRole = readEnvValue('SUPABASE_SERVICE_ROLE_KEY');
-    const effectiveKey =
-      (rawSecret && !isPublicSupabaseKey(rawSecret) ? rawSecret : '') ||
-      (rawServiceRole && !isPublicSupabaseKey(rawServiceRole) ? rawServiceRole : '') ||
-      rawSecret ||
-      rawServiceRole;
+    const validSecret = rawSecret && !isPublicSupabaseKey(rawSecret) ? rawSecret : '';
+    const validServiceRole = rawServiceRole && !isPublicSupabaseKey(rawServiceRole) ? rawServiceRole : '';
+    const effectiveKey = validSecret || validServiceRole;
     const publishableKey = readEnvValue('SUPABASE_PUBLISHABLE_KEY');
     const bucket = sanitizeSupabaseBucket(readEnvValue('SUPABASE_STORAGE_BUCKET'));
-    if (!url || !effectiveKey) {
+    if (!url) {
+      return null;
+    }
+    if (!effectiveKey) {
+      if ((rawSecret && isPublicSupabaseKey(rawSecret)) || (rawServiceRole && isPublicSupabaseKey(rawServiceRole))) {
+        console.error(
+          '[TELLTV-SUPABASE] SUPABASE_SECRET_KEY/SUPABASE_SERVICE_ROLE_KEY contiene una clave pública/publishable (anon). Se rechaza la inicialización del adaptador.',
+        );
+      }
       return null;
     }
     return new SupabaseStorageAdapter(url, effectiveKey, bucket, fetch, publishableKey);
@@ -1192,11 +1225,9 @@ export class SupabaseStorageAdapter implements StorageObjectAdapter {
     const url = sanitizeSupabaseUrl(readEnvValue('SUPABASE_URL'));
     const rawSecret = readEnvValue('SUPABASE_SECRET_KEY');
     const rawServiceRole = readEnvValue('SUPABASE_SERVICE_ROLE_KEY');
-    const effectiveKey =
-      (rawSecret && !isPublicSupabaseKey(rawSecret) ? rawSecret : '') ||
-      (rawServiceRole && !isPublicSupabaseKey(rawServiceRole) ? rawServiceRole : '') ||
-      rawSecret ||
-      rawServiceRole;
+    const validSecret = rawSecret && !isPublicSupabaseKey(rawSecret) ? rawSecret : '';
+    const validServiceRole = rawServiceRole && !isPublicSupabaseKey(rawServiceRole) ? rawServiceRole : '';
+    const effectiveKey = validSecret || validServiceRole;
     const publishableKey = readEnvValue('SUPABASE_PUBLISHABLE_KEY');
     const videoBucket = sanitizeSupabaseBucket(readEnvValue('SUPABASE_STORAGE_BUCKET'));
     const rawAvatarBucket =
@@ -1529,28 +1560,87 @@ export class SupabaseStorageAdapter implements StorageObjectAdapter {
       }
     }
 
-    const meta = await this.getObjectMetadata(params.cleanPath);
-    if (!meta || meta.sizeBytes <= 0) {
-      throw new SupabaseStorageUploadError({
-        message: `Supabase Storage TUS completó la transferencia pero no confirmó la presencia del objeto "${params.cleanPath}" (${meta ? `size=${meta.sizeBytes}` : '404'}).`,
-        httpStatus: 424,
-        code: 'SUPABASE_UPLOAD_UNCONFIRMED',
-        supabaseMessage: meta ? `Invalid remote size: ${meta.sizeBytes}` : 'Object not found after TUS upload',
-        stage: 'confirm_metadata',
-        attempts: tusOutcome.attempts,
-        recoveryState: 'resumable_preserved',
-        tusUploadUrl: tusOutcome.tusUploadUrl,
-      });
-    }
+    const confirmedMeta = await this.confirmRemoteObjectUploaded({
+      cleanPath: params.cleanPath,
+      expectedBytes: params.totalBytes,
+      protocolLabel: 'TUS',
+      attempts: tusOutcome.attempts,
+      tusUploadUrl: tusOutcome.tusUploadUrl,
+    });
 
     return {
       path: params.cleanPath,
-      sizeBytes: meta.sizeBytes || params.totalBytes,
+      sizeBytes: confirmedMeta.sizeBytes,
       protocol: 'tus',
       tusUploadUrl: tusOutcome.tusUploadUrl,
       attempts: tusOutcome.attempts,
       chunksSent: tusOutcome.chunksSent,
     };
+  }
+
+  private assertSecretKeyNotPublic(): void {
+    if (isPublicSupabaseKey(this.serviceRoleKey)) {
+      throw new SupabaseStorageUploadError({
+        message:
+          'SUPABASE_SECRET_KEY contiene una clave pública/publishable (anon) en lugar de la clave Secret (sb_secret_... / service_role). Operación rechazada.',
+        httpStatus: 401,
+        code: 'SUPABASE_INVALID_PUBLIC_KEY',
+        supabaseMessage: 'Public/anon key rejected for privileged storage upload',
+        stage: 'init',
+        attempts: 1,
+        recoveryState: 'terminal',
+      });
+    }
+  }
+
+  private async confirmRemoteObjectUploaded(params: {
+    cleanPath: string;
+    expectedBytes: number;
+    protocolLabel: 'TUS' | 'standard' | 'buffer';
+    attempts: number;
+    tusUploadUrl?: string;
+  }): Promise<StorageObjectMetadata> {
+    let meta: StorageObjectMetadata | null;
+    try {
+      meta = await this.getObjectMetadata(params.cleanPath);
+    } catch (metaErr) {
+      const msg = metaErr instanceof Error ? metaErr.message : 'Error consultando metadata remota.';
+      throw new SupabaseStorageUploadError({
+        message: `Supabase Storage (${params.protocolLabel}) completó la transferencia pero falló la verificación remota de "${params.cleanPath}": ${msg}`,
+        httpStatus: 424,
+        code: 'SUPABASE_UPLOAD_UNCONFIRMED',
+        supabaseMessage: msg.slice(0, 280),
+        stage: 'confirm_metadata',
+        attempts: params.attempts,
+        recoveryState: 'resumable_preserved',
+        tusUploadUrl: params.tusUploadUrl,
+      });
+    }
+    if (!meta || meta.sizeBytes <= 0) {
+      throw new SupabaseStorageUploadError({
+        message: `Supabase Storage (${params.protocolLabel}) completó la transferencia pero no confirmó la presencia del objeto "${params.cleanPath}" (${meta ? `size=${meta.sizeBytes}` : '404'}).`,
+        httpStatus: 424,
+        code: 'SUPABASE_UPLOAD_UNCONFIRMED',
+        supabaseMessage: meta ? `Invalid remote size: ${meta.sizeBytes}` : `Object not found after ${params.protocolLabel} upload`,
+        stage: 'confirm_metadata',
+        attempts: params.attempts,
+        recoveryState: 'resumable_preserved',
+        tusUploadUrl: params.tusUploadUrl,
+      });
+    }
+    if (params.expectedBytes > 0 && meta.sizeBytes !== params.expectedBytes) {
+      throw new SupabaseStorageUploadError({
+        message: `Supabase Storage (${params.protocolLabel}) confirmó un tamaño distinto para "${params.cleanPath}" (remoto=${meta.sizeBytes} B, esperado=${params.expectedBytes} B).`,
+        httpStatus: 424,
+        code: 'SUPABASE_UPLOAD_SIZE_MISMATCH',
+        supabaseMessage: `Remote size mismatch: remote=${meta.sizeBytes}, expected=${params.expectedBytes}`,
+        stage: 'confirm_metadata',
+        attempts: params.attempts,
+        recoveryState: 'resumable_preserved',
+        tusUploadUrl: params.tusUploadUrl,
+      });
+    }
+    return meta;
   }
 
   public async uploadFile(
@@ -1582,6 +1672,7 @@ export class SupabaseStorageAdapter implements StorageObjectAdapter {
     attempts: number;
     chunksSent: number;
   }> {
+    this.assertSecretKeyNotPublic();
     const cleanPath = normalizeSupabaseObjectPath(storagePath, this.bucketName);
     const resolvedMime = normalizeUploadMimeType(contentType, cleanPath);
     const stat = await fs.promises.stat(localFilePath);
@@ -1704,15 +1795,21 @@ export class SupabaseStorageAdapter implements StorageObjectAdapter {
         }
 
         await resp.text().catch(() => '');
+        const confirmedMeta = await this.confirmRemoteObjectUploaded({
+          cleanPath,
+          expectedBytes: stat.size,
+          protocolLabel: 'standard',
+          attempts: 1,
+        });
         options?.onProgress?.({
-          bytesUploaded: stat.size,
+          bytesUploaded: confirmedMeta.sizeBytes,
           bytesTotal: stat.size,
           percent: 100,
           chunkIndex: 1,
           totalChunks: 1,
           protocol: 'standard',
         });
-        return { path: cleanPath, sizeBytes: stat.size, protocol: 'standard', attempts: 1, chunksSent: 1 };
+        return { path: cleanPath, sizeBytes: confirmedMeta.sizeBytes, protocol: 'standard', attempts: 1, chunksSent: 1 };
       } catch (err) {
         fileStream.destroy();
         if (err instanceof SupabaseStorageUploadError) {
@@ -1745,6 +1842,7 @@ export class SupabaseStorageAdapter implements StorageObjectAdapter {
     storagePath: string,
     contentType: string,
   ): Promise<{ path: string; sizeBytes: number }> {
+    this.assertSecretKeyNotPublic();
     const cleanPath = normalizeSupabaseObjectPath(storagePath, this.bucketName);
     const resolvedMime = normalizeUploadMimeType(contentType, cleanPath);
     if (!buffer || buffer.length <= 0) {
@@ -1777,7 +1875,13 @@ export class SupabaseStorageAdapter implements StorageObjectAdapter {
     if (!confirmedPath) {
       throw new Error('Supabase Storage no devolvió confirmación de ruta para el archivo subido.');
     }
-    return { path: confirmedPath, sizeBytes: buffer.length };
+    const confirmedMeta = await this.confirmRemoteObjectUploaded({
+      cleanPath: confirmedPath,
+      expectedBytes: buffer.length,
+      protocolLabel: 'buffer',
+      attempts: 1,
+    });
+    return { path: confirmedPath, sizeBytes: confirmedMeta.sizeBytes };
   }
 
   public async createSignedUploadAuthorization(storagePath: string): Promise<{

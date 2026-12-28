@@ -1097,7 +1097,10 @@ export async function createTellTvApp(options: TellTvAppOptions = {}): Promise<{
   const sqliteDbPath = options.dbPath || path.resolve(dataDir, 'telltv.db');
   const activeEnv: PaymentEnvironment =
     options.env || (process.env.RECURRENTE_ENV === 'live' ? 'live' : 'sandbox');
-  const isProductionRuntime = process.env.NODE_ENV === 'production';
+  const isProductionRuntime =
+    process.env.NODE_ENV === 'production' ||
+    process.env.RENDER === 'true' ||
+    Boolean(process.env.K_SERVICE);
   const requestedPlaybackMode: 'hybrid_http_p2p' | 'p2p_only' =
     options.playbackDeliveryMode ||
     (process.env.PLAYBACK_DELIVERY_MODE === 'hybrid_http_p2p' ? 'hybrid_http_p2p' : 'p2p_only');
@@ -1153,7 +1156,7 @@ export async function createTellTvApp(options: TellTvAppOptions = {}): Promise<{
   };
   if (options.mountFrontend !== false) {
     console.info(
-      `[TELLTV-FIREBASE-ADMIN] mode=${firebaseAdminState.mode} projectId=${fbCfg.projectId} projectIdMatches=${String(firebaseAdminState.projectIdMatches)} initialized=${String(firebaseAdminState.initialized)}`,
+      `[TELLTV-FIREBASE-ADMIN] mode=${firebaseAdminState.mode} projectId=${fbCfg.projectId} projectIdMatches=${String(firebaseAdminState.projectIdMatches)} initialized=${String(firebaseAdminState.initialized)} errorCode=${firebaseAdminState.errorCode || 'NONE'}`,
     );
     if (firebaseAdminState.mode === 'missing') {
       console.warn(
@@ -1172,14 +1175,22 @@ export async function createTellTvApp(options: TellTvAppOptions = {}): Promise<{
       ? options.supabaseAdapter
       : SupabaseStorageAdapter.fromEnv();
   const supabaseEnvStartup = getSupabaseEnvConfigStatus();
-  if (
+  if (!supabaseAdapter && isProductionRuntime && options.mountFrontend !== false) {
+    const reasonMsg = supabaseEnvStartup.secretKeyInvalidPublic
+      ? 'SUPABASE_SECRET_KEY contiene una clave pública/publishable (anon); se requiere la clave Secret (sb_secret_... / service_role).'
+      : `Faltan variables requeridas: ${supabaseEnvStartup.missingSecrets.join(', ') || 'SUPABASE_URL / SUPABASE_SECRET_KEY'}.`;
+    console.error(
+      `[TELLTV-SUPABASE] Almacenamiento local de videos DESHABILITADO en producción. ${reasonMsg}`,
+    );
+  } else if (
     options.mountFrontend !== false &&
     !supabaseAdapter &&
-    supabaseEnvStartup.missingSecrets.length > 0
+    (supabaseEnvStartup.missingSecrets.length > 0 || supabaseEnvStartup.secretKeyInvalidPublic)
   ) {
-    console.warn(
-      `[TELL TV] Supabase Storage en espera; agrega en Secrets: ${supabaseEnvStartup.missingSecrets.join(', ')}`,
-    );
+    const waitDetail = supabaseEnvStartup.secretKeyInvalidPublic
+      ? 'SUPABASE_SECRET_KEY contiene una clave pública/publishable (anon).'
+      : `agrega en Secrets: ${supabaseEnvStartup.missingSecrets.join(', ')}`;
+    console.warn(`[TELL TV] Supabase Storage en espera; ${waitDetail}`);
   }
 
   interface AvatarTraceEvent {
@@ -6445,6 +6456,54 @@ export async function createTellTvApp(options: TellTvAppOptions = {}): Promise<{
             mediaUrl = `/api/media/object?path=${encodeURIComponent(uploaded.path)}`;
             previewUrl = '';
           } else {
+            if (isProductionRuntime) {
+              const sbStatus = getSupabaseEnvConfigStatus();
+              const isInvalidPublic = sbStatus.secretKeyInvalidPublic;
+              const errCode = isInvalidPublic
+                ? 'SUPABASE_INVALID_PUBLIC_KEY'
+                : 'SUPABASE_STORAGE_REQUIRED_IN_PRODUCTION';
+              const errMsg = isInvalidPublic
+                ? 'Supabase Storage rechazó la clave configurada: SUPABASE_SECRET_KEY contiene una clave pública/publishable (anon). No se permite almacenamiento local en producción.'
+                : `Supabase Storage no está configurado en producción (${sbStatus.missingSecrets.join(', ') || 'SUPABASE_URL / SUPABASE_SECRET_KEY'}). No se permite fallback a almacenamiento local.`;
+              try {
+                tellDb.db
+                  .prepare(
+                    `UPDATE upload_sessions
+                     SET last_error_stage = ?,
+                         last_error_status = ?,
+                         last_error_message = ?,
+                         updated_at = ?
+                     WHERE upload_id = ?`,
+                  )
+                  .run('supabase_config', 503, errMsg.slice(0, 350), new Date().toISOString(), uploadId);
+              } catch {
+                // Ignore diagnostic update failure
+              }
+              recordUploadTrace(req, 'supabase_result', 'failed', {
+                httpStatus: 503,
+                error: errMsg,
+                details: { operation: 'local_fallback_blocked_in_production', code: errCode, uploadId },
+              });
+              console.error(
+                JSON.stringify({
+                  ts: new Date().toISOString(),
+                  event: 'telltv_supabase_required_blocked',
+                  traceId: req.uploadTraceId,
+                  uploadId,
+                  code: errCode,
+                }),
+              );
+              return {
+                httpStatus: 503,
+                body: {
+                  error: errMsg,
+                  code: errCode,
+                  supabaseError: true,
+                  httpStatus: 503,
+                  traceId: req.uploadTraceId,
+                },
+              };
+            }
             const finalPath = path.resolve(uploadsDir, finalName);
             fs.renameSync(optimizedPath, finalPath);
             stashSeedSyncIfCompressed(finalPath);
@@ -7354,6 +7413,39 @@ export async function createTellTvApp(options: TellTvAppOptions = {}): Promise<{
           mediaUrl = `/api/media/object?path=${encodeURIComponent(uploaded.path)}`;
           previewUrl = '';
         } else if (kind === 'video') {
+          if (isProductionRuntime) {
+            for (const p of cleanupOptPaths) {
+              if (fs.existsSync(p)) fs.unlinkSync(p);
+            }
+            if (fs.existsSync(finalFilePath)) {
+              try {
+                fs.unlinkSync(finalFilePath);
+              } catch {
+                // Ignore temp cleanup error
+              }
+            }
+            const sbStatus = getSupabaseEnvConfigStatus();
+            const isInvalidPublic = sbStatus.secretKeyInvalidPublic;
+            const errCode = isInvalidPublic
+              ? 'SUPABASE_INVALID_PUBLIC_KEY'
+              : 'SUPABASE_STORAGE_REQUIRED_IN_PRODUCTION';
+            const errMsg = isInvalidPublic
+              ? 'Supabase Storage rechazó la clave configurada: SUPABASE_SECRET_KEY contiene una clave pública/publishable (anon). No se permite almacenamiento local en producción.'
+              : `Supabase Storage no está configurado en producción (${sbStatus.missingSecrets.join(', ') || 'SUPABASE_URL / SUPABASE_SECRET_KEY'}). No se permite fallback a almacenamiento local.`;
+            recordUploadTrace(req, 'supabase_result', 'failed', {
+              httpStatus: 503,
+              error: errMsg,
+              details: { operation: 'local_fallback_blocked_in_production_single', code: errCode },
+            });
+            res.status(503).json({
+              error: errMsg,
+              code: errCode,
+              supabaseError: true,
+              httpStatus: 503,
+              traceId: req.uploadTraceId,
+            });
+            return;
+          }
           finalFileName = `${Date.now()}_${crypto.randomUUID()}.mp4`;
           const finalLocalDest = path.resolve(uploadsDir, finalFileName);
           fs.renameSync(finalFilePath, finalLocalDest);
@@ -9440,6 +9532,28 @@ export async function createTellTvApp(options: TellTvAppOptions = {}): Promise<{
         if (meta.contentType && meta.contentType.startsWith('video/')) {
           verifiedMime = meta.contentType.slice(0, 64);
         }
+    } else if (isProductionRuntime) {
+      const sbStatus = getSupabaseEnvConfigStatus();
+      const errCode = !supabaseAdapter
+        ? sbStatus.secretKeyInvalidPublic
+          ? 'SUPABASE_INVALID_PUBLIC_KEY'
+          : 'SUPABASE_STORAGE_REQUIRED_IN_PRODUCTION'
+        : 'REMOTE_SUPABASE_CONFIRMATION_REQUIRED';
+      const errMsg = !supabaseAdapter
+        ? 'Supabase Storage no está disponible en producción; no se puede confirmar ni registrar el video.'
+        : 'En producción cada video debe estar confirmado en Supabase Storage antes de registrarse.';
+      recordUploadTrace(req, 'supabase_result', 'failed', {
+        httpStatus: !supabaseAdapter ? 503 : 400,
+        error: errMsg,
+        details: { operation: 'submit_rejected_unconfirmed_remote', code: errCode },
+      });
+      res.status(!supabaseAdapter ? 503 : 400).json({
+        error: errMsg,
+        code: errCode,
+        supabaseError: true,
+        traceId: req.uploadTraceId,
+      });
+      return;
     } else if (mediaUrl.startsWith('/api/media/') && !mediaUrl.startsWith('/api/media/object')) {
       const localPath = resolveLocalMediaPath(uploadsDir, mediaUrl);
       if (!localPath || !fs.existsSync(localPath)) {

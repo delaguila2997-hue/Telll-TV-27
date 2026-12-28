@@ -34,6 +34,18 @@ export interface PlaybackDiagnosticEvent {
   seedersCount: number;
   chunksVerified: number;
   chunksTotal: number;
+  iceStates?: string[];
+  iceGatheringStates?: string[];
+  signalingStates?: string[];
+  dcStates?: string[];
+  iceCandidateCounts?: {
+    localHost: number;
+    localSrflx: number;
+    remoteHost: number;
+    remoteSrflx: number;
+  };
+  iceFailedCount?: number;
+  iceCheckingTimeoutCount?: number;
 }
 
 export function attachTellTvDirectP2pPlayer(params: {
@@ -122,6 +134,15 @@ export function attachTellTvDirectP2pPlayer(params: {
       seedersCount: t?.seedersCount ?? (deliverySource === 'local_seed' ? 1 : 0),
       chunksVerified: t?.chunksVerified ?? (deliverySource === 'local_seed' ? localSeedChunks?.length || 0 : 0),
       chunksTotal: t?.chunksTotal || manifest?.chunkCount || 0,
+      ...(t?.iceStates ? { iceStates: t.iceStates } : {}),
+      ...(t?.iceGatheringStates ? { iceGatheringStates: t.iceGatheringStates } : {}),
+      ...(t?.signalingStates ? { signalingStates: t.signalingStates } : {}),
+      ...(t?.dcStates ? { dcStates: t.dcStates } : {}),
+      ...(t?.iceCandidateCounts ? { iceCandidateCounts: t.iceCandidateCounts } : {}),
+      ...(t?.iceFailedCount !== undefined ? { iceFailedCount: t.iceFailedCount } : {}),
+      ...(t?.iceCheckingTimeoutCount !== undefined
+        ? { iceCheckingTimeoutCount: t.iceCheckingTimeoutCount }
+        : {}),
     });
   };
 

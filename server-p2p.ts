@@ -8,6 +8,12 @@ export interface P2pIceServerEntry {
   urls: string | string[];
 }
 
+const DEFAULT_PUBLIC_STUN_URLS: string[] = [
+  'stun:stun.l.google.com:19302',
+  'stun:stun1.l.google.com:19302',
+  'stun:stun.cloudflare.com:3478',
+];
+
 export function getP2pIceServers(): {
   iceServers: P2pIceServerEntry[];
   usesPublicBestEffortStun: boolean;
@@ -39,11 +45,23 @@ export function getP2pIceServers(): {
     };
   }
 
-  const stunUrlRaw = String(process.env.P2P_STUN_URL || 'stun:stun.l.google.com:19302').trim();
-  const stunUrl = /^stuns?:/i.test(stunUrlRaw) ? stunUrlRaw : '';
+  const stunUrlRaw = String(process.env.P2P_STUN_URL || '').trim();
+  if (stunUrlRaw) {
+    const rawList = stunUrlRaw
+      .split(/[\s,;]+/)
+      .map((u) => u.trim())
+      .filter(Boolean);
+    const stunOnly = sanitizeStunOnlyIceServers([{ urls: rawList }]);
+    return {
+      iceServers: stunOnly,
+      usesPublicBestEffortStun: stunOnly.length > 0,
+      turnConfigured: false,
+    };
+  }
+
   return {
-    iceServers: stunUrl ? [{ urls: stunUrl }] : [],
-    usesPublicBestEffortStun: Boolean(stunUrl),
+    iceServers: [{ urls: [...DEFAULT_PUBLIC_STUN_URLS] }],
+    usesPublicBestEffortStun: true,
     turnConfigured: false,
   };
 }

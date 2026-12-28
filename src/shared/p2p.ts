@@ -8,6 +8,7 @@ export type P2pFailureReason =
   | 'no_peers'
   | 'ws_disconnected'
   | 'ice_failed'
+  | 'ice_timeout_checking'
   | 'datachannel_closed'
   | 'invalid_manifest'
   | 'missing_or_corrupt_chunks'
@@ -18,7 +19,9 @@ export const P2P_FAILURE_DIAGNOSTICS: Record<P2pFailureReason, string> = {
   no_seeders: 'Falta una fuente P2P: no hay emisores (seed) disponibles con el video en la sala.',
   no_peers: 'No hay espectadores o pares disponibles en la sala P2P.',
   ws_disconnected: 'WebSocket de señalización P2P desconectado o sin respuesta.',
-  ice_failed: 'Negociación ICE WebRTC fallida: no hay ruta directa STUN/host disponible.',
+  ice_failed: 'Negociación ICE WebRTC fallida (estado failed): no hay ruta directa STUN/host disponible.',
+  ice_timeout_checking:
+    'Negociación ICE WebRTC agotó el tiempo de espera durante checking sin alcanzar conexión directa.',
   datachannel_closed: 'RTCDataChannel cerrado o interrumpido durante la verificación o descarga.',
   invalid_manifest: 'Manifiesto P2P inválido, incompleto o credenciales de sala ausentes.',
   missing_or_corrupt_chunks: 'Fragmentos P2P inexistentes, incompletos o corruptos (SHA-256 inválido).',
@@ -227,10 +230,21 @@ export function isValidP2pManifest(m: unknown): m is P2pChunkManifest {
   return true;
 }
 
-export function containsRelayIceCandidate(candidateLine: unknown): boolean {
+export function extractIceCandidateType(
+  candidateLine: unknown,
+): 'host' | 'srflx' | 'prflx' | 'relay' | 'unknown' {
   const line = String(candidateLine || '').toLowerCase();
-  if (!line) return false;
-  return /\btyp\s+relay\b/i.test(line);
+  const match = /\btyp\s+(host|srflx|prflx|relay)\b/i.exec(line);
+  if (!match) return 'unknown';
+  const kind = match[1].toLowerCase();
+  if (kind === 'host' || kind === 'srflx' || kind === 'prflx' || kind === 'relay') {
+    return kind;
+  }
+  return 'unknown';
+}
+
+export function containsRelayIceCandidate(candidateLine: unknown): boolean {
+  return extractIceCandidateType(candidateLine) === 'relay';
 }
 
 export function sanitizeStunOnlyIceServers(
@@ -242,9 +256,16 @@ export function sanitizeStunOnlyIceServers(
     if (!entry || typeof entry !== 'object') continue;
     const rawUrls = (entry as { urls?: unknown }).urls;
     const list = Array.isArray(rawUrls) ? rawUrls : [rawUrls];
-    const stunOnly = list
-      .map((u) => String(u || '').trim())
-      .filter((u) => /^stuns?:/i.test(u) && !/^turns?:/i.test(u));
+    const seen = new Set<string>();
+    const stunOnly: string[] = [];
+    for (const raw of list) {
+      const u = String(raw || '').trim();
+      if (!u || !/^stuns?:/i.test(u) || /^turns?:/i.test(u)) continue;
+      const key = u.toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      stunOnly.push(u);
+    }
     if (stunOnly.length > 0) {
       result.push({
         urls: stunOnly.length === 1 ? stunOnly[0] : stunOnly,
