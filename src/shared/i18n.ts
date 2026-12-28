@@ -305,6 +305,11 @@ export interface TranslationDictionary {
     slotLabel: string;
     syncingSignal: string;
     reserveASlot: string;
+    emptySlotStepsTitle: string;
+    emptySlotStep1: string;
+    emptySlotStep2: string;
+    emptySlotStep3: string;
+    emptySlotStep4: string;
     loadingStream: string;
     globalSignalSubtitle: string;
     showComments: string;
@@ -957,6 +962,11 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       slotLabel: 'Slot',
       syncingSignal: 'Syncing broadcast signal...',
       reserveASlot: 'Reserve a slot',
+      emptySlotStepsTitle: 'How to appear on Tell TV',
+      emptySlotStep1: 'Download Tell TV on Google Play Store.',
+      emptySlotStep2: 'Reserve a slot.',
+      emptySlotStep3: 'When it is your turn, upload a video up to 40 MB and 60 seconds.',
+      emptySlotStep4: 'Show it to everyone!',
       loadingStream: 'Loading broadcast...',
       globalSignalSubtitle: 'TELL TV Global Signal',
       showComments: 'Comments',
@@ -1626,6 +1636,11 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       slotLabel: 'Turno',
       syncingSignal: 'Sincronizando señal...',
       reserveASlot: 'Reservar un turno',
+      emptySlotStepsTitle: 'Cómo aparecer en Tell TV',
+      emptySlotStep1: 'Descarga Tell TV en Google Play Store.',
+      emptySlotStep2: 'Reserva un turno.',
+      emptySlotStep3: 'Cuando sea tu turno, sube un video de hasta 40 MB y 60 seg.',
+      emptySlotStep4: '¡Muéstralo a todos!',
       loadingStream: 'Cargando transmisión...',
       globalSignalSubtitle: 'Señal mundial TELL TV',
       showComments: 'Comentarios',

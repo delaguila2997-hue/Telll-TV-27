@@ -32,7 +32,7 @@ import {
   type P2pFailureReason,
   type P2pVerifyStage,
 } from '../../shared/p2p';
-import type { TranslationDictionary } from '../../shared/i18n';
+import { TRANSLATIONS, type TranslationDictionary } from '../../shared/i18n';
 import {
   TOTAL_DAILY_BLOCKS,
   TOTAL_DAILY_SEGMENTS,
@@ -915,7 +915,7 @@ function OwnerPrivateBroadcastView({
                   </button>
                 </div>
               ) : (
-                <div className="space-y-2.5 max-w-xs">
+                <div className="space-y-2.5 max-w-xs w-full pt-10 pb-16">
                   <p className="text-xs font-mono text-zinc-500">
                     {activeVideo
                       ? t.broadcast.contentCompletedWaiting
@@ -926,15 +926,31 @@ function OwnerPrivateBroadcastView({
                       ? `${t.broadcast.slotLabel} #${String(liveClock.currentSegmentNumber).padStart(3, '0')} / ${TOTAL_DAILY_SEGMENTS}`
                       : t.broadcast.syncingSignal}
                   </p>
-                  {!activeVideo && (
-                    <button
-                      type="button"
-                      onClick={onNavigateToTurnos}
-                      className="mt-2 min-h-[44px] px-4 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-semibold transition-colors"
+                  {[TRANSLATIONS.en.broadcast, TRANSLATIONS.es.broadcast].map((langDict, blockIdx) => (
+                    <div
+                      key={blockIdx}
+                      className="rounded-2xl border border-zinc-800/90 bg-zinc-950/90 p-3 text-left space-y-1.5"
                     >
-                      {t.broadcast.reserveASlot}
-                    </button>
-                  )}
+                      <p className="text-[11px] font-mono font-semibold uppercase tracking-wider text-red-400">
+                        {langDict.emptySlotStepsTitle}
+                      </p>
+                      <ol className="space-y-1 text-xs text-zinc-200 leading-snug">
+                        {[
+                          langDict.emptySlotStep1,
+                          langDict.emptySlotStep2,
+                          langDict.emptySlotStep3,
+                          langDict.emptySlotStep4,
+                        ].map((stepText, idx) => (
+                          <li key={idx} className="flex items-start gap-2">
+                            <span className="w-4 h-4 rounded-full bg-red-600/20 border border-red-500/40 text-red-300 text-[10px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
+                              {idx + 1}
+                            </span>
+                            <span>{stepText}</span>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                  ))}
                 </div>
               )}
             </div>
