@@ -1,0 +1,238 @@
+{
+  "assumptions": [
+    "Simulation only \u2014 NOT live load-test measurements.",
+    "Assumes 100% continuous viewing of 60-second slots at stated average file size.",
+    "Hybrid P2P offload depends strongly on mobile symmetric NAT/CGNAT (STUN-only without TURN typically achieves 30-60% direct mesh on mixed mobile networks).",
+    "Single Express/SQLite Node.js process can hold signaling WS comfortably up to ~5,000-10,000 peers depending on RAM/ulimit; 50k-100k requires horizontal sharding/Redis pubsub."
+  ],
+  "scenarios": {
+    "http_only_8mb": [
+      {
+        "viewers": 100,
+        "video_mb": 8.0,
+        "p2p_offload_ratio": 0.0,
+        "origin_mbps_sustained": 111.85,
+        "origin_gb_per_hour": 46.88,
+        "ws_signaling_mbps_est": 0.0,
+        "single_node_ws_feasible_approx": true
+      },
+      {
+        "viewers": 1000,
+        "video_mb": 8.0,
+        "p2p_offload_ratio": 0.0,
+        "origin_mbps_sustained": 1118.48,
+        "origin_gb_per_hour": 468.75,
+        "ws_signaling_mbps_est": 0.0,
+        "single_node_ws_feasible_approx": true
+      },
+      {
+        "viewers": 10000,
+        "video_mb": 8.0,
+        "p2p_offload_ratio": 0.0,
+        "origin_mbps_sustained": 11184.81,
+        "origin_gb_per_hour": 4687.5,
+        "ws_signaling_mbps_est": 0.0,
+        "single_node_ws_feasible_approx": true
+      },
+      {
+        "viewers": 100000,
+        "video_mb": 8.0,
+        "p2p_offload_ratio": 0.0,
+        "origin_mbps_sustained": 111848.11,
+        "origin_gb_per_hour": 46875.0,
+        "ws_signaling_mbps_est": 0.0,
+        "single_node_ws_feasible_approx": false
+      }
+    ],
+    "http_only_40mb": [
+      {
+        "viewers": 100,
+        "video_mb": 40.0,
+        "p2p_offload_ratio": 0.0,
+        "origin_mbps_sustained": 559.24,
+        "origin_gb_per_hour": 234.38,
+        "ws_signaling_mbps_est": 0.0,
+        "single_node_ws_feasible_approx": true
+      },
+      {
+        "viewers": 1000,
+        "video_mb": 40.0,
+        "p2p_offload_ratio": 0.0,
+        "origin_mbps_sustained": 5592.41,
+        "origin_gb_per_hour": 2343.75,
+        "ws_signaling_mbps_est": 0.0,
+        "single_node_ws_feasible_approx": true
+      },
+      {
+        "viewers": 10000,
+        "video_mb": 40.0,
+        "p2p_offload_ratio": 0.0,
+        "origin_mbps_sustained": 55924.05,
+        "origin_gb_per_hour": 23437.5,
+        "ws_signaling_mbps_est": 0.0,
+        "single_node_ws_feasible_approx": true
+      },
+      {
+        "viewers": 100000,
+        "video_mb": 40.0,
+        "p2p_offload_ratio": 0.0,
+        "origin_mbps_sustained": 559240.53,
+        "origin_gb_per_hour": 234375.0,
+        "ws_signaling_mbps_est": 0.0,
+        "single_node_ws_feasible_approx": false
+      }
+    ],
+    "hybrid_45pct_p2p_8mb": [
+      {
+        "viewers": 100,
+        "video_mb": 8.0,
+        "p2p_offload_ratio": 0.45,
+        "origin_mbps_sustained": 61.52,
+        "origin_gb_per_hour": 25.78,
+        "ws_signaling_mbps_est": 0.2,
+        "single_node_ws_feasible_approx": true
+      },
+      {
+        "viewers": 1000,
+        "video_mb": 8.0,
+        "p2p_offload_ratio": 0.45,
+        "origin_mbps_sustained": 615.16,
+        "origin_gb_per_hour": 257.81,
+        "ws_signaling_mbps_est": 2.0,
+        "single_node_ws_feasible_approx": true
+      },
+      {
+        "viewers": 10000,
+        "video_mb": 8.0,
+        "p2p_offload_ratio": 0.45,
+        "origin_mbps_sustained": 6151.65,
+        "origin_gb_per_hour": 2578.12,
+        "ws_signaling_mbps_est": 20.0,
+        "single_node_ws_feasible_approx": true
+      },
+      {
+        "viewers": 100000,
+        "video_mb": 8.0,
+        "p2p_offload_ratio": 0.45,
+        "origin_mbps_sustained": 61516.46,
+        "origin_gb_per_hour": 25781.25,
+        "ws_signaling_mbps_est": 200.0,
+        "single_node_ws_feasible_approx": false
+      }
+    ],
+    "hybrid_45pct_p2p_40mb": [
+      {
+        "viewers": 100,
+        "video_mb": 40.0,
+        "p2p_offload_ratio": 0.45,
+        "origin_mbps_sustained": 307.58,
+        "origin_gb_per_hour": 128.91,
+        "ws_signaling_mbps_est": 0.2,
+        "single_node_ws_feasible_approx": true
+      },
+      {
+        "viewers": 1000,
+        "video_mb": 40.0,
+        "p2p_offload_ratio": 0.45,
+        "origin_mbps_sustained": 3075.82,
+        "origin_gb_per_hour": 1289.06,
+        "ws_signaling_mbps_est": 2.0,
+        "single_node_ws_feasible_approx": true
+      },
+      {
+        "viewers": 10000,
+        "video_mb": 40.0,
+        "p2p_offload_ratio": 0.45,
+        "origin_mbps_sustained": 30758.23,
+        "origin_gb_per_hour": 12890.63,
+        "ws_signaling_mbps_est": 20.0,
+        "single_node_ws_feasible_approx": true
+      },
+      {
+        "viewers": 100000,
+        "video_mb": 40.0,
+        "p2p_offload_ratio": 0.45,
+        "origin_mbps_sustained": 307582.29,
+        "origin_gb_per_hour": 128906.25,
+        "ws_signaling_mbps_est": 200.0,
+        "single_node_ws_feasible_approx": false
+      }
+    ],
+    "hybrid_75pct_p2p_8mb": [
+      {
+        "viewers": 100,
+        "video_mb": 8.0,
+        "p2p_offload_ratio": 0.75,
+        "origin_mbps_sustained": 27.96,
+        "origin_gb_per_hour": 11.72,
+        "ws_signaling_mbps_est": 0.2,
+        "single_node_ws_feasible_approx": true
+      },
+      {
+        "viewers": 1000,
+        "video_mb": 8.0,
+        "p2p_offload_ratio": 0.75,
+        "origin_mbps_sustained": 279.62,
+        "origin_gb_per_hour": 117.19,
+        "ws_signaling_mbps_est": 2.0,
+        "single_node_ws_feasible_approx": true
+      },
+      {
+        "viewers": 10000,
+        "video_mb": 8.0,
+        "p2p_offload_ratio": 0.75,
+        "origin_mbps_sustained": 2796.2,
+        "origin_gb_per_hour": 1171.88,
+        "ws_signaling_mbps_est": 20.0,
+        "single_node_ws_feasible_approx": true
+      },
+      {
+        "viewers": 100000,
+        "video_mb": 8.0,
+        "p2p_offload_ratio": 0.75,
+        "origin_mbps_sustained": 27962.03,
+        "origin_gb_per_hour": 11718.75,
+        "ws_signaling_mbps_est": 200.0,
+        "single_node_ws_feasible_approx": false
+      }
+    ],
+    "p2p_only_theoretical_8mb": [
+      {
+        "viewers": 100,
+        "video_mb": 8.0,
+        "p2p_offload_ratio": 1.0,
+        "origin_mbps_sustained": 0.0,
+        "origin_gb_per_hour": 0.0,
+        "ws_signaling_mbps_est": 0.2,
+        "single_node_ws_feasible_approx": true
+      },
+      {
+        "viewers": 1000,
+        "video_mb": 8.0,
+        "p2p_offload_ratio": 1.0,
+        "origin_mbps_sustained": 0.0,
+        "origin_gb_per_hour": 0.0,
+        "ws_signaling_mbps_est": 2.0,
+        "single_node_ws_feasible_approx": true
+      },
+      {
+        "viewers": 10000,
+        "video_mb": 8.0,
+        "p2p_offload_ratio": 1.0,
+        "origin_mbps_sustained": 0.0,
+        "origin_gb_per_hour": 0.0,
+        "ws_signaling_mbps_est": 20.0,
+        "single_node_ws_feasible_approx": true
+      },
+      {
+        "viewers": 100000,
+        "video_mb": 8.0,
+        "p2p_offload_ratio": 1.0,
+        "origin_mbps_sustained": 0.0,
+        "origin_gb_per_hour": 0.0,
+        "ws_signaling_mbps_est": 200.0,
+        "single_node_ws_feasible_approx": false
+      }
+    ]
+  }
+}

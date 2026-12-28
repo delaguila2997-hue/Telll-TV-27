@@ -1,0 +1,114 @@
+{
+  "ok": true,
+  "total_daily_segments": 1437,
+  "window_size": 6,
+  "max_authorized_seen": 6,
+  "invariant_le_6_held": true,
+  "violations": [],
+  "checkpoints": {
+    "after_turn_0": {
+      "last_completed_turn": 0,
+      "window": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "newly_notified": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "after_turn_1": {
+      "last_completed_turn": 1,
+      "window": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "newly_notified": [
+        7
+      ]
+    },
+    "after_turn_11": {
+      "last_completed_turn": 11,
+      "window": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "newly_notified": [
+        17
+      ]
+    },
+    "after_turn_201": {
+      "last_completed_turn": 201,
+      "window": [
+        202,
+        203,
+        204,
+        205,
+        206,
+        207
+      ],
+      "newly_notified": [
+        207
+      ]
+    },
+    "after_turn_1431": {
+      "last_completed_turn": 1431,
+      "window": [
+        1432,
+        1433,
+        1434,
+        1435,
+        1436,
+        1437
+      ],
+      "newly_notified": [
+        1437
+      ]
+    },
+    "after_turn_1437": {
+      "last_completed_turn": 1437,
+      "window": [],
+      "newly_notified": []
+    }
+  },
+  "day_rollover": {
+    "previous_cycle": "2026-12-20",
+    "previous_last_completed": 1437,
+    "new_cycle": "2026-12-21",
+    "new_last_completed": 0,
+    "new_window": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "counts": {
+    "allowed_attempts": 1437,
+    "blocked_attempts": 2868,
+    "double_completion_checks": 1438,
+    "early_upload_checks": 1437,
+    "restart_checks": 5,
+    "concurrent_checks": 5,
+    "notifications_cycle_a": 1437
+  },
+  "timestamp": "2026-12-20T14:12:09Z"
+}

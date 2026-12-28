@@ -1,0 +1,6 @@
+label,target_mb_60s,resolution,fps,video_kbps,audio_kbps,sample_10s_bytes,projected_60s_mb,encode_10s_sec,projected_encode_60s_sec,psnr_db,ssim,moov_before_mdat,has_video,has_audio,duration_s,null_decode_ok,est_dl_2mbps_s,est_dl_5mbps_s,egress_1000_full_viewers_gb_day
+target_2MB_min,2,360x640,30,210,48,316962,1.81,2.29,13.7,31.81,0.936,True,True,True,10.01,True,7.24,2.9,2540.0
+target_5MB_min,5,540x960,30,590,64,828610,4.74,3.36,20.2,34.67,0.9613,True,True,True,10.01,True,18.96,7.58,6651.7
+target_8MB_min,8,720x1280,30,980,96,1350257,7.73,4.15,24.9,38.0,0.9834,True,True,True,10.01,True,30.92,12.37,10847.7
+target_10MB_min,10,720x1280,30,1260,96,1694910,9.7,4.25,25.5,39.1,0.9863,True,True,True,10.01,True,38.8,15.52,13612.2
+target_20MB_min,20,720x1280,30,2600,128,3378309,19.33,4.68,28.1,42.99,0.9944,True,True,True,10.01,True,77.32,30.93,27126.2

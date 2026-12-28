@@ -1,0 +1,54 @@
+{
+  "generated_at_utc": "2026-12-19T08:34:06.005099+00:00",
+  "evidence_type": "formal_state_machine_and_sqlite_verification",
+  "schedule_math": {
+    "cycle_start_gt": "2026-12-19T12:03:00-06:00",
+    "cycle_end_gt": "2026-12-20T12:00:00-06:00",
+    "transition_end_gt": "2026-12-20T12:03:00-06:00",
+    "broadcast_seconds": 86220,
+    "transition_seconds": 180,
+    "total_cycle_seconds": 86400,
+    "slots_count": 1437
+  },
+  "queue_state_machine": {
+    "initial_grants": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "after_slot_1_done": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "after_slot_2_done": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "after_slot_3_done": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "duplicate_reservation_blocked": true,
+    "premature_slot_6_blocked": true,
+    "premature_slot_10_blocked": true,
+    "day_rollover_isolated": true
+  },
+  "mobile_cache_policy_mb": {
+    "video_size_mb": 5.0,
+    "unbounded_full_day_mb": 7185.0,
+    "bounded_current_plus_next_mb": 10.0,
+    "bounded_prev_cur_next_mb": 15.0,
+    "memory_reduction_pct": 99.86
+  }
+}

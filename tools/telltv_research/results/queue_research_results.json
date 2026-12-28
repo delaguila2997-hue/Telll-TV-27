@@ -1,0 +1,151 @@
+{
+  "schedule_math": {
+    "live_slots": 1437,
+    "slot_duration_seconds": 60,
+    "live_minutes": 1437,
+    "transition_window_gt": "12:00:00 - 12:03:00 PM (UTC-6)",
+    "transition_minutes": 3,
+    "sum_minutes": 1440,
+    "minutes_in_day": 1440,
+    "exact_match": true
+  },
+  "start_at_slot_1": {
+    "initial": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "after_r1_done": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "after_r2_done": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "after_r3_done": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "passed": true
+  },
+  "start_at_slot_400": {
+    "note": "Exact 6-slot window is [400..405] (6 slots). Prompt text mentioned '400 al 406' (7 numbers) alongside 'Finaliza 400: se habilita 406' which proves k=6.",
+    "initial": [
+      400,
+      401,
+      402,
+      403,
+      404,
+      405
+    ],
+    "after_400_done": [
+      401,
+      402,
+      403,
+      404,
+      405,
+      406
+    ],
+    "after_401_done": [
+      402,
+      403,
+      404,
+      405,
+      406,
+      407
+    ],
+    "after_402_done": [
+      403,
+      404,
+      405,
+      406,
+      407,
+      408
+    ],
+    "passed": true
+  },
+  "end_of_day_boundary": {
+    "passed": true,
+    "slots_tested": [
+      1433,
+      1434,
+      1435,
+      1436,
+      1437
+    ]
+  },
+  "restart_persistence": {
+    "before": [
+      10,
+      12,
+      15,
+      18,
+      20,
+      22
+    ],
+    "after": [
+      10,
+      12,
+      15,
+      18,
+      20,
+      22
+    ],
+    "passed": true
+  },
+  "gaps_and_admin_exempt": {
+    "authorized": [
+      10,
+      50,
+      100,
+      120,
+      200,
+      300
+    ],
+    "admin_slot_consumed_window": false,
+    "passed": true
+  },
+  "property_fuzz_500_ops": {
+    "ops": 500,
+    "total_grants_issued": 137,
+    "duplicate_grant_attempts": 0,
+    "max_window_violation": false,
+    "passed": true
+  },
+  "late_earlier_slot_behavior": {
+    "kept_active_grants_no_mid_upload_revocation": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "next_freed_slot_went_to": 7,
+    "after_r10_done": [
+      7,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "passed": true
+  }
+}

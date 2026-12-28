@@ -1,0 +1,56 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Bloqueo global por defecto
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        request.auth.token.email is string &&
+        request.auth.token.email.lower() == 'delaguila2997@gmail.com';
+    }
+
+    function isAllowedTempVideo() {
+      return request.resource != null &&
+        request.resource.size > 0 &&
+        request.resource.size <= 250 * 1024 * 1024 &&
+        (
+          request.resource.contentType.matches('video/.*') ||
+          request.resource.contentType == 'application/mp4' ||
+          request.resource.contentType == 'application/x-matroska'
+        );
+    }
+
+    // Ruta temporal principal de videos subidos desde galería: videos/{uid}/{videoId}/{fileName}
+    match /videos/{uid}/{videoId}/{fileName} {
+      // Nunca permitir listar carpetas ni descubrir archivos de otros usuarios
+      allow list: if false;
+      // Lectura puntual solo de un objeto existente por enlace autorizado de reproducción
+      allow get: if resource != null;
+      // Solo el dueño autenticado puede escribir o reemplazar en su propia ruta con formato y tamaño válidos
+      allow create, update: if isOwner(uid) && isAllowedTempVideo();
+      // Solo el dueño (o administración) puede eliminar su archivo; la limpieza tras emisión corre en servidor/Cloud Functions
+      allow delete: if isOwner(uid) || isAdmin();
+    }
+
+    // Ruta alternativa por usuario: uploads/{uid}/...
+    match /uploads/{uid}/{allPaths=**} {
+      allow list: if false;
+      allow get: if resource != null;
+      allow create, update: if isOwner(uid) && isAllowedTempVideo();
+      allow delete: if isOwner(uid) || isAdmin();
+    }
+  }
+}

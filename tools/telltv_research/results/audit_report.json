@@ -1,0 +1,754 @@
+{
+  "generated_at_utc": "2026-12-19T23:46:09.076274+00:00",
+  "evidence_type": "real_codebase_static_audit",
+  "git_available": false,
+  "summary": {
+    "total_files": 112,
+    "code_files": 62,
+    "zero_byte_count": 0,
+    "tiny_file_count": 9,
+    "broken_import_count": 0,
+    "missing_required_count": 0,
+    "backend_route_count": 100,
+    "disconnected_src_count": 1,
+    "duplicate_function_count": 18,
+    "unused_dep_candidates": [
+      "@capacitor/android",
+      "@capacitor/app",
+      "@capacitor/cli",
+      "@capacitor/core",
+      "@types/multer",
+      "@types/ws",
+      "eslint",
+      "hls.js"
+    ],
+    "direct_target_write_risk_count": 2
+  },
+  "zero_byte_files": [],
+  "tiny_files": [
+    {
+      "path": ".gitignore",
+      "bytes": 73
+    },
+    {
+      "path": "capacitor.config.json",
+      "bytes": 253
+    },
+    {
+      "path": "eslint.config.js",
+      "bytes": 227
+    },
+    {
+      "path": "firebase-applet-config.json",
+      "bytes": 286
+    },
+    {
+      "path": "metadata.json",
+      "bytes": 295
+    },
+    {
+      "path": "storage-lifecycle.json",
+      "bytes": 223
+    },
+    {
+      "path": "functions/.gitignore",
+      "bytes": 37
+    },
+    {
+      "path": "src/main.tsx",
+      "bytes": 159
+    },
+    {
+      "path": "src/types/media-bins.d.ts",
+      "bytes": 209
+    }
+  ],
+  "broken_imports": [],
+  "missing_required": [],
+  "disconnected_src_modules": [
+    "src/components/wallet/WalletView.tsx"
+  ],
+  "duplicate_functions": {
+    "activeEnv": [
+      "functions/lib/index.js",
+      "functions/src/index.ts"
+    ],
+    "asObject": [
+      "functions/lib/index.js",
+      "functions/src/index.ts",
+      "server-payments.ts"
+    ],
+    "assertAuthoritativeOrReject": [
+      "functions/lib/index.js",
+      "functions/src/index.ts"
+    ],
+    "buildSlotDefinition": [
+      "functions/lib/index.js",
+      "functions/src/index.ts",
+      "src/shared/schedule.ts"
+    ],
+    "checkFirestoreRateLimit": [
+      "functions/lib/index.js",
+      "functions/src/index.ts"
+    ],
+    "computeBackoffDelayMs": [
+      "functions/lib/index.js",
+      "functions/src/index.ts",
+      "server-storage.ts"
+    ],
+    "creditPaymentTransaction": [
+      "functions/lib/index.js",
+      "functions/src/index.ts"
+    ],
+    "cycleStartEpochMs": [
+      "functions/lib/index.js",
+      "functions/src/index.ts"
+    ],
+    "deleteFirestoreQueryInBatches": [
+      "functions/lib/index.js",
+      "functions/src/index.ts"
+    ],
+    "deleteStorageWithVerificationAndQueue": [
+      "functions/lib/index.js",
+      "functions/src/index.ts"
+    ],
+    "executeSynchronizedAccountDeletionInFirebase": [
+      "functions/lib/index.js",
+      "functions/src/index.ts"
+    ],
+    "formatUtcDateYmd": [
+      "functions/lib/index.js",
+      "functions/src/index.ts"
+    ],
+    "getCurrentCycleId": [
+      "functions/lib/index.js",
+      "functions/src/index.ts"
+    ],
+    "getStringProp": [
+      "functions/lib/index.js",
+      "functions/src/index.ts"
+    ],
+    "isFunctionsAuthoritative": [
+      "functions/lib/index.js",
+      "functions/src/index.ts"
+    ],
+    "setCorsHeaders": [
+      "functions/lib/index.js",
+      "functions/src/index.ts"
+    ],
+    "sha256Hex": [
+      "src/lib/p2p/p2pSeedStore.ts",
+      "src/lib/p2p/p2pSwarmClient.ts"
+    ],
+    "verifyAuthAndAppCheck": [
+      "functions/lib/index.js",
+      "functions/src/index.ts"
+    ]
+  },
+  "categories": {
+    "playback": [
+      "server-storage.ts",
+      "server.ts",
+      "src/components/broadcast/LiveBroadcastView.tsx",
+      "src/components/creator/CreatorApp.tsx",
+      "src/components/profile/ProfileView.tsx",
+      "src/components/turnos/TurnosView.tsx",
+      "src/components/turnos/VideoUploadModal.tsx",
+      "src/lib/p2p/hlsP2pPlayer.ts",
+      "src/types/telltv.ts",
+      "tests/telltv-e2e.test.ts",
+      "tests/telltv-hls-p2p.test.ts",
+      "tests/telltv-hybrid-playback.test.ts",
+      "tests/telltv-integral-update.test.ts",
+      "tests/telltv-large-tus-and-queue.test.ts",
+      "tests/telltv-p2p-deep-audit.test.ts",
+      "tests/telltv-p2p-direct-only.test.ts",
+      "tests/telltv-playback-recovery.test.ts",
+      "tests/telltv-prompt-maestro.test.ts"
+    ],
+    "storage": [
+      "server-storage.ts",
+      "server.ts",
+      "src/components/turnos/TurnosView.tsx",
+      "src/components/turnos/VideoUploadModal.tsx",
+      "src/context/AuthContext.tsx",
+      "src/lib/accountDeletion.ts",
+      "src/lib/p2p/p2pSeedStore.ts",
+      "src/lib/p2p/p2pSwarmClient.ts",
+      "src/shared/i18n.ts",
+      "tests/telltv-avatar-supabase.test.ts",
+      "tests/telltv-cleanup-and-podium.test.ts",
+      "tests/telltv-hls-p2p.test.ts",
+      "tests/telltv-hybrid-playback.test.ts",
+      "tests/telltv-integral-update.test.ts",
+      "tests/telltv-large-tus-and-queue.test.ts",
+      "tests/telltv-master-queue-and-40mb.test.ts",
+      "tests/telltv-p2p-direct-only.test.ts",
+      "tests/telltv-playback-recovery.test.ts",
+      "tests/telltv-prompt-maestro.test.ts"
+    ],
+    "p2p": [
+      "server-p2p.ts",
+      "server.ts",
+      "src/App.tsx",
+      "src/lib/p2p/deviceConstraints.ts",
+      "src/lib/p2p/hlsP2pPlayer.ts",
+      "src/lib/p2p/p2pSwarmClient.ts",
+      "src/shared/i18n.ts",
+      "src/shared/p2p.ts",
+      "tests/telltv-p2p-deep-audit.test.ts",
+      "tests/telltv-p2p-direct-only.test.ts"
+    ],
+    "hls": [
+      "server-hls.ts",
+      "server-storage.ts",
+      "server.ts",
+      "tests/telltv-hls-p2p.test.ts",
+      "tests/telltv-hybrid-playback.test.ts",
+      "tests/telltv-master-queue-and-40mb.test.ts",
+      "tests/telltv-p2p-direct-only.test.ts"
+    ],
+    "upload_compression": [
+      "server-db.ts",
+      "server-hls.ts",
+      "server-storage.ts",
+      "server.ts",
+      "src/lib/api.ts",
+      "src/lib/media/localVideoOptimizer.ts",
+      "src/shared/i18n.ts",
+      "src/types/media-bins.d.ts",
+      "tests/telltv-avatar-supabase.test.ts",
+      "tests/telltv-cleanup-and-podium.test.ts",
+      "tests/telltv-e2e.test.ts",
+      "tests/telltv-hls-p2p.test.ts",
+      "tests/telltv-hybrid-playback.test.ts",
+      "tests/telltv-integral-update.test.ts",
+      "tests/telltv-large-tus-and-queue.test.ts",
+      "tests/telltv-master-queue-and-40mb.test.ts",
+      "tests/telltv-p2p-direct-only.test.ts",
+      "tests/telltv-playback-recovery.test.ts",
+      "tests/telltv-prompt-maestro.test.ts"
+    ],
+    "schedule_queue": [
+      "firestore.rules.test.ts",
+      "server-db.ts",
+      "server-storage.ts",
+      "server.ts",
+      "src/components/broadcast/LiveBroadcastView.tsx",
+      "src/components/creator/CreatorApp.tsx",
+      "src/shared/schedule.ts",
+      "tests/telltv-cleanup-and-podium.test.ts",
+      "tests/telltv-complemento.test.ts",
+      "tests/telltv-e2e.test.ts",
+      "tests/telltv-hybrid-playback.test.ts",
+      "tests/telltv-integral-update.test.ts",
+      "tests/telltv-master-queue-and-40mb.test.ts",
+      "tests/telltv-p2p-direct-only.test.ts",
+      "tests/telltv-playback-recovery.test.ts",
+      "tests/telltv-prompt-maestro.test.ts"
+    ]
+  },
+  "backend_routes_sample": [
+    {
+      "method": "POST",
+      "path": "/api/webhooks/recurrente"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/media/prepare/chunk/:prepId"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/media/upload/chunk/:uploadId"
+    },
+    {
+      "method": "GET",
+      "path": "/api/health"
+    },
+    {
+      "method": "POST",
+      "path": "/api/channel/presence/heartbeat"
+    },
+    {
+      "method": "POST",
+      "path": "/api/channel/presence/leave"
+    },
+    {
+      "method": "GET",
+      "path": "/api/channel/viewers"
+    },
+    {
+      "method": "GET",
+      "path": "/api/channel/viewers/stream"
+    },
+    {
+      "method": "GET",
+      "path": "/api/schedule/now"
+    },
+    {
+      "method": "GET",
+      "path": "/api/schedule/today"
+    },
+    {
+      "method": "GET",
+      "path": "/api/schedule/cycle/:cycleId"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/sync-index"
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile/public/:uid"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/profile/photo"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/profile/photo"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/profile/bio"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/profile/preferences"
+    },
+    {
+      "method": "POST",
+      "path": "/api/social/follow"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/check-username/:username"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login-with-identifier"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/recovery/request"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/recovery/verify"
+    },
+    {
+      "method": "GET",
+      "path": "/api/account/pending-deletion"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/account/delete"
+    },
+    {
+      "method": "POST",
+      "path": "/api/account/delete"
+    },
+    {
+      "method": "GET",
+      "path": "/api/account/deletion-status/:uid"
+    },
+    {
+      "method": "POST",
+      "path": "/api/media/authorize-upload"
+    },
+    {
+      "method": "GET",
+      "path": "/api/media/upload/limits"
+    },
+    {
+      "method": "POST",
+      "path": "/api/media/upload/init"
+    },
+    {
+      "method": "POST",
+      "path": "/api/media/upload/heartbeat/:uploadId"
+    },
+    {
+      "method": "POST",
+      "path": "/api/media/prepare/init"
+    },
+    {
+      "method": "GET",
+      "path": "/api/media/prepare/status/:prepId"
+    },
+    {
+      "method": "POST",
+      "path": "/api/media/prepare/compress/:prepId"
+    },
+    {
+      "method": "GET",
+      "path": "/api/media/prepare/download/:prepId"
+    },
+    {
+      "method": "GET",
+      "path": "/api/media/upload/status/:uploadId"
+    },
+    {
+      "method": "POST",
+      "path": "/api/media/upload/complete/:uploadId"
+    },
+    {
+      "method": "GET",
+      "path": "/api/media/upload/seed-sync/:seedSyncId"
+    },
+    {
+      "method": "GET",
+      "path": "/api/media/upload/seed-sync-video/:videoId"
+    },
+    {
+      "method": "POST",
+      "path": "/api/media/upload"
+    },
+    {
+      "method": "GET",
+      "path": "/api/media/object"
+    },
+    {
+      "method": "GET",
+      "path": "/api/media/hls/:videoId/master.m3u8"
+    },
+    {
+      "method": "GET",
+      "path": "/api/media/hls/:videoId/playlist.m3u8"
+    },
+    {
+      "method": "GET",
+      "path": "/api/media/hls/:videoId/index.m3u8"
+    },
+    {
+      "method": "GET",
+      "path": "/api/media/hls/:videoId/:segmentName"
+    },
+    {
+      "method": "GET",
+      "path": "/api/p2p/config"
+    },
+    {
+      "method": "GET",
+      "path": "/api/p2p/seed-sessions"
+    },
+    {
+      "method": "GET",
+      "path": "/api/p2p/metrics"
+    },
+    {
+      "method": "POST",
+      "path": "/api/p2p/metrics"
+    },
+    {
+      "method": "GET",
+      "path": "/api/creator/moderation-media/:videoId"
+    },
+    {
+      "method": "GET",
+      "path": "/api/media/video/:videoId"
+    },
+    {
+      "method": "GET",
+      "path": "/api/media/:filename"
+    },
+    {
+      "method": "GET",
+      "path": "/api/upload-queue/status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/upload-queue/stream"
+    },
+    {
+      "method": "POST",
+      "path": "/api/upload-queue/notifications/preference"
+    },
+    {
+      "method": "POST",
+      "path": "/api/upload-queue/notifications/ack"
+    },
+    {
+      "method": "GET",
+      "path": "/api/reservations/my"
+    },
+    {
+      "method": "GET",
+      "path": "/api/wallet/me"
+    },
+    {
+      "method": "POST",
+      "path": "/api/reservations/create"
+    },
+    {
+      "method": "POST",
+      "path": "/api/reservations/cancel"
+    },
+    {
+      "method": "GET",
+      "path": "/api/videos/check-duplicate"
+    },
+    {
+      "method": "POST",
+      "path": "/api/videos/submit"
+    },
+    {
+      "method": "GET",
+      "path": "/api/videos/:videoId/status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/videos/:videoId/likes"
+    },
+    {
+      "method": "POST",
+      "path": "/api/videos/:videoId/like"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rankings/daily"
+    },
+    {
+      "method": "GET",
+      "path": "/api/comments/:videoId"
+    },
+    {
+      "method": "POST",
+      "path": "/api/comments"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/comments/:commentId"
+    },
+    {
+      "method": "POST",
+      "path": "/api/comments/:commentId/report"
+    },
+    {
+      "method": "GET",
+      "path": "/api/payments/config"
+    },
+    {
+      "method": "POST",
+      "path": "/api/payments/create-checkout"
+    },
+    {
+      "method": "POST",
+      "path": "/api/payments/reconcile"
+    },
+    {
+      "method": "POST",
+      "path": "/api/payments/sandbox/simulate"
+    },
+    {
+      "method": "GET",
+      "path": "/api/creator/overview"
+    },
+    {
+      "method": "GET",
+      "path": "/api/creator/calendar"
+    },
+    {
+      "method": "POST",
+      "path": "/api/creator/reservations"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/creator/reservations/:reservationId"
+    },
+    {
+      "method": "GET",
+      "path": "/api/creator/scheduled-videos"
+    },
+    {
+      "method": "POST",
+      "path": "/api/creator/scheduled-videos"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/creator/scheduled-videos/:videoId"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/creator/scheduled-videos/:videoId"
+    },
+    {
+      "method": "GET",
+      "path": "/api/creator/deletions"
+    },
+    {
+      "method": "GET",
+      "path": "/api/creator/storage-metrics"
+    },
+    {
+      "method": "POST",
+      "path": "/api/creator/deletions/run"
+    },
+    {
+      "method": "POST",
+      "path": "/api/creator/retention/run"
+    },
+    {
+      "method": "GET",
+      "path": "/api/creator/upload-traces"
+    },
+    {
+      "method": "GET",
+      "path": "/api/creator/avatar-traces"
+    },
+    {
+      "method": "GET",
+      "path": "/api/creator/avatars/status"
+    },
+    {
+      "method": "POST",
+      "path": "/api/creator/avatars/migrate"
+    },
+    {
+      "method": "GET",
+      "path": "/api/creator/diagnostics"
+    },
+    {
+      "method": "POST",
+      "path": "/api/creator/diagnostics/repair"
+    },
+    {
+      "method": "POST",
+      "path": "/api/creator/comments/reports/:reportId/resolve"
+    },
+    {
+      "method": "POST",
+      "path": "/api/creator/videos/:videoId/review"
+    },
+    {
+      "method": "POST",
+      "path": "/api/creator/tokens/override"
+    },
+    {
+      "method": "POST",
+      "path": "/api/creator/users/:uid/status"
+    },
+    {
+      "method": "POST",
+      "path": "/api/creator/incidents"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/creator/incidents/:id"
+    },
+    {
+      "method": "POST",
+      "path": "/api/creator/log-action"
+    },
+    {
+      "method": "GET",
+      "path": "*"
+    }
+  ],
+  "scripts": {
+    "dev": "tsx server.ts",
+    "start": "node server.ts",
+    "build": "vite build",
+    "preview": "vite preview",
+    "clean": "rm -rf dist server.js",
+    "lint": "tsc --noEmit",
+    "cap:sync": "npm run build && npx cap sync android",
+    "cap:open": "npx cap open android"
+  },
+  "dependencies": [
+    "@capacitor/android",
+    "@capacitor/app",
+    "@capacitor/cli",
+    "@capacitor/core",
+    "@firebase/eslint-plugin-security-rules",
+    "@google/genai",
+    "@supabase/supabase-js",
+    "@tailwindcss/vite",
+    "@types/multer",
+    "@types/ws",
+    "@vitejs/plugin-react",
+    "dotenv",
+    "eslint",
+    "express",
+    "ffmpeg-static",
+    "ffprobe-static",
+    "firebase",
+    "firebase-admin",
+    "hls.js",
+    "lucide-react",
+    "motion",
+    "multer",
+    "react",
+    "react-dom",
+    "svix",
+    "tus-js-client",
+    "vite",
+    "ws"
+  ],
+  "dev_dependencies": [
+    "@types/express",
+    "@types/node",
+    "@types/react",
+    "@types/react-dom",
+    "autoprefixer",
+    "esbuild",
+    "tailwindcss",
+    "tsx",
+    "typescript"
+  ],
+  "nonatomic_writes": [
+    {
+      "file": "server.ts",
+      "line": 749,
+      "kind": "temp_or_staging",
+      "code": "fs.copyFileSync(inputPath, passthroughPath);"
+    },
+    {
+      "file": "server.ts",
+      "line": 1113,
+      "kind": "direct_target_write_risk",
+      "code": "fs.copyFileSync(srcPath, tmpPath);"
+    },
+    {
+      "file": "server.ts",
+      "line": 5623,
+      "kind": "intentional_empty_part_init",
+      "code": "fs.writeFileSync(partPath, Buffer.alloc(0));"
+    },
+    {
+      "file": "server.ts",
+      "line": 5852,
+      "kind": "intentional_empty_part_init",
+      "code": "fs.writeFileSync(partPath, Buffer.alloc(0));"
+    },
+    {
+      "file": "server.ts",
+      "line": 12297,
+      "kind": "temp_or_staging",
+      "code": "fs.writeFileSync(tempInputPath, sourceBytes);"
+    },
+    {
+      "file": "server-db.ts",
+      "line": 3525,
+      "kind": "direct_target_write_risk",
+      "code": "fs.writeFileSync(fd, JSON.stringify(legacy, null, 2), 'utf8');"
+    },
+    {
+      "file": "server-hls.ts",
+      "line": 456,
+      "kind": "temp_or_staging",
+      "code": "fs.writeFileSync(path.join(stagingDir, 'master.m3u8'), masterContent, 'utf8');"
+    },
+    {
+      "file": "server-hls.ts",
+      "line": 470,
+      "kind": "temp_or_staging",
+      "code": "fs.writeFileSync(path.join(stagingDir, '.hls-meta.json'), JSON.stringify(meta, null, 2), 'utf8');"
+    }
+  ]
+}

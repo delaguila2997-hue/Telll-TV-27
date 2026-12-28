@@ -1,0 +1,95 @@
+{
+  "category": "A_python_simulation",
+  "warning": "Simulates protocol state machines only; does not validate real browser WebRTC/STUN/NAT.",
+  "transfer_protocol_comparison": [
+    {
+      "protocol": "legacy_single_incoming",
+      "concurrency_per_peer": 2,
+      "trials": 400,
+      "completed_clean": 3,
+      "success_rate_pct": 0.75,
+      "overwrites": 397,
+      "corrupted_transfers": 397,
+      "rejected_unknown_frames": 0,
+      "rejected_duplicate_frames": 0
+    },
+    {
+      "protocol": "legacy_single_incoming",
+      "concurrency_per_peer": 1,
+      "trials": 400,
+      "completed_clean": 400,
+      "success_rate_pct": 100.0,
+      "overwrites": 0,
+      "corrupted_transfers": 0,
+      "rejected_unknown_frames": 0,
+      "rejected_duplicate_frames": 0
+    },
+    {
+      "protocol": "framed_map_by_request_id",
+      "concurrency_per_peer": 2,
+      "trials": 400,
+      "completed_clean": 400,
+      "success_rate_pct": 100.0,
+      "overwrites": 0,
+      "corrupted_transfers": 0,
+      "rejected_unknown_frames": 100,
+      "rejected_duplicate_frames": 100
+    },
+    {
+      "protocol": "framed_map_by_request_id",
+      "concurrency_per_peer": 4,
+      "trials": 400,
+      "completed_clean": 400,
+      "success_rate_pct": 100.0,
+      "overwrites": 0,
+      "corrupted_transfers": 0,
+      "rejected_unknown_frames": 100,
+      "rejected_duplicate_frames": 100
+    }
+  ],
+  "disconnection_policy_comparison": [
+    {
+      "policy": "legacy_immediate_block",
+      "complete_trials": 241,
+      "complete_survived_pct": 0.0,
+      "incomplete_trials": 259,
+      "incomplete_recovered_pct": 0.0,
+      "incomplete_blocked_pct": 100.0,
+      "verified_chunks_lost_on_retry": 0
+    },
+    {
+      "policy": "differentiated_grace_1500ms",
+      "complete_trials": 241,
+      "complete_survived_pct": 100.0,
+      "incomplete_trials": 259,
+      "incomplete_recovered_pct": 31.27,
+      "incomplete_blocked_pct": 68.73,
+      "verified_chunks_lost_on_retry": 0
+    },
+    {
+      "policy": "differentiated_grace_3000ms",
+      "complete_trials": 241,
+      "complete_survived_pct": 100.0,
+      "incomplete_trials": 259,
+      "incomplete_recovered_pct": 66.8,
+      "incomplete_blocked_pct": 33.2,
+      "verified_chunks_lost_on_retry": 0
+    }
+  ],
+  "peer_selection_comparison": [
+    {
+      "strategy": "naive_no_cooldown",
+      "trials": 400,
+      "success_rate_pct": 0.0,
+      "avg_attempts_per_chunk": 5.0,
+      "dead_peer_hits": 2000
+    },
+    {
+      "strategy": "cooldown_plus_unhave",
+      "trials": 400,
+      "success_rate_pct": 100.0,
+      "avg_attempts_per_chunk": 2.0,
+      "dead_peer_hits": 400
+    }
+  ]
+}

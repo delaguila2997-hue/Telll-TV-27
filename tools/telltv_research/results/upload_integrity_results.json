@@ -1,0 +1,38 @@
+{
+  "total_scenarios": 8,
+  "passed": 8,
+  "scenarios": [
+    {
+      "scenario": "1_valid_file",
+      "passed": true
+    },
+    {
+      "scenario": "2_zero_byte_rejected",
+      "passed": true
+    },
+    {
+      "scenario": "3_incomplete_rejected",
+      "passed": true
+    },
+    {
+      "scenario": "4_bad_sha_rejected",
+      "passed": true
+    },
+    {
+      "scenario": "5_interrupted_upload_detected",
+      "passed": true
+    },
+    {
+      "scenario": "6_retry_from_offset_succeeds",
+      "passed": true
+    },
+    {
+      "scenario": "7_post_write_confirmation",
+      "passed": true
+    },
+    {
+      "scenario": "8_crash_recovery_resumable",
+      "passed": true
+    }
+  ]
+}

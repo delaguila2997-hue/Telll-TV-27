@@ -1,0 +1,237 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized TELL TV CREATOR administrator record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "role": { "type": "string", "enum": ["super_admin", "moderator", "operator"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "UsernameReservation": {
+      "title": "UsernameReservation",
+      "description": "Public unique username and generated channel identifier mapping without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 3, "maxLength": 30, "pattern": "^[a-z0-9_]{3,30}$" },
+        "channelName": { "type": "string", "minLength": 10, "maxLength": 37, "pattern": "^channel[a-z0-9_]{3,30}$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "channelName", "updatedAt"]
+    },
+    "PublicUserProfile": {
+      "title": "PublicUserProfile",
+      "description": "Public profile and channel identity for TELL TV creators and viewers. Strictly excludes PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 3, "maxLength": 30, "pattern": "^[a-z0-9_]{3,30}$" },
+        "channelName": { "type": "string", "minLength": 10, "maxLength": 37, "pattern": "^channel[a-z0-9_]{3,30}$" },
+        "bio": { "type": "string", "maxLength": 300 },
+        "photoUrl": { "type": "string", "maxLength": 1000 },
+        "followersCount": { "type": "integer" },
+        "location": { "type": "string", "maxLength": 120 },
+        "termsAcceptedVersion": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["active", "suspended", "deleted"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "channelName", "followersCount", "termsAcceptedVersion", "status", "createdAt", "updatedAt"]
+    },
+    "PrivateUserInfo": {
+      "title": "PrivateUserInfo",
+      "description": "Isolated PII and account preferences accessible only to the owner or authorized administrators.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "phoneCountryCode": { "type": "string", "maxLength": 8, "pattern": "^\\+[1-9][0-9]{0,3}$" },
+        "phoneNumber": { "type": "string", "maxLength": 20, "pattern": "^[0-9]{4,15}$" },
+        "phoneE164": { "type": "string", "maxLength": 24, "pattern": "^\\+[1-9][0-9]{5,15}$" },
+        "location": { "type": "string", "maxLength": 120 },
+        "notificationsEnabled": { "type": "boolean" },
+        "privacyPublicProfile": { "type": "boolean" },
+        "termsAcceptedVersion": { "type": "string", "maxLength": 32 },
+        "termsAcceptedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "email", "termsAcceptedVersion", "termsAcceptedAt", "updatedAt"]
+    },
+    "UserFollower": {
+      "title": "UserFollower",
+      "description": "Follower relationship record under a creator profile.",
+      "type": "object",
+      "properties": {
+        "followerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetUserId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["followerId", "targetUserId", "createdAt"]
+    },
+    "VideoAsset": {
+      "title": "VideoAsset",
+      "description": "Uploaded broadcast video metadata, storage provider linkage, and schedule slot references (private to owner and exclusive admin).",
+      "type": "object",
+      "properties": {
+        "videoId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 3, "maxLength": 30 },
+        "channelName": { "type": "string", "minLength": 10, "maxLength": 37 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "mediaUrl": { "type": "string", "maxLength": 1000 },
+        "storagePath": { "type": "string", "maxLength": 500 },
+        "storageProvider": { "type": "string", "enum": ["supabase", "local", "firebase"] },
+        "supabasePath": { "type": "string", "maxLength": 500 },
+        "supabaseBucket": { "type": "string", "maxLength": 128 },
+        "isAdminManaged": { "type": "boolean" },
+        "scheduledDate": { "type": "string", "maxLength": 20 },
+        "reservationId": { "type": "string", "maxLength": 128 },
+        "mimeType": { "type": "string", "maxLength": 64 },
+        "fileSizeBytes": { "type": "integer" },
+        "durationSeconds": { "type": "number" },
+        "aspectWidth": { "type": "integer" },
+        "aspectHeight": { "type": "integer" },
+        "orientation": { "type": "string", "enum": ["vertical", "horizontal", "square"] },
+        "fileHash": { "type": "string", "minLength": 16, "maxLength": 128 },
+        "segmentType": { "type": "string", "enum": ["paid", "free"] },
+        "cycleId": { "type": "string", "maxLength": 20 },
+        "segmentNumber": { "type": "integer", "description": "1-minute daily slot index from 1 to 1437 (0 if unscheduled admin library video)" },
+        "blockNumber": { "type": "integer", "description": "1-minute block index from 1 to 1437 (0 if unscheduled)" },
+        "endEpochMs": { "type": "integer" },
+        "status": { "type": "string", "enum": ["uploading", "processing", "pending_review", "approved", "rejected", "scheduled", "pending_broadcast", "broadcasted", "saved", "cancelled", "expired"] },
+        "moderationDecision": { "type": "string", "enum": ["pending", "clean", "flagged", "rejected"] },
+        "moderationSummary": { "type": "string", "maxLength": 600 },
+        "rejectionReason": { "type": "string", "maxLength": 400 },
+        "reviewedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["videoId", "ownerId", "username", "channelName", "title", "mediaUrl", "mimeType", "fileSizeBytes", "durationSeconds", "orientation", "fileHash", "segmentType", "cycleId", "segmentNumber", "blockNumber", "status", "createdAt", "updatedAt"]
+    },
+    "SegmentComment": {
+      "title": "SegmentComment",
+      "description": "Viewer comment attached to a broadcast video or live 1-minute segment (1-1437).",
+      "type": "object",
+      "properties": {
+        "commentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "videoId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "cycleId": { "type": "string", "maxLength": 20 },
+        "segmentNumber": { "type": "integer" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUsername": { "type": "string", "minLength": 3, "maxLength": 30 },
+        "authorPhotoUrl": { "type": "string", "maxLength": 1000 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "status": { "type": "string", "enum": ["active", "hidden", "deleted"] },
+        "reportCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["commentId", "videoId", "authorId", "authorUsername", "text", "status", "reportCount", "createdAt", "updatedAt"]
+    },
+    "CommentReport": {
+      "title": "CommentReport",
+      "description": "User report on a comment for TELL TV CREATOR moderation.",
+      "type": "object",
+      "properties": {
+        "reportId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "commentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "videoId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reason": { "type": "string", "minLength": 3, "maxLength": 300 },
+        "status": { "type": "string", "enum": ["pending", "resolved", "dismissed"] },
+        "reviewedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reportId", "commentId", "videoId", "reporterId", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "TermsVersion": {
+      "title": "TermsVersion",
+      "description": "Versioned legal terms and conditions for TELL TV.",
+      "type": "object",
+      "properties": {
+        "version": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "content": { "type": "string", "minLength": 10, "maxLength": 20000 },
+        "active": { "type": "boolean" },
+        "publishedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["version", "title", "content", "active", "publishedAt"]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "Per-user status notifications (video moderation completed, reservation confirmed, etc.).",
+      "type": "object",
+      "properties": {
+        "notificationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "type": { "type": "string", "enum": ["moderation", "reservation", "payment", "system", "schedule"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["notificationId", "userId", "title", "message", "type", "read", "createdAt"]
+    },
+    "ConnectionTest": {
+      "title": "ConnectionTest",
+      "description": "Diagnostic connectivity check document.",
+      "type": "object",
+      "properties": {
+        "ok": { "type": "boolean" }
+      }
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized administrator directory."
+    },
+    "/usernames/{username}": {
+      "schema": { "$ref": "#/entities/UsernameReservation" },
+      "description": "Public unique username and channel mapping."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/PublicUserProfile" },
+      "description": "Public user profiles and channels."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/PrivateUserInfo" },
+      "description": "Isolated user PII and private settings."
+    },
+    "/users/{userId}/followers/{followerId}": {
+      "schema": { "$ref": "#/entities/UserFollower" },
+      "description": "Followers of a user channel."
+    },
+    "/videos/{videoId}": {
+      "schema": { "$ref": "#/entities/VideoAsset" },
+      "description": "Uploaded videos, moderation statuses, and broadcast schedule references."
+    },
+    "/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/SegmentComment" },
+      "description": "Comments on broadcast segments."
+    },
+    "/comment_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/CommentReport" },
+      "description": "Reported comments queue for TELL TV CREATOR."
+    },
+    "/terms_versions/{versionId}": {
+      "schema": { "$ref": "#/entities/TermsVersion" },
+      "description": "Published Terms and Conditions versions."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "User-scoped system and moderation notifications."
+    },
+    "/test/{docId}": {
+      "schema": { "$ref": "#/entities/ConnectionTest" },
+      "description": "Startup Firestore connection check."
+    }
+  }
+}

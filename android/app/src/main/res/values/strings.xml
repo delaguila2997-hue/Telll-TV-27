@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Tell TV</string>
+    <string name="title_activity_main">Tell TV</string>
+    <string name="package_name">com.delaguilacorp.telltv</string>
+    <string name="custom_url_scheme">com.delaguilacorp.telltv</string>
+</resources>

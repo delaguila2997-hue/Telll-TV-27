@@ -1,0 +1,269 @@
+{
+  "generated_at_utc": "2026-12-19T08:34:05.855258+00:00",
+  "evidence_type": "mathematical_model_not_live_network_measurement",
+  "assumptions": {
+    "video_mb_per_60s": 5.0,
+    "slots_per_day": 1437,
+    "avg_slots_watched_per_viewer_day": 15,
+    "supabase_free_egress_gb_month_ref": 5.0,
+    "supabase_free_storage_gb_ref": 1.0,
+    "storage_active_window_6_videos_mb": 30.0
+  },
+  "nat_direct_reachability_pct_model": {
+    "optimistic_wifi": 98.25,
+    "mixed_latam_mobile": 90.19,
+    "severe_cgnat": 79.76
+  },
+  "key_finding_egress_bottleneck": {
+    "single_owner_seed_sync_per_slot_gb_day": 7.02,
+    "single_owner_seed_sync_per_slot_gb_month": 210.5,
+    "warning": "Even with 100% P2P among viewers, 1,437 daily 5 MB videos downloaded once by an owner seed exceed a 5 GB/month free egress budget in < 1 day (0.71 days)."
+  },
+  "investigator_review": {
+    "investigator_a_hypothesis": "Hybrid HTTP baseline + optional WebRTC P2P gives ~99.6% reliability (zero NAT blocks) while offloading 40-60% of egress when peers exist, matching the user's hypothesis.",
+    "investigator_b_counterargument": "Even with Hybrid HTTP+P2P, free-tier Supabase egress (5 GB/mo) is exhausted in hours at 100+ concurrent viewers watching 15 slots/day. P2P-only cuts origin egress dramatically vs HTTP-direct but blocks ~10-44% of mobile CGNAT viewers and breaks completely when no seed is online.",
+    "investigator_c_verification_verdict": "Neither P2P-only nor uncached HTTP-direct solves BOTH reliability and $0 egress at 1,000+ viewers. P2P-only guarantees failure when seed disconnects or NAT is symmetric; Hybrid HTTP+P2P wins on playback reliability and user experience at small scale, while >100 daily active viewers MUST either enforce strict egress-free storage (e.g. CDN/object tier with free egress or cached edge) or accept P2P-only availability limits."
+  },
+  "results": [
+    {
+      "viewers_concurrent": 100,
+      "architecture": "1_http_direct",
+      "availability_pct_est": 99.5,
+      "blocked_by_nat_pct_est": 0.0,
+      "origin_egress_gb_per_slot": 0.49,
+      "origin_egress_gb_per_day_15slots": 7.32,
+      "p2p_offload_pct_est": 0.0,
+      "supabase_free_5gb_month_days": 0.6827,
+      "median_startup_latency_s_est": 1.2,
+      "requires_turn_or_cdn_for_scale": true
+    },
+    {
+      "viewers_concurrent": 100,
+      "architecture": "2_http_temp_cache_prewarm",
+      "availability_pct_est": 99.7,
+      "blocked_by_nat_pct_est": 0.0,
+      "origin_egress_gb_per_slot": 0.4,
+      "origin_egress_gb_per_day_15slots": 6.01,
+      "p2p_offload_pct_est": 0.0,
+      "supabase_free_5gb_month_days": 0.8325,
+      "median_startup_latency_s_est": 0.4,
+      "requires_turn_or_cdn_for_scale": true
+    },
+    {
+      "viewers_concurrent": 100,
+      "architecture": "3_hls_segmented",
+      "availability_pct_est": 99.7,
+      "blocked_by_nat_pct_est": 0.0,
+      "origin_egress_gb_per_slot": 0.52,
+      "origin_egress_gb_per_day_15slots": 7.76,
+      "p2p_offload_pct_est": 0.0,
+      "supabase_free_5gb_month_days": 0.644,
+      "median_startup_latency_s_est": 0.8,
+      "requires_turn_or_cdn_for_scale": true
+    },
+    {
+      "viewers_concurrent": 100,
+      "architecture": "4_p2p_direct_only_no_turn_no_http",
+      "availability_pct_est": 86.58,
+      "blocked_by_nat_pct_est": 9.81,
+      "origin_egress_gb_per_slot": 0.0049,
+      "origin_egress_gb_per_day_15slots": 7.02,
+      "p2p_offload_pct_est": 90.2,
+      "supabase_free_5gb_month_days": 0.713,
+      "median_startup_latency_s_est": 3.5,
+      "requires_turn_or_cdn_for_scale": true
+    },
+    {
+      "viewers_concurrent": 100,
+      "architecture": "5_hybrid_http_plus_optional_p2p",
+      "availability_pct_est": 99.6,
+      "blocked_by_nat_pct_est": 0.0,
+      "origin_egress_gb_per_slot": 0.36,
+      "origin_egress_gb_per_day_15slots": 5.34,
+      "p2p_offload_pct_est": 27.1,
+      "supabase_free_5gb_month_days": 0.9359,
+      "median_startup_latency_s_est": 0.7,
+      "requires_turn_or_cdn_for_scale": true
+    },
+    {
+      "viewers_concurrent": 1000,
+      "architecture": "1_http_direct",
+      "availability_pct_est": 99.5,
+      "blocked_by_nat_pct_est": 0.0,
+      "origin_egress_gb_per_slot": 4.88,
+      "origin_egress_gb_per_day_15slots": 73.24,
+      "p2p_offload_pct_est": 0.0,
+      "supabase_free_5gb_month_days": 0.0683,
+      "median_startup_latency_s_est": 1.2,
+      "requires_turn_or_cdn_for_scale": true
+    },
+    {
+      "viewers_concurrent": 1000,
+      "architecture": "2_http_temp_cache_prewarm",
+      "availability_pct_est": 99.7,
+      "blocked_by_nat_pct_est": 0.0,
+      "origin_egress_gb_per_slot": 4.0,
+      "origin_egress_gb_per_day_15slots": 60.06,
+      "p2p_offload_pct_est": 0.0,
+      "supabase_free_5gb_month_days": 0.0833,
+      "median_startup_latency_s_est": 0.4,
+      "requires_turn_or_cdn_for_scale": true
+    },
+    {
+      "viewers_concurrent": 1000,
+      "architecture": "3_hls_segmented",
+      "availability_pct_est": 99.7,
+      "blocked_by_nat_pct_est": 0.0,
+      "origin_egress_gb_per_slot": 5.18,
+      "origin_egress_gb_per_day_15slots": 77.64,
+      "p2p_offload_pct_est": 0.0,
+      "supabase_free_5gb_month_days": 0.0644,
+      "median_startup_latency_s_est": 0.8,
+      "requires_turn_or_cdn_for_scale": true
+    },
+    {
+      "viewers_concurrent": 1000,
+      "architecture": "4_p2p_direct_only_no_turn_no_http",
+      "availability_pct_est": 81.17,
+      "blocked_by_nat_pct_est": 9.81,
+      "origin_egress_gb_per_slot": 0.0049,
+      "origin_egress_gb_per_day_15slots": 7.02,
+      "p2p_offload_pct_est": 90.2,
+      "supabase_free_5gb_month_days": 0.713,
+      "median_startup_latency_s_est": 5.8,
+      "requires_turn_or_cdn_for_scale": true
+    },
+    {
+      "viewers_concurrent": 1000,
+      "architecture": "5_hybrid_http_plus_optional_p2p",
+      "availability_pct_est": 99.6,
+      "blocked_by_nat_pct_est": 0.0,
+      "origin_egress_gb_per_slot": 2.46,
+      "origin_egress_gb_per_day_15slots": 36.91,
+      "p2p_offload_pct_est": 49.6,
+      "supabase_free_5gb_month_days": 0.1355,
+      "median_startup_latency_s_est": 0.7,
+      "requires_turn_or_cdn_for_scale": true
+    },
+    {
+      "viewers_concurrent": 10000,
+      "architecture": "1_http_direct",
+      "availability_pct_est": 99.5,
+      "blocked_by_nat_pct_est": 0.0,
+      "origin_egress_gb_per_slot": 48.83,
+      "origin_egress_gb_per_day_15slots": 732.42,
+      "p2p_offload_pct_est": 0.0,
+      "supabase_free_5gb_month_days": 0.0068,
+      "median_startup_latency_s_est": 1.2,
+      "requires_turn_or_cdn_for_scale": true
+    },
+    {
+      "viewers_concurrent": 10000,
+      "architecture": "2_http_temp_cache_prewarm",
+      "availability_pct_est": 99.7,
+      "blocked_by_nat_pct_est": 0.0,
+      "origin_egress_gb_per_slot": 40.04,
+      "origin_egress_gb_per_day_15slots": 600.59,
+      "p2p_offload_pct_est": 0.0,
+      "supabase_free_5gb_month_days": 0.0083,
+      "median_startup_latency_s_est": 0.4,
+      "requires_turn_or_cdn_for_scale": true
+    },
+    {
+      "viewers_concurrent": 10000,
+      "architecture": "3_hls_segmented",
+      "availability_pct_est": 99.7,
+      "blocked_by_nat_pct_est": 0.0,
+      "origin_egress_gb_per_slot": 51.76,
+      "origin_egress_gb_per_day_15slots": 776.37,
+      "p2p_offload_pct_est": 0.0,
+      "supabase_free_5gb_month_days": 0.0064,
+      "median_startup_latency_s_est": 0.8,
+      "requires_turn_or_cdn_for_scale": true
+    },
+    {
+      "viewers_concurrent": 10000,
+      "architecture": "4_p2p_direct_only_no_turn_no_http",
+      "availability_pct_est": 81.17,
+      "blocked_by_nat_pct_est": 9.81,
+      "origin_egress_gb_per_slot": 0.0049,
+      "origin_egress_gb_per_day_15slots": 7.02,
+      "p2p_offload_pct_est": 90.2,
+      "supabase_free_5gb_month_days": 0.713,
+      "median_startup_latency_s_est": 5.8,
+      "requires_turn_or_cdn_for_scale": true
+    },
+    {
+      "viewers_concurrent": 10000,
+      "architecture": "5_hybrid_http_plus_optional_p2p",
+      "availability_pct_est": 99.6,
+      "blocked_by_nat_pct_est": 0.0,
+      "origin_egress_gb_per_slot": 17.12,
+      "origin_egress_gb_per_day_15slots": 256.8,
+      "p2p_offload_pct_est": 64.9,
+      "supabase_free_5gb_month_days": 0.0195,
+      "median_startup_latency_s_est": 0.7,
+      "requires_turn_or_cdn_for_scale": true
+    },
+    {
+      "viewers_concurrent": 100000,
+      "architecture": "1_http_direct",
+      "availability_pct_est": 99.5,
+      "blocked_by_nat_pct_est": 0.0,
+      "origin_egress_gb_per_slot": 488.28,
+      "origin_egress_gb_per_day_15slots": 7324.22,
+      "p2p_offload_pct_est": 0.0,
+      "supabase_free_5gb_month_days": 0.0007,
+      "median_startup_latency_s_est": 1.2,
+      "requires_turn_or_cdn_for_scale": true
+    },
+    {
+      "viewers_concurrent": 100000,
+      "architecture": "2_http_temp_cache_prewarm",
+      "availability_pct_est": 99.7,
+      "blocked_by_nat_pct_est": 0.0,
+      "origin_egress_gb_per_slot": 400.39,
+      "origin_egress_gb_per_day_15slots": 6005.86,
+      "p2p_offload_pct_est": 0.0,
+      "supabase_free_5gb_month_days": 0.0008,
+      "median_startup_latency_s_est": 0.4,
+      "requires_turn_or_cdn_for_scale": true
+    },
+    {
+      "viewers_concurrent": 100000,
+      "architecture": "3_hls_segmented",
+      "availability_pct_est": 99.7,
+      "blocked_by_nat_pct_est": 0.0,
+      "origin_egress_gb_per_slot": 517.58,
+      "origin_egress_gb_per_day_15slots": 7763.67,
+      "p2p_offload_pct_est": 0.0,
+      "supabase_free_5gb_month_days": 0.0006,
+      "median_startup_latency_s_est": 0.8,
+      "requires_turn_or_cdn_for_scale": true
+    },
+    {
+      "viewers_concurrent": 100000,
+      "architecture": "4_p2p_direct_only_no_turn_no_http",
+      "availability_pct_est": 81.17,
+      "blocked_by_nat_pct_est": 9.81,
+      "origin_egress_gb_per_slot": 0.0049,
+      "origin_egress_gb_per_day_15slots": 7.02,
+      "p2p_offload_pct_est": 90.2,
+      "supabase_free_5gb_month_days": 0.713,
+      "median_startup_latency_s_est": 5.8,
+      "requires_turn_or_cdn_for_scale": true
+    },
+    {
+      "viewers_concurrent": 100000,
+      "architecture": "5_hybrid_http_plus_optional_p2p",
+      "availability_pct_est": 99.6,
+      "blocked_by_nat_pct_est": 0.0,
+      "origin_egress_gb_per_slot": 171.2,
+      "origin_egress_gb_per_day_15slots": 2568.04,
+      "p2p_offload_pct_est": 64.9,
+      "supabase_free_5gb_month_days": 0.0019,
+      "median_startup_latency_s_est": 0.7,
+      "requires_turn_or_cdn_for_scale": true
+    }
+  ]
+}

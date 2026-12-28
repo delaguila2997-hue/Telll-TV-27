@@ -1,0 +1,44 @@
+{
+  "repo_inventory": {
+    "file_count": 136,
+    "total_mb": 12.29,
+    "zero_byte_files": 0
+  },
+  "daily_slots": 1437,
+  "profiles": [
+    {
+      "profile": "recommended_5mb",
+      "avg_video_mb": 5.0,
+      "daily_upload_gb_full_cycle": 7.02,
+      "monthly_upload_gb_full_cycle": 210.5,
+      "peak_active_storage_gb_1_25d": 8.77,
+      "monthly_egress_gb_at_1_http_read_per_slot": 210.5,
+      "monthly_egress_tb_at_100_http_viewers_full_cycle": 20.56,
+      "fits_supabase_free_1gb_storage": false,
+      "fits_supabase_free_5gb_egress": false
+    },
+    {
+      "profile": "balanced_8mb",
+      "avg_video_mb": 8.0,
+      "daily_upload_gb_full_cycle": 11.23,
+      "monthly_upload_gb_full_cycle": 336.8,
+      "peak_active_storage_gb_1_25d": 14.03,
+      "monthly_egress_gb_at_1_http_read_per_slot": 336.8,
+      "monthly_egress_tb_at_100_http_viewers_full_cycle": 32.89,
+      "fits_supabase_free_1gb_storage": false,
+      "fits_supabase_free_5gb_egress": false
+    },
+    {
+      "profile": "ceiling_40mb",
+      "avg_video_mb": 40.0,
+      "daily_upload_gb_full_cycle": 56.13,
+      "monthly_upload_gb_full_cycle": 1683.98,
+      "peak_active_storage_gb_1_25d": 70.17,
+      "monthly_egress_gb_at_1_http_read_per_slot": 1683.98,
+      "monthly_egress_tb_at_100_http_viewers_full_cycle": 164.45,
+      "fits_supabase_free_1gb_storage": false,
+      "fits_supabase_free_5gb_egress": false
+    }
+  ],
+  "key_finding": "Raising max upload size to 40 MiB increases worst-case storage & egress by 5x versus 8 MiB and 8x versus 5 MiB. Even at 5 MiB/slot, a 100% full 1,437-slot cycle exceeds Supabase Free storage (1 GB) and Free egress (5 GB/mo) unless real occupancy is far lower or P2P absorbs most reads."
+}

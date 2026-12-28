@@ -1,0 +1,6 @@
+{
+  "name": "TELL TV",
+  "description": "Canal mundial de televisión digital vertical con programación universal sincronizada en hora de Guatemala y consola administrativa TELL TV CREATOR.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

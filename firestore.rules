@@ -1,0 +1,352 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isPhoneVerified() {
+      return isSignedIn() &&
+        request.auth.token.firebase.sign_in_provider == 'phone' &&
+        request.auth.token.phone_number is string &&
+        request.auth.token.phone_number.size() >= 6;
+    }
+
+    function isVerified() {
+      return isSignedIn() && (request.auth.token.email_verified == true || isPhoneVerified());
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidUsername(u) {
+      return u is string && u.size() >= 3 && u.size() <= 30 && u.matches('^[a-z0-9_]{3,30}$');
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        request.auth.token.email is string &&
+        request.auth.token.email.lower() == 'delaguila2997@gmail.com';
+    }
+
+    // --- Collection Match Rules ---
+    match /admins/{adminUid} {
+      function isValidAdmin(data) {
+        return data.keys().hasAll(['uid', 'email', 'role', 'createdAt']) &&
+          data.keys().hasOnly(['uid', 'email', 'role', 'createdAt']) &&
+          isValidId(data.uid) &&
+          data.email is string && data.email.size() >= 3 && data.email.size() <= 254 &&
+          data.role in ['super_admin', 'moderator', 'operator'] &&
+          data.createdAt is timestamp;
+      }
+
+      allow get: if isValidId(adminUid) && isAdmin();
+      allow list: if isAdmin();
+      allow create, update, delete: if false && isValidAdmin(incoming());
+    }
+
+    match /usernames/{username} {
+      function isValidUsernameDoc(data, uName) {
+        return data.keys().hasAll(['uid', 'username', 'channelName', 'updatedAt']) &&
+          data.keys().hasOnly(['uid', 'username', 'channelName', 'updatedAt']) &&
+          isValidId(data.uid) &&
+          isValidUsername(data.username) &&
+          data.username == uName &&
+          data.channelName is string &&
+          data.channelName == ('channel' + uName) &&
+          data.channelName.size() <= 37 &&
+          data.updatedAt is timestamp;
+      }
+
+      allow get: if isValidUsername(username);
+      allow list: if false;
+      allow create: if isValidUsername(username) && isVerified() && isValidUsernameDoc(incoming(), username) && incoming().uid == request.auth.uid && incoming().updatedAt == request.time;
+      allow update: if isValidUsername(username) && isVerified() && existing().uid == request.auth.uid && isValidUsernameDoc(incoming(), username) && incoming().uid == request.auth.uid && incoming().updatedAt == request.time;
+      allow delete: if isValidUsername(username) && isSignedIn() && (isAdmin() || (resource != null && existing().uid == request.auth.uid));
+    }
+
+    match /users/{userId} {
+      function isValidPublicUser(data, uId) {
+        return data.keys().hasAll(['uid', 'username', 'channelName', 'followersCount', 'termsAcceptedVersion', 'status', 'createdAt', 'updatedAt']) &&
+          data.keys().hasOnly(['uid', 'username', 'channelName', 'bio', 'photoUrl', 'followersCount', 'location', 'termsAcceptedVersion', 'status', 'createdAt', 'updatedAt']) &&
+          data.uid == uId &&
+          isValidUsername(data.username) &&
+          data.channelName is string &&
+          data.channelName == ('channel' + data.username) &&
+          data.channelName.size() <= 37 &&
+          data.followersCount is int && data.followersCount >= 0 &&
+          data.termsAcceptedVersion is string && data.termsAcceptedVersion.size() >= 1 && data.termsAcceptedVersion.size() <= 32 &&
+          data.status in ['active', 'suspended', 'deleted'] &&
+          (!('bio' in data) || (data.bio is string && data.bio.size() <= 300)) &&
+          (!('photoUrl' in data) || (data.photoUrl is string && data.photoUrl.size() <= 1000)) &&
+          (!('location' in data) || (data.location is string && data.location.size() <= 120)) &&
+          data.createdAt is timestamp &&
+          data.updatedAt is timestamp;
+      }
+
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin() || (resource != null && existing().status == 'active'));
+      allow list: if (isVerified() && resource.data.status == 'active') || isAdmin();
+      allow create: if isValidId(userId) && userId != 'test_user' && isVerified() && isOwner(userId) && isValidPublicUser(incoming(), userId) && incoming().status == 'active' && incoming().followersCount == 0 && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) && userId != 'test_user' && isVerified() && isValidPublicUser(incoming(), userId) && incoming().uid == existing().uid && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time && (
+        isAdmin() ||
+        (isOwner(userId) && existing().status != 'deleted' && incoming().status == existing().status && incoming().followersCount == existing().followersCount && incoming().diff(existing()).affectedKeys().hasOnly(['bio', 'photoUrl', 'location', 'username', 'channelName', 'termsAcceptedVersion', 'updatedAt'])) ||
+        (isOwner(userId) && existing().status == 'active' && incoming().status == 'deleted' && incoming().followersCount == existing().followersCount && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])) ||
+        (incoming().diff(existing()).affectedKeys().hasOnly(['followersCount', 'updatedAt']) && (
+          (incoming().followersCount == existing().followersCount + 1 && existsAfter(/databases/$(database)/documents/users/$(userId)/followers/$(request.auth.uid))) ||
+          (incoming().followersCount == existing().followersCount - 1 && !existsAfter(/databases/$(database)/documents/users/$(userId)/followers/$(request.auth.uid)))
+        ))
+      );
+      allow delete: if isValidId(userId) && userId != 'test_user' && isSignedIn() && (isOwner(userId) || isAdmin());
+
+      match /private/{docId} {
+        function isValidPrivateUser(data, uId) {
+          return data.keys().hasAll(['uid', 'fullName', 'email', 'termsAcceptedVersion', 'termsAcceptedAt', 'updatedAt']) &&
+            data.keys().hasOnly(['uid', 'fullName', 'email', 'phoneCountryCode', 'phoneNumber', 'phoneE164', 'location', 'notificationsEnabled', 'privacyPublicProfile', 'termsAcceptedVersion', 'termsAcceptedAt', 'updatedAt']) &&
+            data.uid == uId &&
+            data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120 &&
+            data.email is string && (data.email.size() == 0 || (data.email.size() >= 3 && data.email.size() <= 254)) &&
+            data.termsAcceptedVersion is string && data.termsAcceptedVersion.size() >= 1 && data.termsAcceptedVersion.size() <= 32 &&
+            data.termsAcceptedAt is timestamp &&
+            data.updatedAt is timestamp &&
+            (!('phoneCountryCode' in data) || (data.phoneCountryCode is string && data.phoneCountryCode.size() <= 8)) &&
+            (!('phoneNumber' in data) || (data.phoneNumber is string && data.phoneNumber.size() <= 20)) &&
+            (!('phoneE164' in data) || (data.phoneE164 is string && data.phoneE164.size() <= 24)) &&
+            (!('location' in data) || (data.location is string && data.location.size() <= 120)) &&
+            (!('notificationsEnabled' in data) || data.notificationsEnabled is bool) &&
+            (!('privacyPublicProfile' in data) || data.privacyPublicProfile is bool);
+        }
+
+        allow get: if isValidId(userId) && isValidId(docId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isAdmin());
+        allow create: if isValidId(userId) && userId != 'test_user' && docId == 'info' && isVerified() && isOwner(userId) && isValidPrivateUser(incoming(), userId) && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && userId != 'test_user' && docId == 'info' && isVerified() && (isOwner(userId) || isAdmin()) && isValidPrivateUser(incoming(), userId) && incoming().uid == existing().uid && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'email', 'phoneCountryCode', 'phoneNumber', 'phoneE164', 'location', 'notificationsEnabled', 'privacyPublicProfile', 'termsAcceptedVersion', 'termsAcceptedAt', 'updatedAt']);
+        allow delete: if isValidId(userId) && userId != 'test_user' && isSignedIn() && (isOwner(userId) || isAdmin());
+      }
+
+      match /notifications/{notificationId} {
+        allow get: if isValidId(userId) && isValidId(notificationId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isAdmin());
+        allow create: if false;
+        allow update: if isValidId(userId) && isValidId(notificationId) && isOwner(userId) && incoming().diff(existing()).affectedKeys().hasOnly(['read']);
+        allow delete: if isValidId(userId) && isValidId(notificationId) && isSignedIn() && (isOwner(userId) || isAdmin());
+      }
+
+      match /followers/{followerId} {
+        function isValidFollower(data, uId, fId) {
+          return data.keys().hasAll(['followerId', 'targetUserId', 'createdAt']) &&
+            data.keys().hasOnly(['followerId', 'targetUserId', 'createdAt']) &&
+            data.followerId == fId &&
+            data.targetUserId == uId &&
+            data.createdAt is timestamp;
+        }
+
+        allow get: if isValidId(userId) && isValidId(followerId);
+        allow list: if isValidId(userId) && (isOwner(userId) || isAdmin() || (isVerified() && resource.data.targetUserId == userId));
+        allow create: if isValidId(userId) && userId != 'test_user' && isValidId(followerId) && isVerified() && followerId == request.auth.uid && userId != request.auth.uid && isValidFollower(incoming(), userId, followerId) && incoming().createdAt == request.time && exists(/databases/$(database)/documents/users/$(userId)) && getAfter(/databases/$(database)/documents/users/$(userId)).data.followersCount == get(/databases/$(database)/documents/users/$(userId)).data.followersCount + 1;
+        allow delete: if isValidId(userId) && userId != 'test_user' && isValidId(followerId) && ((isSignedIn() && isOwner(userId)) || (isVerified() && (followerId == request.auth.uid || isAdmin()) && getAfter(/databases/$(database)/documents/users/$(userId)).data.followersCount == get(/databases/$(database)/documents/users/$(userId)).data.followersCount - 1));
+      }
+    }
+
+    // Saldo de tokens y movimientos protegidos: nunca modificables directamente desde el cliente
+    match /wallets/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list, create, update, delete: if false;
+    }
+
+    match /token_ledger/{entryId} {
+      allow get: if isValidId(entryId) && isVerified() && (isAdmin() || (resource != null && existing().uid == request.auth.uid));
+      allow list: if isVerified() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow create, update, delete: if false;
+    }
+
+    // Intenciones de pago, eventos de webhook, reservas y bloqueos de turnos: solo escritura desde servidor / Cloud Functions
+    match /payment_intents/{intentId} {
+      allow get: if isValidId(intentId) && isVerified() && (isAdmin() || (resource != null && existing().uid == request.auth.uid));
+      allow list: if isVerified() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow create, update, delete: if false;
+    }
+
+    match /processed_webhook_events/{eventId} {
+      allow read, write: if false;
+    }
+
+    match /reservations/{reservationId} {
+      allow get: if isValidId(reservationId) && (isAdmin() || (resource != null && isSignedIn() && existing().ownerId == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && resource.data.ownerId == request.auth.uid);
+      allow create, update, delete: if false;
+    }
+
+    match /slots/{slotId} {
+      allow get, list: if isAdmin();
+      allow create, update, delete: if false;
+    }
+
+    match /user_cycle_locks/{lockId} {
+      allow get: if isValidId(lockId) && isVerified() && (isAdmin() || (resource != null && existing().uid == request.auth.uid));
+      allow list, create, update, delete: if false;
+    }
+
+    match /videos/{videoId} {
+      function isValidVideo(data, vId) {
+        return data.keys().hasAll(['videoId', 'ownerId', 'username', 'channelName', 'title', 'mediaUrl', 'mimeType', 'fileSizeBytes', 'durationSeconds', 'orientation', 'fileHash', 'segmentType', 'cycleId', 'segmentNumber', 'blockNumber', 'status', 'createdAt', 'updatedAt']) &&
+          data.keys().hasOnly(['videoId', 'ownerId', 'username', 'channelName', 'title', 'mediaUrl', 'storagePath', 'storageProvider', 'supabasePath', 'supabaseBucket', 'isAdminManaged', 'scheduledDate', 'reservationId', 'mimeType', 'fileSizeBytes', 'durationSeconds', 'aspectWidth', 'aspectHeight', 'orientation', 'fileHash', 'segmentType', 'cycleId', 'segmentNumber', 'blockNumber', 'endEpochMs', 'status', 'moderationDecision', 'moderationSummary', 'rejectionReason', 'reviewedBy', 'createdAt', 'updatedAt']) &&
+          data.videoId == vId &&
+          isValidId(data.ownerId) &&
+          isValidUsername(data.username) &&
+          data.channelName is string && data.channelName.size() <= 37 &&
+          data.title is string && data.title.size() >= 1 && data.title.size() <= 140 &&
+          data.mediaUrl is string && data.mediaUrl.size() <= 1000 &&
+          (!('storagePath' in data) || (data.storagePath is string && data.storagePath.size() <= 500)) &&
+          (!('storageProvider' in data) || data.storageProvider in ['supabase', 'local', 'firebase']) &&
+          (!('supabasePath' in data) || (data.supabasePath is string && data.supabasePath.size() <= 500)) &&
+          (!('supabaseBucket' in data) || (data.supabaseBucket is string && data.supabaseBucket.size() <= 128)) &&
+          (!('isAdminManaged' in data) || data.isAdminManaged is bool) &&
+          (!('scheduledDate' in data) || (data.scheduledDate is string && data.scheduledDate.size() <= 20)) &&
+          (!('reservationId' in data) || (data.reservationId is string && data.reservationId.size() <= 128)) &&
+          data.mimeType is string && data.mimeType.size() >= 3 && data.mimeType.size() <= 64 &&
+          data.fileSizeBytes is int && data.fileSizeBytes > 0 &&
+          data.durationSeconds is number && data.durationSeconds > 0 && data.durationSeconds <= 65 &&
+          data.orientation in ['vertical', 'horizontal', 'square'] &&
+          data.fileHash is string && data.fileHash.size() >= 16 && data.fileHash.size() <= 128 &&
+          data.segmentType in ['paid', 'free'] &&
+          data.cycleId is string && (data.cycleId.size() == 0 || (data.cycleId.size() >= 4 && data.cycleId.size() <= 20)) &&
+          data.segmentNumber is int && data.segmentNumber >= 0 && data.segmentNumber <= 1437 &&
+          data.blockNumber is int && data.blockNumber >= 0 && data.blockNumber <= 1437 &&
+          (!('endEpochMs' in data) || (data.endEpochMs is int && data.endEpochMs >= 0)) &&
+          data.status in ['uploading', 'processing', 'pending_review', 'approved', 'rejected', 'scheduled', 'pending_broadcast', 'broadcasted', 'saved', 'cancelled', 'expired'] &&
+          (!('aspectWidth' in data) || (data.aspectWidth is int && data.aspectWidth > 0)) &&
+          (!('aspectHeight' in data) || (data.aspectHeight is int && data.aspectHeight > 0)) &&
+          (!('moderationDecision' in data) || data.moderationDecision in ['pending', 'clean', 'flagged', 'rejected']) &&
+          (!('moderationSummary' in data) || (data.moderationSummary is string && data.moderationSummary.size() <= 600)) &&
+          (!('rejectionReason' in data) || (data.rejectionReason is string && data.rejectionReason.size() <= 400)) &&
+          (!('reviewedBy' in data) || (data.reviewedBy is string && data.reviewedBy.size() <= 128)) &&
+          data.createdAt is timestamp &&
+          data.updatedAt is timestamp;
+      }
+
+      allow get: if isValidId(videoId) && (isAdmin() || (resource != null && isSignedIn() && existing().ownerId == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && resource.data.ownerId == request.auth.uid);
+      allow create: if isValidId(videoId) && isVerified() && isValidVideo(incoming(), videoId) && incoming().ownerId == request.auth.uid && incoming().status in ['uploading', 'processing', 'pending_review'] && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isValidId(videoId) && isVerified() && isValidVideo(incoming(), videoId) && incoming().ownerId == existing().ownerId && incoming().videoId == existing().videoId && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time && (
+        isAdmin() ||
+        (existing().ownerId == request.auth.uid && existing().status in ['uploading', 'processing'] && incoming().status in ['processing', 'pending_review'] && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'moderationDecision', 'moderationSummary', 'mediaUrl', 'durationSeconds', 'aspectWidth', 'aspectHeight', 'orientation', 'updatedAt']))
+      );
+      allow delete: if isValidId(videoId) && isSignedIn() && (isAdmin() || (resource != null && existing().ownerId == request.auth.uid));
+    }
+
+    match /comments/{commentId} {
+      function isValidComment(data, cId) {
+        return data.keys().hasAll(['commentId', 'videoId', 'authorId', 'authorUsername', 'text', 'status', 'reportCount', 'createdAt', 'updatedAt']) &&
+          data.keys().hasOnly(['commentId', 'videoId', 'cycleId', 'segmentNumber', 'authorId', 'authorUsername', 'authorPhotoUrl', 'text', 'status', 'reportCount', 'createdAt', 'updatedAt']) &&
+          data.commentId == cId &&
+          data.videoId is string && data.videoId.size() >= 1 && data.videoId.size() <= 128 &&
+          isValidId(data.authorId) &&
+          isValidUsername(data.authorUsername) &&
+          data.text is string && data.text.size() >= 1 && data.text.size() <= 500 &&
+          data.status in ['active', 'hidden', 'deleted'] &&
+          data.reportCount is int && data.reportCount >= 0 &&
+          (!('cycleId' in data) || (data.cycleId is string && data.cycleId.size() <= 20)) &&
+          (!('segmentNumber' in data) || (data.segmentNumber is int && data.segmentNumber >= 1 && data.segmentNumber <= 1437)) &&
+          (!('authorPhotoUrl' in data) || (data.authorPhotoUrl is string && data.authorPhotoUrl.size() <= 1000)) &&
+          data.createdAt is timestamp &&
+          data.updatedAt is timestamp;
+      }
+
+      allow get: if isValidId(commentId) && (isAdmin() || (resource != null && (existing().status == 'active' || (isSignedIn() && existing().authorId == request.auth.uid))));
+      allow list: if resource.data.status == 'active' || isAdmin();
+      allow create: if isValidId(commentId) && isVerified() && isValidComment(incoming(), commentId) && incoming().authorId == request.auth.uid && incoming().status == 'active' && incoming().reportCount == 0 && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isValidId(commentId) && isVerified() && isValidComment(incoming(), commentId) && incoming().authorId == existing().authorId && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time && (
+        isAdmin() ||
+        (existing().authorId == request.auth.uid && existing().status == 'active' && incoming().status == 'deleted' && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])) ||
+        (existing().status == 'active' && incoming().status == 'active' && incoming().reportCount == existing().reportCount + 1 && incoming().diff(existing()).affectedKeys().hasOnly(['reportCount', 'updatedAt']))
+      );
+      allow delete: if isValidId(commentId) && isSignedIn() && (isAdmin() || (resource != null && existing().authorId == request.auth.uid));
+    }
+
+    match /comment_reports/{reportId} {
+      function isValidCommentReport(data, rId) {
+        return data.keys().hasAll(['reportId', 'commentId', 'videoId', 'reporterId', 'reason', 'status', 'createdAt', 'updatedAt']) &&
+          data.keys().hasOnly(['reportId', 'commentId', 'videoId', 'reporterId', 'reason', 'status', 'reviewedBy', 'createdAt', 'updatedAt']) &&
+          data.reportId == rId &&
+          isValidId(data.commentId) &&
+          data.videoId is string && data.videoId.size() >= 1 && data.videoId.size() <= 128 &&
+          isValidId(data.reporterId) &&
+          data.reason is string && data.reason.size() >= 3 && data.reason.size() <= 300 &&
+          data.status in ['pending', 'resolved', 'dismissed'] &&
+          (!('reviewedBy' in data) || (data.reviewedBy is string && data.reviewedBy.size() <= 128)) &&
+          data.createdAt is timestamp &&
+          data.updatedAt is timestamp;
+      }
+
+      allow get: if isValidId(reportId) && isVerified() && (isAdmin() || (resource != null && existing().reporterId == request.auth.uid));
+      allow list: if isVerified() && (resource.data.reporterId == request.auth.uid || isAdmin());
+      allow create: if isValidId(reportId) && isVerified() && isValidCommentReport(incoming(), reportId) && incoming().reporterId == request.auth.uid && incoming().status == 'pending' && incoming().createdAt == request.time && incoming().updatedAt == request.time && exists(/databases/$(database)/documents/comments/$(incoming().commentId));
+      allow update: if isValidId(reportId) && isAdmin() && isValidCommentReport(incoming(), reportId) && incoming().reporterId == existing().reporterId && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'reviewedBy', 'updatedAt']);
+      allow delete: if isValidId(reportId) && isAdmin();
+    }
+
+    match /terms_versions/{versionId} {
+      function isValidTermsVersion(data) {
+        return data.keys().hasAll(['version', 'title', 'content', 'active', 'publishedAt']) &&
+          data.keys().hasOnly(['version', 'title', 'content', 'active', 'publishedAt']) &&
+          data.version is string && data.version.size() >= 1 && data.version.size() <= 32 &&
+          data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+          data.content is string && data.content.size() >= 10 && data.content.size() <= 20000 &&
+          data.active is bool &&
+          data.publishedAt is timestamp;
+      }
+
+      allow get, list: if true;
+      allow create, update, delete: if isValidId(versionId) && isAdmin() && isValidTermsVersion(incoming());
+    }
+
+    match /notifications/{notificationId} {
+      function isValidNotification(data, nId) {
+        return data.keys().hasAll(['notificationId', 'userId', 'title', 'message', 'type', 'read', 'createdAt']) &&
+          data.keys().hasOnly(['notificationId', 'userId', 'title', 'message', 'type', 'read', 'createdAt']) &&
+          data.notificationId == nId &&
+          isValidId(data.userId) &&
+          data.title is string && data.title.size() >= 1 && data.title.size() <= 140 &&
+          data.message is string && data.message.size() >= 1 && data.message.size() <= 500 &&
+          data.type in ['moderation', 'reservation', 'payment', 'system', 'schedule'] &&
+          data.read is bool &&
+          data.createdAt is timestamp;
+      }
+
+      allow get: if isValidId(notificationId) && isSignedIn() && (isAdmin() || (resource != null && existing().userId == request.auth.uid));
+      allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isValidId(notificationId) && isVerified() && isValidNotification(incoming(), notificationId) && (incoming().userId == request.auth.uid || isAdmin()) && incoming().createdAt == request.time;
+      allow update: if isValidId(notificationId) && isVerified() && isValidNotification(incoming(), notificationId) && (
+        isAdmin() ||
+        (existing().userId == request.auth.uid && incoming().userId == existing().userId && incoming().createdAt == existing().createdAt && incoming().diff(existing()).affectedKeys().hasOnly(['read']))
+      );
+      allow delete: if isValidId(notificationId) && isSignedIn() && (isAdmin() || (resource != null && existing().userId == request.auth.uid));
+    }
+
+    match /test/{docId} {
+      allow get: if docId == 'connection';
+      allow list, write: if false;
+    }
+  }
+}

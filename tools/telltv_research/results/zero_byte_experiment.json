@@ -1,0 +1,42 @@
+{
+  "generated_at_utc": "2026-12-19T08:34:05.937528+00:00",
+  "evidence_type": "real_filesystem_atomic_write_experiment",
+  "cases": [
+    {
+      "scenario": "crash_immediately_after_open",
+      "unsafe_final_bytes": 0,
+      "unsafe_became_zero_byte": true,
+      "unsafe_corrupted_or_lost_v1": true,
+      "unsafe_error": "Simulated crash immediately after truncating target",
+      "safe_final_bytes": 20480,
+      "safe_became_zero_byte": false,
+      "safe_preserved_v1_or_promoted_valid_v2": true,
+      "safe_error": "Simulated crash immediately after opening temp file"
+    },
+    {
+      "scenario": "partial_write",
+      "unsafe_final_bytes": 6826,
+      "unsafe_became_zero_byte": false,
+      "unsafe_corrupted_or_lost_v1": true,
+      "unsafe_error": "Simulated disk-full / interrupt mid-write",
+      "safe_final_bytes": 20480,
+      "safe_became_zero_byte": false,
+      "safe_preserved_v1_or_promoted_valid_v2": true,
+      "safe_error": "Simulated disk-full / interrupt mid-write"
+    },
+    {
+      "scenario": "ok",
+      "unsafe_final_bytes": 20480,
+      "unsafe_became_zero_byte": false,
+      "unsafe_corrupted_or_lost_v1": false,
+      "unsafe_error": null,
+      "safe_final_bytes": 20480,
+      "safe_became_zero_byte": false,
+      "safe_preserved_v1_or_promoted_valid_v2": true,
+      "safe_error": null
+    }
+  ],
+  "empty_upstream_rejected": true,
+  "empty_upstream_preserved_v1": true,
+  "leftover_temp_files": []
+}
