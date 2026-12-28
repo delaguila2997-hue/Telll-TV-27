@@ -12,7 +12,6 @@ import ffmpegStaticPath from 'ffmpeg-static';
 import ffprobeStaticInfo from 'ffprobe-static';
 import multer from 'multer';
 import { GoogleGenAI, Type } from '@google/genai';
-import { cert, getApp, getApps, initializeApp, type ServiceAccount } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 import { getMessaging, type MulticastMessage } from 'firebase-admin/messaging';
 import {
@@ -64,6 +63,7 @@ import {
   FirebaseAdminIdentityAdapter,
   FirebaseAdminStorageAdapter,
   getSupabaseEnvConfigStatus,
+  initOrGetFirebaseAdminApp,
   inspectSupabaseAvatarBucket,
   isIamOrPermissionError,
   isSupabaseStoragePath,
@@ -1129,42 +1129,42 @@ export async function createTellTvApp(options: TellTvAppOptions = {}): Promise<{
   const tellDb = new TellTvDb(sqliteDbPath, legacyStorePath, activeEnv);
   // Recover any stale deletion locks left in 'processing' by an earlier process/crash
   tellDb.recoverStaleDeletionLocks(0);
-  const parseServiceAccountFromEnv = (): ServiceAccount | null => {
-    const raw = String(process.env.FIREBASE_SERVICE_ACCOUNT_JSON || '').trim();
-    if (!raw) return null;
-    try {
-      const parsed = JSON.parse(raw) as Record<string, unknown>;
-      if (
-        parsed &&
-        typeof parsed.client_email === 'string' &&
-        typeof parsed.private_key === 'string'
-      ) {
-        return parsed as ServiceAccount;
-      }
-    } catch {
-      console.warn('[TELLTV-FCM] FIREBASE_SERVICE_ACCOUNT_JSON no es JSON válido.');
-    }
-    return null;
-  };
-  const serviceAccountFromEnv = parseServiceAccountFromEnv();
-  const hasGoogleApplicationCredentialsFile = Boolean(
-    process.env.GOOGLE_APPLICATION_CREDENTIALS &&
-      fs.existsSync(String(process.env.GOOGLE_APPLICATION_CREDENTIALS).trim()),
-  );
+  const firebaseAdminState = initOrGetFirebaseAdminApp({
+    projectId: fbCfg.projectId,
+    storageBucket: bucketName,
+  });
+  const adminApp = firebaseAdminState.app;
+  let fcmLastRealSendVerified = false;
   const isFcmServerCredentialsConfigured = (): boolean =>
-    Boolean(
-      options.sendFcmOverride ||
-        serviceAccountFromEnv ||
-        hasGoogleApplicationCredentialsFile ||
-        process.env.K_SERVICE,
+    Boolean(options.sendFcmOverride || (firebaseAdminState.initialized && firebaseAdminState.hasExplicitCredential));
+  const getFcmReadinessState = ():
+    | 'override_test'
+    | 'credentials_present_unverified'
+    | 'credentials_invalid'
+    | 'adc_unverified'
+    | 'missing_credentials' => {
+    if (options.sendFcmOverride) return 'override_test';
+    if (firebaseAdminState.blocked) return 'credentials_invalid';
+    if (firebaseAdminState.hasExplicitCredential && firebaseAdminState.initialized) {
+      return 'credentials_present_unverified';
+    }
+    if (firebaseAdminState.mode === 'adc_default') return 'adc_unverified';
+    return 'missing_credentials';
+  };
+  if (options.mountFrontend !== false) {
+    console.info(
+      `[TELLTV-FIREBASE-ADMIN] mode=${firebaseAdminState.mode} projectId=${fbCfg.projectId} projectIdMatches=${String(firebaseAdminState.projectIdMatches)} initialized=${String(firebaseAdminState.initialized)}`,
     );
-  const adminApp = getApps().length
-    ? getApp()
-    : initializeApp({
-        projectId: fbCfg.projectId,
-        storageBucket: bucketName,
-        ...(serviceAccountFromEnv ? { credential: cert(serviceAccountFromEnv) } : {}),
-      });
+    if (firebaseAdminState.mode === 'missing') {
+      console.warn(
+        '[TELLTV-FIREBASE-ADMIN] Sin credenciales explícitas (configura FIREBASE_SERVICE_ACCOUNT_JSON o GOOGLE_APPLICATION_CREDENTIALS).',
+      );
+    } else if (firebaseAdminState.mode === 'adc_default') {
+      console.warn(
+        '[TELLTV-FIREBASE-ADMIN] Usando ADC del entorno; verifica permisos sobre el proyecto telltv-138e6 o configura credenciales explícitas para FCM/Firestore.',
+      );
+    }
+  }
   const baseFirebaseAdapter =
     options.storageAdapter || new FirebaseAdminStorageAdapter(fbCfg.projectId, bucketName);
   const supabaseAdapter =
@@ -2136,6 +2136,9 @@ export async function createTellTvApp(options: TellTvAppOptions = {}): Promise<{
     }
 
     try {
+      if (!adminApp) {
+        throw new Error('firebase_admin_unavailable');
+      }
       const decoded = await getAuth(adminApp).verifyIdToken(idToken);
       const identities =
         decoded.firebase &&
@@ -2645,12 +2648,15 @@ export async function createTellTvApp(options: TellTvAppOptions = {}): Promise<{
             }
           }
         });
-      } else {
+      } else if (adminApp) {
         const batchResponse = await getMessaging(adminApp).sendEachForMulticast(
           messagePayload as MulticastMessage,
         );
         successCount = batchResponse.successCount;
         failureCount = batchResponse.failureCount;
+        if (successCount > 0) {
+          fcmLastRealSendVerified = true;
+        }
         batchResponse.responses.forEach((resp, idx) => {
           if (!resp.success) {
             const errCode = String(resp.error?.code || '');
@@ -2660,6 +2666,8 @@ export async function createTellTvApp(options: TellTvAppOptions = {}): Promise<{
             }
           }
         });
+      } else {
+        throw new Error(firebaseAdminState.error || 'Firebase Admin no inicializado.');
       }
 
       const prunedCount =
@@ -8320,6 +8328,11 @@ export async function createTellTvApp(options: TellTvAppOptions = {}): Promise<{
       registeredDevicesCount: devices.length,
       platforms,
       serverConfigured: isFcmServerCredentialsConfigured(),
+      adminInitialized: firebaseAdminState.initialized,
+      adminCredentialMode: firebaseAdminState.mode,
+      adminProjectIdMatches: firebaseAdminState.projectIdMatches,
+      fcmReadiness: getFcmReadinessState(),
+      fcmOperationalVerified: fcmLastRealSendVerified,
     });
   });
 

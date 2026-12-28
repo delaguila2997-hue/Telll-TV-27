@@ -12,7 +12,7 @@ import {
   type UrlStorage as TusUrlStorage,
 } from 'tus-js-client';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import { getApp, getApps, initializeApp } from 'firebase-admin/app';
+import { cert, getApp, getApps, initializeApp, type App, type ServiceAccount } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 import { getFirestore } from 'firebase-admin/firestore';
 import { getStorage } from 'firebase-admin/storage';
@@ -70,6 +70,329 @@ export interface StorageObjectAdapter {
   listObjects?(prefix: string): Promise<ListedStorageObject[]>;
 }
 
+export type FirebaseAdminCredentialMode =
+  | 'service_account_env'
+  | 'service_account_file'
+  | 'adc_default'
+  | 'missing'
+  | 'invalid_credentials_env'
+  | 'invalid_credentials_file'
+  | 'project_id_mismatch';
+
+export interface FirebaseAdminCredentialResolution {
+  mode: FirebaseAdminCredentialMode;
+  expectedProjectId: string;
+  projectIdMatches: boolean | null;
+  hasExplicitCredential: boolean;
+  blocked: boolean;
+  error: string | null;
+  serviceAccount: ServiceAccount | null;
+}
+
+export interface FirebaseAdminInitState {
+  app: App | null;
+  mode: FirebaseAdminCredentialMode;
+  expectedProjectId: string;
+  projectIdMatches: boolean | null;
+  hasExplicitCredential: boolean;
+  blocked: boolean;
+  error: string | null;
+  initialized: boolean;
+}
+
+function validateParsedServiceAccount(
+  rawJson: string,
+  expectedProjectId: string,
+  source: 'env' | 'file',
+): FirebaseAdminCredentialResolution {
+  const sourceLabel =
+    source === 'env' ? 'FIREBASE_SERVICE_ACCOUNT_JSON' : 'GOOGLE_APPLICATION_CREDENTIALS';
+  const invalidMode: FirebaseAdminCredentialMode =
+    source === 'env' ? 'invalid_credentials_env' : 'invalid_credentials_file';
+
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(rawJson);
+  } catch {
+    return {
+      mode: invalidMode,
+      expectedProjectId,
+      projectIdMatches: null,
+      hasExplicitCredential: false,
+      blocked: true,
+      error: `${sourceLabel} no contiene JSON válido.`,
+      serviceAccount: null,
+    };
+  }
+
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    return {
+      mode: invalidMode,
+      expectedProjectId,
+      projectIdMatches: null,
+      hasExplicitCredential: false,
+      blocked: true,
+      error: `${sourceLabel} debe ser un objeto JSON de cuenta de servicio.`,
+      serviceAccount: null,
+    };
+  }
+
+  const obj = parsed as Record<string, unknown>;
+  if (typeof obj.type === 'string' && obj.type !== 'service_account') {
+    return {
+      mode: invalidMode,
+      expectedProjectId,
+      projectIdMatches: null,
+      hasExplicitCredential: false,
+      blocked: true,
+      error: `${sourceLabel} debe ser de tipo service_account.`,
+      serviceAccount: null,
+    };
+  }
+
+  const rawProjectId = typeof obj.project_id === 'string' ? obj.project_id.trim() : '';
+  if (!rawProjectId) {
+    return {
+      mode: invalidMode,
+      expectedProjectId,
+      projectIdMatches: false,
+      hasExplicitCredential: false,
+      blocked: true,
+      error: `${sourceLabel} no incluye el campo project_id.`,
+      serviceAccount: null,
+    };
+  }
+
+  if (rawProjectId !== expectedProjectId) {
+    return {
+      mode: 'project_id_mismatch',
+      expectedProjectId,
+      projectIdMatches: false,
+      hasExplicitCredential: false,
+      blocked: true,
+      error: `${sourceLabel} no coincide con el project_id esperado (${expectedProjectId}).`,
+      serviceAccount: null,
+    };
+  }
+
+  const clientEmail = typeof obj.client_email === 'string' ? obj.client_email.trim() : '';
+  const rawPrivateKey = typeof obj.private_key === 'string' ? obj.private_key : '';
+  const normalizedPrivateKey =
+    rawPrivateKey.includes('\\n') && !rawPrivateKey.includes('\n')
+      ? rawPrivateKey.replace(/\\n/g, '\n')
+      : rawPrivateKey;
+
+  if (
+    !clientEmail ||
+    !clientEmail.includes('@') ||
+    normalizedPrivateKey.length < 100 ||
+    !normalizedPrivateKey.trim().startsWith('-----BEGIN') ||
+    !normalizedPrivateKey.includes('-----END')
+  ) {
+    return {
+      mode: invalidMode,
+      expectedProjectId,
+      projectIdMatches: true,
+      hasExplicitCredential: false,
+      blocked: true,
+      error: `${sourceLabel} no contiene client_email o private_key PEM válidos.`,
+      serviceAccount: null,
+    };
+  }
+
+  return {
+    mode: source === 'env' ? 'service_account_env' : 'service_account_file',
+    expectedProjectId,
+    projectIdMatches: true,
+    hasExplicitCredential: true,
+    blocked: false,
+    error: null,
+    serviceAccount: {
+      ...(obj as Record<string, unknown>),
+      project_id: rawProjectId,
+      client_email: clientEmail,
+      private_key: normalizedPrivateKey,
+    } as ServiceAccount,
+  };
+}
+
+export function resolveFirebaseAdminCredentialConfig(
+  expectedProjectId: string,
+  env: Record<string, string | undefined> = process.env,
+): FirebaseAdminCredentialResolution {
+  const cleanExpectedProjectId = expectedProjectId.trim();
+  const saEnvRaw = String(env.FIREBASE_SERVICE_ACCOUNT_JSON ?? '').trim();
+  if (saEnvRaw) {
+    return validateParsedServiceAccount(saEnvRaw, cleanExpectedProjectId, 'env');
+  }
+
+  const gacPath = String(env.GOOGLE_APPLICATION_CREDENTIALS ?? '').trim();
+  if (gacPath) {
+    let isReadableFile = false;
+    try {
+      const stat = fs.statSync(gacPath);
+      isReadableFile = stat.isFile();
+    } catch {
+      return {
+        mode: 'invalid_credentials_file',
+        expectedProjectId: cleanExpectedProjectId,
+        projectIdMatches: null,
+        hasExplicitCredential: false,
+        blocked: true,
+        error: 'El archivo indicado en GOOGLE_APPLICATION_CREDENTIALS no existe o no es accesible.',
+        serviceAccount: null,
+      };
+    }
+    if (!isReadableFile) {
+      return {
+        mode: 'invalid_credentials_file',
+        expectedProjectId: cleanExpectedProjectId,
+        projectIdMatches: null,
+        hasExplicitCredential: false,
+        blocked: true,
+        error: 'La ruta indicada en GOOGLE_APPLICATION_CREDENTIALS no es un archivo regular.',
+        serviceAccount: null,
+      };
+    }
+    let fileContent = '';
+    try {
+      fileContent = fs.readFileSync(gacPath, 'utf8').trim();
+    } catch {
+      return {
+        mode: 'invalid_credentials_file',
+        expectedProjectId: cleanExpectedProjectId,
+        projectIdMatches: null,
+        hasExplicitCredential: false,
+        blocked: true,
+        error: 'No se pudo leer el archivo indicado en GOOGLE_APPLICATION_CREDENTIALS.',
+        serviceAccount: null,
+      };
+    }
+    if (!fileContent) {
+      return {
+        mode: 'invalid_credentials_file',
+        expectedProjectId: cleanExpectedProjectId,
+        projectIdMatches: null,
+        hasExplicitCredential: false,
+        blocked: true,
+        error: 'El archivo indicado en GOOGLE_APPLICATION_CREDENTIALS está vacío.',
+        serviceAccount: null,
+      };
+    }
+    return validateParsedServiceAccount(fileContent, cleanExpectedProjectId, 'file');
+  }
+
+  return {
+    mode: env.K_SERVICE ? 'adc_default' : 'missing',
+    expectedProjectId: cleanExpectedProjectId,
+    projectIdMatches: null,
+    hasExplicitCredential: false,
+    blocked: false,
+    error: null,
+    serviceAccount: null,
+  };
+}
+
+let cachedFirebaseAdminState: FirebaseAdminInitState | null = null;
+let cachedFirebaseAdminErrorLogged = false;
+
+function buildBlockedCredentialError(state: FirebaseAdminInitState): Error {
+  return Object.assign(
+    new Error(
+      state.error ||
+        'Firebase Admin no se inicializó por un problema de credenciales.',
+    ),
+    { code: 'FIREBASE_ADMIN_CREDENTIAL_ERROR' },
+  );
+}
+
+export function initOrGetFirebaseAdminApp(params: {
+  projectId: string;
+  storageBucket: string;
+  env?: Record<string, string | undefined>;
+}): FirebaseAdminInitState {
+  if (cachedFirebaseAdminState) {
+    if (cachedFirebaseAdminState.initialized && cachedFirebaseAdminState.app && getApps().length > 0) {
+      return cachedFirebaseAdminState;
+    }
+    if (cachedFirebaseAdminState.blocked && !params.env) {
+      return cachedFirebaseAdminState;
+    }
+  }
+
+  const resolution = resolveFirebaseAdminCredentialConfig(params.projectId, params.env);
+  if (resolution.blocked) {
+    const blockedState: FirebaseAdminInitState = {
+      app: null,
+      mode: resolution.mode,
+      expectedProjectId: resolution.expectedProjectId,
+      projectIdMatches: resolution.projectIdMatches,
+      hasExplicitCredential: false,
+      blocked: true,
+      error: resolution.error,
+      initialized: false,
+    };
+    cachedFirebaseAdminState = blockedState;
+    if (!cachedFirebaseAdminErrorLogged) {
+      cachedFirebaseAdminErrorLogged = true;
+      console.error(`[TELLTV-FIREBASE-ADMIN] ${resolution.error}`);
+    }
+    return blockedState;
+  }
+
+  let app: App;
+  try {
+    app = getApps().length
+      ? getApp()
+      : initializeApp({
+          projectId: resolution.expectedProjectId,
+          storageBucket: params.storageBucket,
+          ...(resolution.serviceAccount ? { credential: cert(resolution.serviceAccount) } : {}),
+        });
+  } catch {
+    const initErrMsg =
+      resolution.mode === 'service_account_file'
+        ? 'No se pudo inicializar Firebase Admin con el archivo de GOOGLE_APPLICATION_CREDENTIALS.'
+        : resolution.mode === 'service_account_env'
+          ? 'No se pudo inicializar Firebase Admin con FIREBASE_SERVICE_ACCOUNT_JSON.'
+          : 'No se pudo inicializar Firebase Admin.';
+    const failedState: FirebaseAdminInitState = {
+      app: null,
+      mode:
+        resolution.mode === 'service_account_file'
+          ? 'invalid_credentials_file'
+          : resolution.mode === 'service_account_env'
+            ? 'invalid_credentials_env'
+            : resolution.mode,
+      expectedProjectId: resolution.expectedProjectId,
+      projectIdMatches: resolution.projectIdMatches,
+      hasExplicitCredential: false,
+      blocked: true,
+      error: initErrMsg,
+      initialized: false,
+    };
+    cachedFirebaseAdminState = failedState;
+    if (!cachedFirebaseAdminErrorLogged) {
+      cachedFirebaseAdminErrorLogged = true;
+      console.error(`[TELLTV-FIREBASE-ADMIN] ${initErrMsg}`);
+    }
+    return failedState;
+  }
+
+  const readyState: FirebaseAdminInitState = {
+    app,
+    mode: resolution.mode,
+    expectedProjectId: resolution.expectedProjectId,
+    projectIdMatches: resolution.projectIdMatches,
+    hasExplicitCredential: resolution.hasExplicitCredential,
+    blocked: false,
+    error: null,
+    initialized: true,
+  };
+  cachedFirebaseAdminState = readyState;
+  return readyState;
+}
+
 export class FirebaseAdminStorageAdapter implements StorageObjectAdapter {
   private readonly projectId: string;
   private readonly storageBucket: string;
@@ -80,13 +403,14 @@ export class FirebaseAdminStorageAdapter implements StorageObjectAdapter {
   }
 
   private getBucket() {
-    const app = getApps().length
-      ? getApp()
-      : initializeApp({
-          projectId: this.projectId,
-          storageBucket: this.storageBucket,
-        });
-    return getStorage(app).bucket(this.storageBucket);
+    const state = initOrGetFirebaseAdminApp({
+      projectId: this.projectId,
+      storageBucket: this.storageBucket,
+    });
+    if (state.blocked || !state.app) {
+      throw buildBlockedCredentialError(state);
+    }
+    return getStorage(state.app).bucket(this.storageBucket);
   }
 
   public async deleteObject(storagePath: string): Promise<void> {
@@ -1905,13 +2229,15 @@ export class FirebaseAdminIdentityAdapter implements AccountIdentityAdapter {
     this.firestoreDatabaseId = firestoreDatabaseId;
   }
 
-  private getAdminApp() {
-    return getApps().length
-      ? getApp()
-      : initializeApp({
-          projectId: this.projectId,
-          storageBucket: this.storageBucket,
-        });
+  private getAdminApp(): App {
+    const state = initOrGetFirebaseAdminApp({
+      projectId: this.projectId,
+      storageBucket: this.storageBucket,
+    });
+    if (state.blocked || !state.app) {
+      throw buildBlockedCredentialError(state);
+    }
+    return state.app;
   }
 
   private getFirestoreDb() {
