@@ -3602,9 +3602,7 @@ export async function createTellTvApp(options: TellTvAppOptions = {}): Promise<{
           const fixedExpSec = Math.ceil((currentVideoRaw.endEpochMs || slot.endEpochMs) / 1000) + 180;
           const p2pManifest = await resolveScheduleManifestFast(currentVideoRaw);
           const p2pSignalToken = signP2pSignalToken(currentVideoRaw.videoId, 'peer', fixedExpSec);
-          const playbackUrl = !isP2pOnlyMode
-            ? `/api/media/video/${encodeURIComponent(currentVideoRaw.videoId)}?pt=${signPlaybackToken(`owner_video:${currentVideoRaw.videoId}`, 180, fixedExpSec)}`
-            : undefined;
+          const playbackUrl = `/api/media/video/${encodeURIComponent(currentVideoRaw.videoId)}?pt=${signPlaybackToken(`owner_video:${currentVideoRaw.videoId}`, 180, fixedExpSec)}`;
           const muxPlaybackUrl = resolveOptionalMuxUrl(currentVideoRaw, fixedExpSec);
           return {
             videoId: currentVideoRaw.videoId,
@@ -7928,13 +7926,6 @@ export async function createTellTvApp(options: TellTvAppOptions = {}): Promise<{
 
   // Owner-only HTTP/MP4 playback stream (requires verified owner Bearer token OR short-lived owner_video token from /api/schedule/now)
   app.get('/api/media/video/:videoId', async (req, res) => {
-    if (isP2pOnlyMode) {
-      res.status(410).json({
-        error: 'El video todavía no está disponible.',
-        code: 'HTTP_VIEWER_STREAMING_DISABLED',
-      });
-      return;
-    }
     try {
       const videoId = String(req.params.videoId || '').trim();
       const pt = String(req.query.pt || '').trim();

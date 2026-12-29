@@ -21,7 +21,7 @@ import {
   type AttachDirectP2pPlayerController,
   type PlaybackDiagnosticEvent,
 } from '../../lib/p2p/hlsP2pPlayer';
-import { P2pSwarmClient } from '../../lib/p2p/p2pSwarmClient';
+import type { P2pSwarmClient } from '../../lib/p2p/p2pSwarmClient';
 import { getSeedVideo, verifyStoredSeedIntegrity } from '../../lib/p2p/p2pSeedStore';
 import {
   P2P_UNAVAILABLE_BLOCK_MESSAGE,
@@ -221,6 +221,7 @@ function OwnerPrivateBroadcastView({
   const lastAutoResumeAtRef = useRef<number>(0);
   const currentOffsetRef = useRef<number>(0);
   const autoRetryCountRef = useRef<number>(0);
+  const directRetryCountRef = useRef<number>(0);
   const retryTimerRef = useRef<number | null>(null);
   const playerControllerRef = useRef<AttachDirectP2pPlayerController | null>(null);
   const prefetchRef = useRef<{
@@ -345,57 +346,13 @@ function OwnerPrivateBroadcastView({
     };
   }, []);
 
-  // Anticipatory prefetch: warm up nextVideo up to 20s before the turn clock hits 0
+  // Master screen uses signed private playbackUrl directly; never open P2P connections to prefetch nextVideo.
   useEffect(() => {
-    if (!nextVideo || isTransition) {
-      return;
-    }
-    const isHidden = typeof document !== 'undefined' && document.visibilityState === 'hidden';
-    if (isHidden) return;
-    if (remainingSeconds > 20) return;
-    if (
-      !nextVideo.videoId ||
-      !nextVideo.p2pSignalToken ||
-      !isValidP2pManifest(nextVideo.p2pManifest)
-    ) {
-      return;
-    }
-    const existing = prefetchRef.current;
-    if (
-      existing &&
-      existing.videoId === nextVideo.videoId &&
-      existing.manifestHash === nextVideo.p2pManifest.manifestHash &&
-      !existing.swarm.isDisconnected()
-    ) {
-      return;
-    }
-    if (existing) {
-      existing.swarm.destroy();
+    if (prefetchRef.current) {
+      prefetchRef.current.swarm.destroy();
       prefetchRef.current = null;
     }
-    const warmSwarm = new P2pSwarmClient({
-      videoId: nextVideo.videoId,
-      role: 'peer',
-      manifest: nextVideo.p2pManifest,
-      signalToken: nextVideo.p2pSignalToken,
-      iceServers: activeIceServersRef.current,
-    });
-    const warmPromise = (async (): Promise<Blob | null> => {
-      try {
-        await warmSwarm.connectAndVerify();
-        if (warmSwarm.isDisconnected()) return null;
-        return await warmSwarm.fetchAllChunksDirect();
-      } catch {
-        return null;
-      }
-    })();
-    prefetchRef.current = {
-      videoId: nextVideo.videoId,
-      manifestHash: nextVideo.p2pManifest.manifestHash,
-      swarm: warmSwarm,
-      promise: warmPromise,
-    };
-  }, [activeIceServersKey, isTransition, nextVideo, remainingSeconds]);
+  }, [activeSegmentKey, isTransition]);
 
   useEffect(() => {
     if (!liveClock || remainingSeconds > 0.15) return;
@@ -431,6 +388,44 @@ function OwnerPrivateBroadcastView({
     let cancelled = false;
     setP2pBlockedMessage(null);
     setP2pBlockedReason(null);
+    setVideoError(null);
+
+    // Master screen primary path: play the owner-only signed URL directly without WebRTC/P2P.
+    if (activePlaybackUrl) {
+      if (playerControllerRef.current) {
+        playerControllerRef.current.destroy();
+        playerControllerRef.current = null;
+      }
+      if (prefetchRef.current) {
+        prefetchRef.current.swarm.destroy();
+        prefetchRef.current = null;
+      }
+      const directUrl = resolveApiUrl(activePlaybackUrl);
+      setP2pStage('ready');
+      setVideoBuffering(true);
+      el.src = directUrl;
+      el.load();
+      void el.play().catch(() => {});
+      return () => {
+        cancelled = true;
+        if (retryTimerRef.current !== null) {
+          window.clearTimeout(retryTimerRef.current);
+          retryTimerRef.current = null;
+        }
+        try {
+          el.pause();
+        } catch {
+          // Ignore pause error on teardown
+        }
+        try {
+          el.removeAttribute('src');
+          el.load();
+        } catch {
+          // Ignore reset error on teardown
+        }
+      };
+    }
+
     setP2pStage('signaling');
     setVideoBuffering(true);
 
@@ -547,6 +542,7 @@ function OwnerPrivateBroadcastView({
   }, [
     activeIceServersKey,
     activeManifestHash,
+    activePlaybackUrl,
     activeSegmentKey,
     activeSignalToken,
     activeVideoId,
@@ -571,6 +567,7 @@ function OwnerPrivateBroadcastView({
       lastSyncSeekAtRef.current = 0;
       lastAutoResumeAtRef.current = 0;
       autoRetryCountRef.current = 0;
+      directRetryCountRef.current = 0;
       if (retryTimerRef.current !== null) {
         window.clearTimeout(retryTimerRef.current);
         retryTimerRef.current = null;
@@ -593,6 +590,7 @@ function OwnerPrivateBroadcastView({
       }
       if (isManual) {
         autoRetryCountRef.current = 0;
+        directRetryCountRef.current = 0;
       }
       initialSeekVideoIdRef.current = '';
       setVideoError(null);
@@ -752,8 +750,33 @@ function OwnerPrivateBroadcastView({
               onEnded={() => setVideoEndedEarly(true)}
               onError={(e) => {
                 if (p2pStage !== 'ready') return;
-                if (activePlaybackUrlRef.current) return;
                 const el = e.currentTarget;
+                if (activePlaybackUrlRef.current) {
+                  if (directRetryCountRef.current < 1) {
+                    directRetryCountRef.current += 1;
+                    const base = resolveApiUrl(activePlaybackUrlRef.current);
+                    const retryUrl = `${base}${base.includes('?') ? '&' : '?'}r=${directRetryCountRef.current}`;
+                    try {
+                      el.src = retryUrl;
+                      el.load();
+                      void el.play().catch(() => {});
+                      return;
+                    } catch {
+                      // Fall through to error state
+                    }
+                  }
+                  console.error('[TELLTV-PLAYBACK-DIRECT]', {
+                    videoId: activeVideo?.videoId,
+                    mimeType: activeVideo?.mimeType,
+                    mediaErrorCode: el.error?.code,
+                    mediaErrorMessage: el.error?.message,
+                    readyState: el.readyState,
+                    networkState: el.networkState,
+                  });
+                  setVideoBuffering(false);
+                  setVideoError(P2P_UNAVAILABLE_BLOCK_MESSAGE);
+                  return;
+                }
                 console.error('[TELLTV-PLAYBACK-DECODE]', {
                   videoId: activeVideo?.videoId,
                   mimeType: activeVideo?.mimeType,
