@@ -16,21 +16,8 @@ import { resolveApiUrl } from '../../lib/runtimeConfig';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { TELLTV_LOGO_SRC } from '../TellTvLogo';
-import {
-  attachTellTvDirectP2pPlayer,
-  type AttachDirectP2pPlayerController,
-  type PlaybackDiagnosticEvent,
-} from '../../lib/p2p/hlsP2pPlayer';
-import type { P2pSwarmClient } from '../../lib/p2p/p2pSwarmClient';
-import { getSeedVideo, verifyStoredSeedIntegrity } from '../../lib/p2p/p2pSeedStore';
-import {
-  P2P_UNAVAILABLE_BLOCK_MESSAGE,
-  isValidP2pManifest,
-  type P2pChunkManifest,
-  type P2pFailureReason,
-  type P2pVerifyStage,
-} from '../../shared/p2p';
-import { TRANSLATIONS, type TranslationDictionary } from '../../shared/i18n';
+import { P2P_UNAVAILABLE_BLOCK_MESSAGE } from '../../shared/p2p';
+import { TRANSLATIONS } from '../../shared/i18n';
 import {
   TOTAL_DAILY_BLOCKS,
   TOTAL_DAILY_SEGMENTS,
@@ -42,27 +29,12 @@ import type {
   VideoLikesSummary,
 } from '../../types/telltv';
 
-interface NextVideoPrefetch {
-  videoId: string;
-  cycleId: string;
-  segmentNumber: number;
-  startEpochMs: number;
-  endEpochMs: number;
-  durationSeconds: number;
-  mimeType: string;
-  p2pManifest: P2pChunkManifest;
-  p2pSignalToken: string;
-  muxPlaybackUrl?: string;
-}
-
 interface LiveScheduleResponse {
   clock: BroadcastClockState;
   ownerOnly?: boolean;
   currentReservation: ReservationItem | null;
   currentVideo: VideoItem | null;
-  nextVideo?: NextVideoPrefetch | null;
   likes?: VideoLikesSummary | null;
-  p2pIceServers?: RTCIceServer[];
   muxEnabled?: boolean;
 }
 
@@ -76,29 +48,6 @@ function formatMMSS(totalSeconds: number): string {
   const m = Math.floor(s / 60);
   const rem = s % 60;
   return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
-}
-
-function getVerifyStageText(
-  stage: P2pVerifyStage,
-  tr: TranslationDictionary['broadcast'],
-): string {
-  switch (stage) {
-    case 'discovering_peers':
-      return tr.p2pStageDiscovering;
-    case 'negotiating_webrtc':
-      return tr.p2pStageNegotiating;
-    case 'verifying_ice_direct':
-      return tr.p2pStageIceDirect;
-    case 'opening_datachannel':
-      return tr.p2pStageOpeningChannel;
-    case 'pinging_peer':
-      return tr.p2pStagePinging;
-    case 'verifying_fragments':
-      return tr.p2pStageDownloading;
-    case 'signaling':
-    default:
-      return tr.p2pStageSignaling;
-  }
 }
 
 export function LiveBroadcastView({
@@ -220,35 +169,9 @@ function OwnerPrivateBroadcastView({
   const lastSyncSeekAtRef = useRef<number>(0);
   const lastAutoResumeAtRef = useRef<number>(0);
   const currentOffsetRef = useRef<number>(0);
-  const autoRetryCountRef = useRef<number>(0);
   const directRetryCountRef = useRef<number>(0);
   const retryTimerRef = useRef<number | null>(null);
-  const playerControllerRef = useRef<AttachDirectP2pPlayerController | null>(null);
-  const prefetchRef = useRef<{
-    videoId: string;
-    manifestHash: string;
-    swarm: P2pSwarmClient;
-    promise: Promise<Blob | null>;
-  } | null>(null);
-  const [p2pStage, setP2pStage] = useState<P2pVerifyStage>('idle');
-  const [p2pBlockedMessage, setP2pBlockedMessage] = useState<string | null>(null);
-  const [p2pBlockedReason, setP2pBlockedReason] = useState<P2pFailureReason | null>(null);
-
-  const reportPlaybackDiagnostic = useCallback(
-    (evt: PlaybackDiagnosticEvent, slotId?: string) => {
-      try {
-        void fetch(resolveApiUrl('/api/p2p/diagnostics'), {
-          method: 'POST',
-          keepalive: true,
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ...evt, slotId }),
-        }).catch(() => {});
-      } catch {
-        // Never interrupt playback for diagnostics
-      }
-    },
-    [],
-  );
+  const [p2pStage, setP2pStage] = useState<'idle' | 'ready'>('idle');
 
   const syncWithServer = useCallback(async () => {
     try {
@@ -307,25 +230,9 @@ function OwnerPrivateBroadcastView({
   const activeVideoId = activeVideo?.videoId || '';
   activeVideoIdRef.current = activeVideoId;
   const activeVideoDuration = activeVideo?.durationSeconds || 0;
-  const activeManifest = activeVideo?.p2pManifest;
-  const activeManifestHash = activeManifest?.manifestHash || '';
-  const activeSignalToken = activeVideo?.p2pSignalToken;
   const activePlaybackUrl = activeVideo?.playbackUrl || '';
   const activePlaybackUrlRef = useRef(activePlaybackUrl);
   activePlaybackUrlRef.current = activePlaybackUrl;
-  const activeMuxPlaybackUrl = activeVideo?.muxPlaybackUrl || '';
-  const activeMuxPlaybackUrlRef = useRef(activeMuxPlaybackUrl);
-  activeMuxPlaybackUrlRef.current = activeMuxPlaybackUrl;
-  const nextVideo = liveData?.nextVideo || null;
-  const activeIceServers = liveData?.p2pIceServers;
-  const activeIceServersKey = useMemo(
-    () => (activeIceServers ? JSON.stringify(activeIceServers) : ''),
-    [activeIceServers],
-  );
-  const activeManifestRef = useRef(activeManifest);
-  activeManifestRef.current = activeManifest;
-  const activeIceServersRef = useRef(activeIceServers);
-  activeIceServersRef.current = activeIceServers;
   const lastBoundarySyncKeyRef = useRef('');
   const boundarySyncTimerRef = useRef<number | null>(null);
 
@@ -339,32 +246,14 @@ function OwnerPrivateBroadcastView({
         window.clearTimeout(boundarySyncTimerRef.current);
         boundarySyncTimerRef.current = null;
       }
-      if (prefetchRef.current) {
-        prefetchRef.current.swarm.destroy();
-        prefetchRef.current = null;
-      }
     };
   }, []);
-
-  // Master screen uses signed private playbackUrl directly; never open P2P connections to prefetch nextVideo.
-  useEffect(() => {
-    if (prefetchRef.current) {
-      prefetchRef.current.swarm.destroy();
-      prefetchRef.current = null;
-    }
-  }, [activeSegmentKey, isTransition]);
 
   useEffect(() => {
     if (!liveClock || remainingSeconds > 0.15) return;
     if (lastBoundarySyncKeyRef.current === activeSegmentKey) return;
     lastBoundarySyncKeyRef.current = activeSegmentKey;
-    const hasPrefetchReady = Boolean(
-      nextVideo &&
-        prefetchRef.current &&
-        prefetchRef.current.videoId === nextVideo.videoId,
-    );
-    // Zero artificial delay when nextVideo is already prefetched; bounded small jitter for cold sync.
-    const jitterMs = hasPrefetchReady ? 0 : 150 + Math.floor(Math.random() * 650);
+    const jitterMs = 150 + Math.floor(Math.random() * 650);
     if (boundarySyncTimerRef.current !== null) {
       window.clearTimeout(boundarySyncTimerRef.current);
     }
@@ -372,7 +261,7 @@ function OwnerPrivateBroadcastView({
       boundarySyncTimerRef.current = null;
       void syncWithServer();
     }, jitterMs);
-  }, [activeSegmentKey, liveClock, nextVideo, remainingSeconds, syncWithServer]);
+  }, [activeSegmentKey, liveClock, remainingSeconds, syncWithServer]);
 
   currentOffsetRef.current = currentOffsetSeconds;
 
@@ -380,171 +269,45 @@ function OwnerPrivateBroadcastView({
     const el = videoRef.current;
     if (!el || !activeVideoId || videoEndedEarly || isTransition) {
       setP2pStage('idle');
-      setP2pBlockedMessage(null);
-      setP2pBlockedReason(null);
+      setVideoBuffering(false);
       return;
     }
 
-    let cancelled = false;
-    setP2pBlockedMessage(null);
-    setP2pBlockedReason(null);
+    if (!activePlaybackUrl) {
+      setP2pStage('idle');
+      setVideoBuffering(false);
+      setVideoError(P2P_UNAVAILABLE_BLOCK_MESSAGE);
+      return;
+    }
+
+    const directUrl = resolveApiUrl(activePlaybackUrl);
     setVideoError(null);
-
-    // Master screen primary path: play the owner-only signed URL directly without WebRTC/P2P.
-    if (activePlaybackUrl) {
-      if (playerControllerRef.current) {
-        playerControllerRef.current.destroy();
-        playerControllerRef.current = null;
-      }
-      if (prefetchRef.current) {
-        prefetchRef.current.swarm.destroy();
-        prefetchRef.current = null;
-      }
-      const directUrl = resolveApiUrl(activePlaybackUrl);
-      setP2pStage('ready');
-      setVideoBuffering(true);
-      el.src = directUrl;
-      el.load();
-      void el.play().catch(() => {});
-      return () => {
-        cancelled = true;
-        if (retryTimerRef.current !== null) {
-          window.clearTimeout(retryTimerRef.current);
-          retryTimerRef.current = null;
-        }
-        try {
-          el.pause();
-        } catch {
-          // Ignore pause error on teardown
-        }
-        try {
-          el.removeAttribute('src');
-          el.load();
-        } catch {
-          // Ignore reset error on teardown
-        }
-      };
-    }
-
-    setP2pStage('signaling');
+    setP2pStage('ready');
     setVideoBuffering(true);
-
-    const mountPlayer = (localSeedChunks: ArrayBuffer[] | null) => {
-      if (cancelled) return;
-      // Consume matching prefetched swarm seamlessly (zero duplicate signaling / WebRTC / chunk fetches)
-      let prewarmedSwarm: P2pSwarmClient | null = null;
-      let prewarmedPromise: Promise<Blob | null> | null = null;
-      if (
-        !localSeedChunks &&
-        prefetchRef.current &&
-        prefetchRef.current.videoId === activeVideoId &&
-        prefetchRef.current.manifestHash === activeManifestHash &&
-        !prefetchRef.current.swarm.isDisconnected()
-      ) {
-        prewarmedSwarm = prefetchRef.current.swarm;
-        prewarmedPromise = prefetchRef.current.promise;
-        prefetchRef.current = null;
-      }
-
-      const controller = attachTellTvDirectP2pPlayer({
-        videoEl: el,
-        videoId: activeVideoId,
-        manifest: activeManifestRef.current ?? undefined,
-        signalToken: activeSignalToken,
-        iceServers: activeIceServersRef.current,
-        initialStartOffsetSeconds: currentOffsetRef.current,
-        fallbackPlaybackUrl: activePlaybackUrlRef.current || undefined,
-        muxPlaybackUrl: activeMuxPlaybackUrlRef.current || undefined,
-        prewarmedSwarm,
-        prewarmedPromise,
-        localSeedChunks,
-        p2pAttemptTimeoutMs: 4500,
-        onStageChange: (nextStage) => {
-          setP2pStage(nextStage);
-        },
-        onReadyToPlay: () => {
-          setP2pBlockedMessage(null);
-          setP2pBlockedReason(null);
-          setVideoError(null);
-          setVideoBuffering(false);
-          void el.play().catch(() => {});
-        },
-        onDiagnostic: (diagEvt) => {
-          reportPlaybackDiagnostic(diagEvt, activeSegmentKey || undefined);
-        },
-        onBlocked: (msg, reason, diagnosticMessage) => {
-          const isTransient =
-            reason === 'no_peers' || reason === 'no_seeders' || reason === 'ws_disconnected';
-          if (isTransient && autoRetryCountRef.current < 2) {
-            autoRetryCountRef.current += 1;
-            setP2pBlockedMessage(null);
-            setP2pBlockedReason(null);
-            setP2pStage('discovering_peers');
-            setVideoBuffering(true);
-            if (retryTimerRef.current !== null) {
-              window.clearTimeout(retryTimerRef.current);
-            }
-            retryTimerRef.current = window.setTimeout(() => {
-              retryTimerRef.current = null;
-              setRetryNonce((n) => n + 1);
-            }, 2000);
-            return;
-          }
-          setVideoBuffering(false);
-          setP2pStage('blocked');
-          setP2pBlockedMessage(msg || P2P_UNAVAILABLE_BLOCK_MESSAGE);
-          setP2pBlockedReason(reason || null);
-          if (reason || diagnosticMessage) {
-            console.error('[TELLTV-PLAYBACK]', {
-              reason,
-              detail: diagnosticMessage,
-              telemetry: controller.getTelemetry(),
-            });
-          }
-        },
-      });
-      playerControllerRef.current = controller;
-    };
-
-    // Fast-path: check if this device already holds the verified seed in IndexedDB
-    const currentManifest = activeManifestRef.current;
-    if (currentManifest && isValidP2pManifest(currentManifest)) {
-      void (async () => {
-        let verifiedLocalChunks: ArrayBuffer[] | null = null;
-        try {
-          const stored = await getSeedVideo(activeVideoId);
-          if (stored && stored.chunks.length === currentManifest.chunkCount) {
-            const check = await verifyStoredSeedIntegrity(stored, currentManifest, false);
-            if (check.valid) {
-              verifiedLocalChunks = stored.chunks;
-            }
-          }
-        } catch {
-          verifiedLocalChunks = null;
-        }
-        mountPlayer(verifiedLocalChunks);
-      })();
-    } else {
-      mountPlayer(null);
-    }
+    el.src = directUrl;
+    el.load();
+    void el.play().catch(() => {});
 
     return () => {
-      cancelled = true;
       if (retryTimerRef.current !== null) {
         window.clearTimeout(retryTimerRef.current);
         retryTimerRef.current = null;
       }
-      if (playerControllerRef.current) {
-        playerControllerRef.current.destroy();
-        playerControllerRef.current = null;
+      try {
+        el.pause();
+      } catch {
+        // Ignore pause error on teardown
+      }
+      try {
+        el.removeAttribute('src');
+        el.load();
+      } catch {
+        // Ignore reset error on teardown
       }
     };
   }, [
-    activeIceServersKey,
-    activeManifestHash,
     activePlaybackUrl,
     activeSegmentKey,
-    activeSignalToken,
     activeVideoId,
     isTransition,
     retryNonce,
@@ -566,7 +329,6 @@ function OwnerPrivateBroadcastView({
       initialSeekVideoIdRef.current = '';
       lastSyncSeekAtRef.current = 0;
       lastAutoResumeAtRef.current = 0;
-      autoRetryCountRef.current = 0;
       directRetryCountRef.current = 0;
       if (retryTimerRef.current !== null) {
         window.clearTimeout(retryTimerRef.current);
@@ -576,11 +338,10 @@ function OwnerPrivateBroadcastView({
       setRetryingSignal(false);
       setVideoEndedEarly(false);
       setVideoError(null);
-      setP2pBlockedMessage(null);
-      setP2pStage(activeVideoId ? 'signaling' : 'idle');
-      setVideoBuffering(Boolean(activeVideoId));
+      setP2pStage(activePlaybackUrl ? 'ready' : 'idle');
+      setVideoBuffering(Boolean(activePlaybackUrl));
     }
-  }, [activeSegmentKey, activeVideoId]);
+  }, [activePlaybackUrl, activeSegmentKey]);
 
   const triggerSignalRetry = useCallback(
     async (isManual: boolean) => {
@@ -589,12 +350,10 @@ function OwnerPrivateBroadcastView({
         retryTimerRef.current = null;
       }
       if (isManual) {
-        autoRetryCountRef.current = 0;
         directRetryCountRef.current = 0;
       }
       initialSeekVideoIdRef.current = '';
       setVideoError(null);
-      setP2pBlockedMessage(null);
       setVideoBuffering(true);
       setRetryingSignal(true);
       try {
@@ -666,7 +425,7 @@ function OwnerPrivateBroadcastView({
   const displayUsername = currentResv?.username || activeVideo?.username || '';
   const displayOwnerId = currentResv?.ownerId || activeVideo?.ownerId || '';
   const displayVideoTitle = activeVideo?.title || currentResv?.videoTitle || '';
-  const activeBlockMessage = p2pBlockedMessage || videoError;
+  const activeBlockMessage = videoError;
   const showBlackFiller = !isTransition && (!activeVideo || videoEndedEarly || Boolean(activeBlockMessage));
 
   return (
@@ -699,7 +458,11 @@ function OwnerPrivateBroadcastView({
                 const targetOffset = currentOffsetRef.current;
                 if (targetOffset >= activeVideo.durationSeconds) {
                   setVideoEndedEarly(true);
+                  setVideoBuffering(false);
                   return;
+                }
+                if (el.readyState >= 3) {
+                  setVideoBuffering(false);
                 }
                 if (initialSeekVideoIdRef.current !== activeVideo.videoId) {
                   initialSeekVideoIdRef.current = activeVideo.videoId;
@@ -718,22 +481,29 @@ function OwnerPrivateBroadcastView({
                   void el.play().catch(() => {});
                 }
               }}
-              onWaiting={() => setVideoBuffering(true)}
+              onWaiting={() => {
+                const el = videoRef.current;
+                if (!el || el.ended || videoEndedEarly || isTransition || activeBlockMessage) return;
+                setVideoBuffering(true);
+              }}
               onPlaying={() => {
-                autoRetryCountRef.current = 0;
+                directRetryCountRef.current = 0;
+                setP2pStage('ready');
                 setVideoBuffering(false);
                 setVideoError(null);
               }}
               onCanPlay={() => {
+                setP2pStage('ready');
                 setVideoBuffering(false);
                 const el = videoRef.current;
                 if (!el || currentOffsetRef.current >= activeVideo.durationSeconds) return;
-                if (el.paused && p2pStage === 'ready' && !activeBlockMessage) {
+                if (el.paused && !videoEndedEarly && !isTransition && !activeBlockMessage) {
                   void el.play().catch(() => {});
                 }
               }}
               onCanPlayThrough={() => {
-                autoRetryCountRef.current = 0;
+                directRetryCountRef.current = 0;
+                setP2pStage('ready');
                 setVideoBuffering(false);
               }}
               onPause={() => {
@@ -747,37 +517,27 @@ function OwnerPrivateBroadcastView({
                   void el.play().catch(() => {});
                 }
               }}
-              onEnded={() => setVideoEndedEarly(true)}
+              onEnded={() => {
+                setVideoBuffering(false);
+                setVideoEndedEarly(true);
+              }}
               onError={(e) => {
-                if (p2pStage !== 'ready') return;
                 const el = e.currentTarget;
-                if (activePlaybackUrlRef.current) {
-                  if (directRetryCountRef.current < 1) {
-                    directRetryCountRef.current += 1;
-                    const base = resolveApiUrl(activePlaybackUrlRef.current);
-                    const retryUrl = `${base}${base.includes('?') ? '&' : '?'}r=${directRetryCountRef.current}`;
-                    try {
-                      el.src = retryUrl;
-                      el.load();
-                      void el.play().catch(() => {});
-                      return;
-                    } catch {
-                      // Fall through to error state
-                    }
+                if (activePlaybackUrlRef.current && directRetryCountRef.current < 1) {
+                  directRetryCountRef.current += 1;
+                  const base = resolveApiUrl(activePlaybackUrlRef.current);
+                  const retryUrl = `${base}${base.includes('?') ? '&' : '?'}r=${directRetryCountRef.current}`;
+                  try {
+                    setVideoBuffering(true);
+                    el.src = retryUrl;
+                    el.load();
+                    void el.play().catch(() => {});
+                    return;
+                  } catch {
+                    // Fall through to error state
                   }
-                  console.error('[TELLTV-PLAYBACK-DIRECT]', {
-                    videoId: activeVideo?.videoId,
-                    mimeType: activeVideo?.mimeType,
-                    mediaErrorCode: el.error?.code,
-                    mediaErrorMessage: el.error?.message,
-                    readyState: el.readyState,
-                    networkState: el.networkState,
-                  });
-                  setVideoBuffering(false);
-                  setVideoError(P2P_UNAVAILABLE_BLOCK_MESSAGE);
-                  return;
                 }
-                console.error('[TELLTV-PLAYBACK-DECODE]', {
+                console.error('[TELLTV-PLAYBACK-DIRECT]', {
                   videoId: activeVideo?.videoId,
                   mimeType: activeVideo?.mimeType,
                   mediaErrorCode: el.error?.code,
@@ -786,7 +546,7 @@ function OwnerPrivateBroadcastView({
                   networkState: el.networkState,
                 });
                 setVideoBuffering(false);
-                setP2pBlockedMessage(P2P_UNAVAILABLE_BLOCK_MESSAGE);
+                setVideoError(P2P_UNAVAILABLE_BLOCK_MESSAGE);
               }}
             />
           )}
@@ -813,10 +573,7 @@ function OwnerPrivateBroadcastView({
                   </div>
                 </div>
               ) : activeBlockMessage ? (
-                <div
-                  data-p2p-failure-reason={p2pBlockedReason || undefined}
-                  className="space-y-3.5 max-w-xs px-2"
-                >
+                <div className="space-y-3.5 max-w-xs px-2">
                   <AlertTriangle className="w-8 h-8 text-amber-400 mx-auto" />
                   <p className="text-sm text-zinc-100 leading-relaxed font-medium">
                     {activeBlockMessage}
@@ -873,26 +630,13 @@ function OwnerPrivateBroadcastView({
             </div>
           )}
 
-          {activeVideo && !videoEndedEarly && !isTransition && !activeBlockMessage && (videoBuffering || p2pStage !== 'ready') && (
+          {activeVideo && activePlaybackUrl && !videoEndedEarly && !isTransition && !activeBlockMessage && videoBuffering && (
             <div className="absolute inset-0 bg-black/75 flex items-center justify-center pointer-events-none px-6 text-center">
               <div className="flex flex-col items-center gap-2.5">
                 <div className="w-8 h-8 rounded-full border-2 border-zinc-700 border-t-red-500 animate-spin" />
-                {(() => {
-                  const primaryText = p2pStage !== 'ready' ? t.broadcast.p2pVerifyingTitle : t.broadcast.loadingStream;
-                  const secondaryText = p2pStage !== 'ready' ? getVerifyStageText(p2pStage, t.broadcast) : '';
-                  return (
-                    <>
-                      <span className="text-xs font-semibold text-zinc-100">
-                        {primaryText}
-                      </span>
-                      {secondaryText && secondaryText !== primaryText && (
-                        <span className="text-[11px] font-mono text-zinc-400">
-                          {secondaryText}
-                        </span>
-                      )}
-                    </>
-                  );
-                })()}
+                <span className="text-xs font-semibold text-zinc-100">
+                  {t.broadcast.loadingStream}
+                </span>
               </div>
             </div>
           )}
