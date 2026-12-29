@@ -2,7 +2,11 @@ import crypto from 'node:crypto';
 import type { IncomingMessage, Server as HttpServer } from 'node:http';
 import type { Duplex } from 'node:stream';
 import { WebSocket, WebSocketServer } from 'ws';
-import { containsRelayIceCandidate, sanitizeStunOnlyIceServers } from './src/shared/p2p';
+import {
+  containsRelayIceCandidate,
+  extractIceCandidateType,
+  sanitizeStunOnlyIceServers,
+} from './src/shared/p2p';
 
 export interface P2pIceServerEntry {
   urls: string | string[];
@@ -354,6 +358,17 @@ export class P2pSignalingCoordinator {
     }
   }
 
+  private logSignal(action: string, fields: Record<string, unknown> = {}): void {
+    console.info(
+      JSON.stringify({
+        ts: new Date().toISOString(),
+        event: 'telltv_p2p_signal',
+        action,
+        ...fields,
+      }),
+    );
+  }
+
   private isContentSeeder(peer: RoomPeer): boolean {
     return peer.canSeed && (peer.role === 'seed' || peer.haveChunkCount > 0);
   }
@@ -380,6 +395,14 @@ export class P2pSignalingCoordinator {
       if (room) {
         room.delete(currentPeer.peerId);
         const seedersCount = this.countContentSeeders(room);
+        this.logSignal('peer_left', {
+          videoId: currentPeer.videoId,
+          peerId: currentPeer.peerId,
+          role: currentPeer.role,
+          reason: 'disconnect',
+          roomSize: room.size,
+          seedersCount,
+        });
         for (const neighborId of currentPeer.knownNeighbors) {
           const other = room.get(neighborId);
           if (!other) continue;
@@ -444,6 +467,11 @@ export class P2pSignalingCoordinator {
             if (ws.readyState !== WebSocket.OPEN || mySeq !== joinSeq) return;
             if (!authCheck.authorized) {
               this.rejectedUnauthorizedJoins += 1;
+              this.logSignal('unauthorized', {
+                videoId,
+                requestedRole,
+                reason: String(authCheck.reason || 'unauthorized').slice(0, 80),
+              });
               this.sendJson(ws, {
                 type: 'error',
                 code: 'UNAUTHORIZED_PEER',
@@ -471,19 +499,44 @@ export class P2pSignalingCoordinator {
             currentPeer.lastSeenMs = Date.now();
             const existingRoom = this.rooms.get(videoId);
             const peersForJoiner = this.pickNeighborPeers(existingRoom, currentPeer.peerId);
+            const seedersCount = this.countContentSeeders(existingRoom);
             if (existingRoom) {
               for (const n of peersForJoiner) {
                 currentPeer.knownNeighbors.add(n.peerId);
                 existingRoom.get(n.peerId)?.knownNeighbors.add(currentPeer.peerId);
               }
+              for (const neighborId of currentPeer.knownNeighbors) {
+                const other = existingRoom.get(neighborId);
+                if (!other || other.peerId === currentPeer.peerId) continue;
+                this.sendJson(other.ws, {
+                  type: 'peer_caps',
+                  videoId,
+                  peerId: currentPeer.peerId,
+                  role: currentPeer.role,
+                  canSeed: currentPeer.canSeed,
+                  haveChunkCount: currentPeer.haveChunkCount,
+                  manifestHash: currentPeer.manifestHash,
+                  seedersCount,
+                });
+              }
             }
+            this.logSignal('rejoin', {
+              videoId,
+              peerId: currentPeer.peerId,
+              role: currentPeer.role,
+              canSeed: currentPeer.canSeed,
+              haveChunkCount: currentPeer.haveChunkCount,
+              roomSize: existingRoom?.size || 1,
+              seedersCount,
+              neighborsCount: peersForJoiner.length,
+            });
             this.sendJson(ws, {
               type: 'joined',
               videoId,
               peerId: currentPeer.peerId,
               role: currentPeer.role,
               roomSize: existingRoom?.size || 1,
-              seedersCount: this.countContentSeeders(existingRoom),
+              seedersCount,
               peers: peersForJoiner,
               iceServers: getP2pIceServers().iceServers,
             });
@@ -498,6 +551,7 @@ export class P2pSignalingCoordinator {
             this.rooms.set(videoId, room);
           }
           if (room.size >= MAX_PEERS_PER_ROOM) {
+            this.logSignal('room_full', { videoId, roomSize: room.size });
             this.sendJson(ws, {
               type: 'room_full',
               videoId,
@@ -533,6 +587,17 @@ export class P2pSignalingCoordinator {
           }
           room.set(peerId, peer);
           const seedersCount = this.countContentSeeders(room);
+
+          this.logSignal('join', {
+            videoId,
+            peerId,
+            role: effectiveRole,
+            canSeed,
+            haveChunkCount,
+            roomSize: room.size,
+            seedersCount,
+            neighborsCount: peersForJoiner.length,
+          });
 
           this.sendJson(ws, {
             type: 'joined',
@@ -586,6 +651,8 @@ export class P2pSignalingCoordinator {
           currentPeer.role === 'seed'
             ? msg.canSeed !== false && nextCount > 0
             : Boolean(msg.canSeed !== false && nextCount > 0);
+        const prevCount = currentPeer.haveChunkCount;
+        const prevCanSeed = currentPeer.canSeed;
         currentPeer.haveChunkCount = nextCount;
         currentPeer.canSeed = nextCanSeed;
         if (nextHash) currentPeer.manifestHash = nextHash;
@@ -593,6 +660,7 @@ export class P2pSignalingCoordinator {
         const room = this.rooms.get(currentPeer.videoId);
         if (room) {
           const seedersCount = this.countContentSeeders(room);
+          let notified = 0;
           for (const neighborId of currentPeer.knownNeighbors) {
             const other = room.get(neighborId);
             if (!other || other.peerId === currentPeer.peerId) continue;
@@ -605,6 +673,22 @@ export class P2pSignalingCoordinator {
               haveChunkCount: currentPeer.haveChunkCount,
               manifestHash: currentPeer.manifestHash,
               seedersCount,
+            });
+            notified += 1;
+          }
+          if (
+            prevCanSeed !== nextCanSeed ||
+            (prevCount === 0 && nextCount > 0) ||
+            (currentPeer.role === 'seed' && prevCount !== nextCount)
+          ) {
+            this.logSignal('manifest_status', {
+              videoId: currentPeer.videoId,
+              peerId: currentPeer.peerId,
+              role: currentPeer.role,
+              canSeed: currentPeer.canSeed,
+              haveChunkCount: currentPeer.haveChunkCount,
+              seedersCount,
+              notified,
             });
           }
         }
@@ -627,6 +711,10 @@ export class P2pSignalingCoordinator {
         }
         currentPeer.signalWindowCount += 1;
         if (currentPeer.signalWindowCount > SIGNAL_RATE_MAX_MSGS) {
+          this.logSignal('rate_limited', {
+            videoId: currentPeer.videoId,
+            peerId: currentPeer.peerId,
+          });
           this.sendJson(ws, {
             type: 'error',
             code: 'SIGNAL_RATE_LIMITED',
@@ -658,6 +746,11 @@ export class P2pSignalingCoordinator {
           }
           if (containsRelayIceCandidate(sdpBody)) {
             this.rejectedRelaySignals += 1;
+            this.logSignal('relay_blocked', {
+              videoId: currentPeer.videoId,
+              fromPeerId: currentPeer.peerId,
+              kind: 'sdp',
+            });
             this.sendJson(ws, {
               type: 'error',
               code: 'TURN_RELAY_FORBIDDEN',
@@ -671,6 +764,11 @@ export class P2pSignalingCoordinator {
           if (candLine.length > 2048) return;
           if (containsRelayIceCandidate(candLine)) {
             this.rejectedRelaySignals += 1;
+            this.logSignal('relay_blocked', {
+              videoId: currentPeer.videoId,
+              fromPeerId: currentPeer.peerId,
+              kind: 'candidate',
+            });
             this.sendJson(ws, {
               type: 'error',
               code: 'TURN_RELAY_FORBIDDEN',
@@ -697,11 +795,37 @@ export class P2pSignalingCoordinator {
           !currentPeer.knownNeighbors.has(targetPeerId) &&
           !target.knownNeighbors.has(currentPeer.peerId)
         ) {
+          this.logSignal('neighbor_drop', {
+            videoId: currentPeer.videoId,
+            fromPeerId: currentPeer.peerId,
+            toPeerId: targetPeerId,
+          });
           return;
         }
 
         // Forward WebRTC SDP/ICE payload strictly ephemeral in memory without server inspecting video content
         this.signalingMessagesRelayed += 1;
+        if (sanitizedData.sdp && typeof sanitizedData.sdp === 'object') {
+          this.logSignal('sdp_relayed', {
+            videoId: currentPeer.videoId,
+            fromPeerId: currentPeer.peerId,
+            toPeerId: targetPeerId,
+            sdpType: (sanitizedData.sdp as { type?: string }).type,
+          });
+        } else if (
+          sanitizedData.candidate &&
+          typeof sanitizedData.candidate === 'object' &&
+          currentPeer.signalWindowCount <= 8
+        ) {
+          this.logSignal('ice_candidate_relayed', {
+            videoId: currentPeer.videoId,
+            fromPeerId: currentPeer.peerId,
+            toPeerId: targetPeerId,
+            candType: extractIceCandidateType(
+              (sanitizedData.candidate as { candidate?: unknown }).candidate,
+            ),
+          });
+        }
         this.sendJson(target.ws, {
           type: 'signal',
           videoId: currentPeer.videoId,
@@ -791,6 +915,14 @@ export class P2pSignalingCoordinator {
         ) {
           room.delete(peerId);
           const seedersCount = this.countContentSeeders(room);
+          this.logSignal('peer_left', {
+            videoId,
+            peerId,
+            role: peer.role,
+            reason: 'stale',
+            roomSize: room.size,
+            seedersCount,
+          });
           for (const neighborId of peer.knownNeighbors) {
             const other = room.get(neighborId);
             if (!other) continue;
@@ -834,6 +966,11 @@ export class P2pSignalingCoordinator {
     const room = this.rooms.get(clean);
     if (!room) return 0;
     const count = room.size;
+    this.logSignal('room_closed', {
+      videoId: clean,
+      reason,
+      closedPeers: count,
+    });
     for (const peer of room.values()) {
       this.sendJson(peer.ws, {
         type: 'room_closed',

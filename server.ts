@@ -7795,6 +7795,26 @@ export async function createTellTvApp(options: TellTvAppOptions = {}): Promise<{
       const n = Number(v);
       return Number.isFinite(n) ? Math.max(0, Math.round(n)) : undefined;
     };
+    const cleanStrList = (v: unknown, maxItems = 6, maxLen = 32): string[] | undefined => {
+      if (!Array.isArray(v)) return undefined;
+      const out = v
+        .slice(0, maxItems)
+        .map((item) => cleanStr(item, maxLen))
+        .filter(Boolean);
+      return out.length > 0 ? out : undefined;
+    };
+    const rawCounts =
+      body.iceCandidateCounts && typeof body.iceCandidateCounts === 'object' && !Array.isArray(body.iceCandidateCounts)
+        ? (body.iceCandidateCounts as Record<string, unknown>)
+        : null;
+    const iceCandidateCounts = rawCounts
+      ? {
+          localHost: cleanNum(rawCounts.localHost) ?? 0,
+          localSrflx: cleanNum(rawCounts.localSrflx) ?? 0,
+          remoteHost: cleanNum(rawCounts.remoteHost) ?? 0,
+          remoteSrflx: cleanNum(rawCounts.remoteSrflx) ?? 0,
+        }
+      : undefined;
     console.info(
       JSON.stringify({
         ts: new Date().toISOString(),
@@ -7818,6 +7838,13 @@ export async function createTellTvApp(options: TellTvAppOptions = {}): Promise<{
         chunksVerified: cleanNum(body.chunksVerified),
         chunksTotal: cleanNum(body.chunksTotal),
         hashErrors: cleanNum(body.hashErrors),
+        iceStates: cleanStrList(body.iceStates),
+        iceGatheringStates: cleanStrList(body.iceGatheringStates),
+        signalingStates: cleanStrList(body.signalingStates),
+        dcStates: cleanStrList(body.dcStates),
+        iceCandidateCounts,
+        iceFailedCount: cleanNum(body.iceFailedCount),
+        iceCheckingTimeoutCount: cleanNum(body.iceCheckingTimeoutCount),
       }),
     );
     res.json({ ok: true });
