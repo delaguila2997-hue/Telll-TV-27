@@ -1,19 +1,19 @@
-name: Android Release AAB (Manual)
 
-# Manual trigger only: NEVER publishes to Google Play or deploys automatically.
+name: Android Release APK and AAB (Manual)
+
 on:
   workflow_dispatch:
     inputs:
       admob_mode:
-        description: "AdMob build mode ('test' keeps official Google test ads; 'production' requires real unit ID secret)"
+        description: "AdMob mode"
         required: true
-        default: 'test'
+        default: test
         type: choice
         options:
           - test
           - production
       require_signed:
-        description: "Fail build if signing secrets are missing or if the resulting AAB is not signed"
+        description: "Require release signing"
         required: true
         default: true
         type: boolean
@@ -22,10 +22,10 @@ permissions:
   contents: read
 
 jobs:
-  build-aab:
-    name: Build Tell TV Android App Bundle (API 36)
+  build-android:
+    name: Build Tell TV APK and AAB (API 36)
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
 
     steps:
       - name: Checkout repository
@@ -35,28 +35,28 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'npm'
+          cache: npm
 
-      - name: Setup Java 21 (Temurin)
+      - name: Setup Java 21
         uses: actions/setup-java@v4
         with:
-          distribution: 'temurin'
+          distribution: temurin
           java-version: '21'
 
-      - name: Setup Android SDK (API 36)
+      - name: Setup Android SDK
         uses: android-actions/setup-android@v4
         with:
           cmdline-tools-version: '15859902'
           accept-android-sdk-licenses: 'true'
           log-accepted-android-sdk-licenses: 'false'
 
-      - name: Install Android SDK API 36 packages
+      - name: Install Android SDK API 36
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools"
 
       - name: Setup Gradle cache
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Install npm dependencies
+      - name: Install dependencies
         run: npm ci
 
       - name: TypeScript check
@@ -72,46 +72,41 @@ jobs:
           VITE_ADMOB_BANNER_UNIT_ID: ${{ secrets.VITE_ADMOB_BANNER_UNIT_ID }}
           VITE_ADMOB_TESTING_DEVICES: ${{ secrets.VITE_ADMOB_TESTING_DEVICES }}
         run: |
-          if [ "${{ inputs.admob_mode }}" = "production" ] && [ -z "${VITE_ADMOB_BANNER_UNIT_ID}" ]; then
-            echo "::error::VITE_ADMOB_BANNER_UNIT_ID secret is required when admob_mode=production."
+          if [ "${{ inputs.admob_mode }}" = "production" ] && [ -z "$VITE_ADMOB_BANNER_UNIT_ID" ]; then
+            echo "::error::Missing production banner unit ID."
             exit 1
           fi
           npm run build
 
-      - name: Sync Capacitor Android project
+      - name: Sync Capacitor
         run: npx cap sync android
 
-      - name: Configure Firebase google-services.json (if secret is set)
+      - name: Configure Firebase
         env:
           ANDROID_GOOGLE_SERVICES_JSON: ${{ secrets.ANDROID_GOOGLE_SERVICES_JSON }}
         run: |
-          if [ -n "${ANDROID_GOOGLE_SERVICES_JSON}" ]; then
-            printf '%s' "${ANDROID_GOOGLE_SERVICES_JSON}" > android/app/google-services.json
-            echo "google-services.json configured from GitHub Secret."
+          if [ -n "$ANDROID_GOOGLE_SERVICES_JSON" ]; then
+            printf '%s' "$ANDROID_GOOGLE_SERVICES_JSON" > android/app/google-services.json
           else
-            echo "::warning::ANDROID_GOOGLE_SERVICES_JSON secret not set. Build continues without google-services.json (FCM push notifications will be disabled at runtime)."
+            echo "::warning::Firebase configuration not provided."
           fi
 
-      - name: Configure Android App ID for AdMob (if production secret is set)
+      - name: Configure production AdMob App ID
+        if: inputs.admob_mode == 'production'
         env:
           ANDROID_ADMOB_APP_ID: ${{ secrets.ANDROID_ADMOB_APP_ID }}
         run: |
-          if [ "${{ inputs.admob_mode }}" = "production" ]; then
-            if ! echo "${ANDROID_ADMOB_APP_ID}" | grep -Eq '^ca-app-pub-[0-9]{16}~[0-9]{10}$'; then
-              echo "::error::ANDROID_ADMOB_APP_ID must match ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY."
-              exit 1
-            fi
-            if echo "${ANDROID_ADMOB_APP_ID}" | grep -q "^ca-app-pub-3940256099942544"; then
-              echo "::error::Valid real ANDROID_ADMOB_APP_ID secret is required when admob_mode=production (test App ID rejected)."
-              exit 1
-            fi
-            sed -i "s|ca-app-pub-3940256099942544~3347511713|${ANDROID_ADMOB_APP_ID}|g" android/app/src/main/res/values/strings.xml
-            echo "Production AdMob App ID injected into strings.xml."
-          else
-            echo "Keeping official Google test AdMob App ID (admob_mode=test)."
+          if ! echo "$ANDROID_ADMOB_APP_ID" | grep -Eq '^ca-app-pub-[0-9]{16}~[0-9]{10}$'; then
+            echo "::error::Invalid production AdMob App ID."
+            exit 1
           fi
+          if echo "$ANDROID_ADMOB_APP_ID" | grep -q '^ca-app-pub-3940256099942544'; then
+            echo "::error::A Google test App ID cannot be used in production."
+            exit 1
+          fi
+          sed -i "s|ca-app-pub-3940256099942544~3347511713|${ANDROID_ADMOB_APP_ID}|g" android/app/src/main/res/values/strings.xml
 
-      - name: Configure Release Signing (if keystore secrets are set)
+      - name: Configure release signing
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -120,63 +115,87 @@ jobs:
           REQUIRE_SIGNED: ${{ inputs.require_signed }}
         run: |
           MISSING=""
-          [ -z "${ANDROID_KEYSTORE_BASE64}" ] && MISSING="${MISSING} ANDROID_KEYSTORE_BASE64"
-          [ -z "${ANDROID_KEYSTORE_PASSWORD}" ] && MISSING="${MISSING} ANDROID_KEYSTORE_PASSWORD"
-          [ -z "${ANDROID_KEY_ALIAS}" ] && MISSING="${MISSING} ANDROID_KEY_ALIAS"
-          [ -z "${ANDROID_KEY_PASSWORD}" ] && MISSING="${MISSING} ANDROID_KEY_PASSWORD"
+          [ -z "$ANDROID_KEYSTORE_BASE64" ] && MISSING="$MISSING ANDROID_KEYSTORE_BASE64"
+          [ -z "$ANDROID_KEYSTORE_PASSWORD" ] && MISSING="$MISSING ANDROID_KEYSTORE_PASSWORD"
+          [ -z "$ANDROID_KEY_ALIAS" ] && MISSING="$MISSING ANDROID_KEY_ALIAS"
+          [ -z "$ANDROID_KEY_PASSWORD" ] && MISSING="$MISSING ANDROID_KEY_PASSWORD"
 
-          if [ -n "${MISSING}" ]; then
-            if [ "${REQUIRE_SIGNED}" = "true" ]; then
-              echo "::error::Missing required signing secret(s):${MISSING}. Set them in Repository Settings -> Secrets and variables -> Actions."
+          if [ -n "$MISSING" ]; then
+            if [ "$REQUIRE_SIGNED" = "true" ]; then
+              echo "::error::Missing signing secrets:$MISSING"
               exit 1
             fi
-            echo "::warning::Signing secret(s) missing:${MISSING}. Building an unsigned release AAB for build verification only (not uploadable to Google Play)."
-          else
-            KEYSTORE_PATH="${RUNNER_TEMP}/telltv-upload.jks"
-            printf '%s' "${ANDROID_KEYSTORE_BASE64}" | tr -d '\r\n\t ' | base64 --decode > "${KEYSTORE_PATH}"
-            if [ ! -s "${KEYSTORE_PATH}" ]; then
-              echo "::error::Decoded keystore file is empty. Check ANDROID_KEYSTORE_BASE64."
-              exit 1
-            fi
-            keytool -list -keystore "${KEYSTORE_PATH}" -storepass:env ANDROID_KEYSTORE_PASSWORD -alias "${ANDROID_KEY_ALIAS}" >/dev/null
-            cat <<EOF > android/keystore.properties
+            echo "::error::A signed APK and AAB require signing secrets. Build stopped."
+            exit 1
+          fi
+
+          KEYSTORE_PATH="${RUNNER_TEMP}/telltv-upload.jks"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d '\r\n\t ' | base64 --decode > "$KEYSTORE_PATH"
+
+          if [ ! -s "$KEYSTORE_PATH" ]; then
+            echo "::error::Keystore is empty."
+            exit 1
+          fi
+
+          keytool -list -keystore "$KEYSTORE_PATH" \
+            -storepass:env ANDROID_KEYSTORE_PASSWORD \
+            -alias "$ANDROID_KEY_ALIAS" >/dev/null
+
+          cat <<EOF > android/keystore.properties
           storeFile=${KEYSTORE_PATH}
           storePassword=${ANDROID_KEYSTORE_PASSWORD}
           keyAlias=${ANDROID_KEY_ALIAS}
           keyPassword=${ANDROID_KEY_PASSWORD}
           EOF
-            echo "Release signing configured and keystore validated (alias verified)."
-          fi
 
-      - name: Build Android Release AAB (bundleRelease)
+      - name: Build Android AAB
         working-directory: android
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon bundleRelease
 
-      - name: Verify AAB signature with jarsigner
-        env:
-          REQUIRE_SIGNED: ${{ inputs.require_signed }}
+      - name: Verify AAB signature
         run: |
           AAB_FILE=$(find android/app/build/outputs/bundle/release -maxdepth 1 -name '*.aab' | head -n 1)
-          if [ -z "${AAB_FILE}" ] || [ ! -f "${AAB_FILE}" ]; then
-            echo "::error::No AAB file found in android/app/build/outputs/bundle/release."
-            exit 1
-          fi
-          VERIFY_OUT=$(jarsigner -verify -verbose:summary "${AAB_FILE}" 2>&1) || VERIFY_EXIT=$?
-          VERIFY_EXIT=${VERIFY_EXIT:-0}
-          echo "${VERIFY_OUT}"
-          if [ "${VERIFY_EXIT}" -ne 0 ] || ! echo "${VERIFY_OUT}" | grep -q "jar verified."; then
-            if [ "${REQUIRE_SIGNED}" = "true" ] || [ -f android/keystore.properties ]; then
-              echo "::error::AAB signature verification FAILED for ${AAB_FILE} (file is unsigned or signature is invalid)."
-              exit 1
-            fi
-            echo "::warning::AAB ${AAB_FILE} is unsigned (allowed only because require_signed=false and no signing secrets were provided)."
-          else
-            echo "AAB signature verified successfully: ${AAB_FILE}"
-          fi
+          test -n "$AAB_FILE"
+          jarsigner -verify -verbose:summary "$AAB_FILE"
 
-      - name: Upload AAB Artifact
+      - name: Download Bundletool
+        run: |
+          curl -fL --retry 3 \
+            https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar \
+            -o "$RUNNER_TEMP/bundletool.jar"
+          java -jar "$RUNNER_TEMP/bundletool.jar" version
+
+      - name: Generate signed universal APK
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          AAB_FILE=$(find android/app/build/outputs/bundle/release -maxdepth 1 -name '*.aab' | head -n 1)
+          KEYSTORE_PATH="${RUNNER_TEMP}/telltv-upload.jks"
+          APKS_FILE="${RUNNER_TEMP}/telltv-universal.apks"
+          APK_DIR="${RUNNER_TEMP}/telltv-apk-output"
+
+          java -jar "$RUNNER_TEMP/bundletool.jar" build-apks \
+            --bundle="$AAB_FILE" \
+            --output="$APKS_FILE" \
+            --mode=universal \
+            --ks="$KEYSTORE_PATH" \
+            --ks-pass="pass:${ANDROID_KEYSTORE_PASSWORD}" \
+            --ks-key-alias="$ANDROID_KEY_ALIAS" \
+            --key-pass="pass:${ANDROID_KEY_PASSWORD}"
+
+          mkdir -p "$APK_DIR"
+          unzip -o "$APKS_FILE" universal.apk -d "$APK_DIR"
+          mv "$APK_DIR/universal.apk" "$APK_DIR/TellTV-universal.apk"
+
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify \
+            --verbose "$APK_DIR/TellTV-universal.apk"
+
+      - name: Upload AAB artifact
         uses: actions/upload-artifact@v4
         with:
           name: telltv-android-release-aab-${{ inputs.admob_mode }}
@@ -184,7 +203,18 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+      - name: Upload signed APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: telltv-android-universal-apk-${{ inputs.admob_mode }}
+          path: ${{ runner.temp }}/telltv-apk-output/TellTV-universal.apk
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Clean up sensitive temporary files
         if: always()
         run: |
-          rm -f android/keystore.properties android/app/google-services.json "${RUNNER_TEMP}/telltv-upload.jks"
+          rm -f android/keystore.properties
+          rm -f android/app/google-services.json
+          rm -f "${RUNNER_TEMP}/telltv-upload.jks"
+          rm -f "${RUNNER_TEMP}/telltv-universal.apks"
