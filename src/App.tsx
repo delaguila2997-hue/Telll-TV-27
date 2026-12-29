@@ -14,6 +14,12 @@ import { OnboardingTutorial } from './components/tutorial/OnboardingTutorial';
 import { P2pBackgroundSeeder } from './lib/p2p/p2pSwarmClient';
 import { registerAndroidLifecycleHandlers } from './lib/android/capacitorBridge';
 import { attachPushDeepLinkListeners } from './lib/pushNotifications';
+import { AdBannerCoordinator } from './components/ads/AdBannerCoordinator';
+import {
+  handleAdMobAppResume,
+  syncAdMobSession,
+  type AdEligibilityContext,
+} from './lib/ads/admobService';
 
 type TellTvTab = 'live' | 'turnos' | 'profile';
 type PublicFlow = 'welcome' | 'auth' | 'app';
@@ -93,6 +99,7 @@ function TellTvShell() {
       },
       onResume: () => {
         window.dispatchEvent(new Event('telltv:p2p-seed-updated'));
+        handleAdMobAppResume();
       },
     });
   }, [activeTab, routePath]);
@@ -171,6 +178,35 @@ function TellTvShell() {
     needsProfileCompletion,
     needsTermsAcceptance,
     publicProfile,
+  ]);
+
+  const adContext: AdEligibilityContext = {
+    authReady,
+    firebaseEmail: firebaseUser?.email,
+    isAdmin,
+    routePath,
+    flow,
+    activeTab,
+    pendingAccountDeletion: Boolean(pendingAccountDeletion),
+    needsEmailVerification: Boolean(needsEmailVerification),
+    needsProfileCompletion: Boolean(needsProfileCompletion),
+    needsTermsAcceptance: Boolean(needsTermsAcceptance),
+  };
+
+  // Run before /creator and !authReady returns so switching accounts/routes immediately destroys any active banner.
+  useEffect(() => {
+    syncAdMobSession(adContext);
+  }, [
+    adContext.authReady,
+    adContext.firebaseEmail,
+    adContext.isAdmin,
+    adContext.routePath,
+    adContext.flow,
+    adContext.activeTab,
+    adContext.pendingAccountDeletion,
+    adContext.needsEmailVerification,
+    adContext.needsProfileCompletion,
+    adContext.needsTermsAcceptance,
   ]);
 
   if (routePath.startsWith('/creator')) {
@@ -363,6 +399,8 @@ function TellTvShell() {
           </div>
         )}
       </main>
+
+      <AdBannerCoordinator context={adContext} />
 
       {/* Mobile Fixed Bottom Thumb Navigation Bar */}
       <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#09090B]/95 backdrop-blur-md border-t border-zinc-800 pb-safe">

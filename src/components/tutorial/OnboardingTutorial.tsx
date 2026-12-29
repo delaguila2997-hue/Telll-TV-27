@@ -9,6 +9,7 @@ import {
   shouldShowTutorial,
   type TutorialTourId,
 } from '../../shared/tutorial';
+import { useSuppressAdBanner } from '../../lib/ads/admobService';
 
 interface OnboardingTutorialProps {
   activeTab: TutorialTourId;
@@ -55,6 +56,8 @@ export function OnboardingTutorial({ activeTab, onSwitchTab, canRun }: Onboardin
   }, [canRun, uid, publicProfile, tutorialReady, dismissedForUid, tutorialState]);
 
   const currentStep = isEligible ? TUTORIAL_STEPS[stepIndex] || null : null;
+
+  useSuppressAdBanner('onboarding-tutorial', Boolean(currentStep));
 
   // Switch active tab automatically when moving between Turnos, Live, and Profile tours
   useEffect(() => {

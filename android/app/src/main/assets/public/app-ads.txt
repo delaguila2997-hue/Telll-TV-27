@@ -1,0 +1,8 @@
+# Tell TV — Google AdMob app-ads.txt template
+# Publish this file at the root of the developer website listed in Google Play Console
+# (e.g., https://yourdomain.com/app-ads.txt).
+#
+# Replace pub-XXXXXXXXXXXXXXXX below with your real AdMob Publisher ID (16 digits),
+# then remove the leading '#' comment character:
+#
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

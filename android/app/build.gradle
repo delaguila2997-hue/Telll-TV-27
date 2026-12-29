@@ -1,5 +1,13 @@
 apply plugin: 'com.android.application'
 
+def keystorePropertiesFile = rootProject.file('keystore.properties')
+def keystoreProperties = new Properties()
+if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.withInputStream { stream ->
+        keystoreProperties.load(stream)
+    }
+}
+
 android {
     namespace "com.delaguilacorp.telltv"
     compileSdk rootProject.ext.compileSdkVersion
@@ -16,8 +24,34 @@ android {
             ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        release {
+            if (keystorePropertiesFile.exists()) {
+                def storePath = keystoreProperties['storeFile']?.trim()
+                def sPass = keystoreProperties['storePassword']
+                def kAlias = keystoreProperties['keyAlias']?.trim()
+                def kPass = keystoreProperties['keyPassword']
+                if (!storePath || !sPass || !kAlias || !kPass) {
+                    throw new GradleException('android/keystore.properties is incomplete: storeFile, storePassword, keyAlias, and keyPassword are all required.')
+                }
+                def resolvedStoreFile = new File(storePath).isAbsolute()
+                    ? new File(storePath)
+                    : rootProject.file(storePath)
+                if (!resolvedStoreFile.exists()) {
+                    throw new GradleException("Release keystore file not found: ${resolvedStoreFile.absolutePath}")
+                }
+                storeFile resolvedStoreFile
+                storePassword sPass
+                keyAlias kAlias
+                keyPassword kPass
+            }
+        }
+    }
     buildTypes {
         release {
+            if (keystorePropertiesFile.exists()) {
+                signingConfig signingConfigs.release
+            }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

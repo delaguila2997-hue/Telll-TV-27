@@ -596,6 +596,8 @@ export interface TranslationDictionary {
     passwordUpdateError: string;
     privacyPublicChannelToggle: string;
     savePrivacyBtn: string;
+    adPrivacyOptionsBtn: string;
+    adPrivacyOptionsError: string;
     notifAlertsToggle: string;
     savePreferenceBtn: string;
     recentNotificationsTitle: string;
@@ -1271,6 +1273,8 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       passwordUpdateError: 'Could not update password.',
       privacyPublicChannelToggle: 'Public channel visible in directory',
       savePrivacyBtn: 'Save privacy settings',
+      adPrivacyOptionsBtn: 'Ad privacy options',
+      adPrivacyOptionsError: 'Could not open ad privacy options right now.',
       notifAlertsToggle: 'Schedule & reservation alerts',
       savePreferenceBtn: 'Save preference',
       recentNotificationsTitle: 'Recent notifications',
@@ -1953,6 +1957,8 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       passwordUpdateError: 'No se pudo actualizar la contraseña.',
       privacyPublicChannelToggle: 'Canal público visible en directorio',
       savePrivacyBtn: 'Guardar privacidad',
+      adPrivacyOptionsBtn: 'Opciones de privacidad de anuncios',
+      adPrivacyOptionsError: 'No se pudieron abrir las opciones de privacidad de anuncios en este momento.',
       notifAlertsToggle: 'Alertas de programación y reservas',
       savePreferenceBtn: 'Guardar preferencia',
       recentNotificationsTitle: 'Notificaciones recientes',

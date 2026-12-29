@@ -11561,12 +11561,38 @@ var Activity = createLucideIcon("activity", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var ArrowDown = createLucideIcon("arrow-down", [["path", {
+	d: "M12 5v14",
+	key: "s699le"
+}], ["path", {
+	d: "m19 12-7 7-7-7",
+	key: "1idqje"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var ArrowLeft = createLucideIcon("arrow-left", [["path", {
 	d: "m12 19-7-7 7-7",
 	key: "1l729n"
 }], ["path", {
 	d: "M19 12H5",
 	key: "x3x0zl"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ArrowUp = createLucideIcon("arrow-up", [["path", {
+	d: "m5 12 7-7 7 7",
+	key: "hav0vg"
+}], ["path", {
+	d: "M12 19V5",
+	key: "x0mq9r"
 }]]);
 /**
 * @license lucide-react v0.546.0 - ISC
@@ -11841,6 +11867,26 @@ var Copyright = createLucideIcon("copyright", [["circle", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var ExternalLink = createLucideIcon("external-link", [
+	["path", {
+		d: "M15 3h6v6",
+		key: "1q9fwt"
+	}],
+	["path", {
+		d: "M10 14 21 3",
+		key: "gplh6r"
+	}],
+	["path", {
+		d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6",
+		key: "a6xqqp"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var EyeOff = createLucideIcon("eye-off", [
 	["path", {
 		d: "M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49",
@@ -11952,16 +11998,6 @@ var Film = createLucideIcon("film", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var Flag = createLucideIcon("flag", [["path", {
-	d: "M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528",
-	key: "1jaruq"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
 var Globe = createLucideIcon("globe", [
 	["circle", {
 		cx: "12",
@@ -11978,16 +12014,6 @@ var Globe = createLucideIcon("globe", [
 		key: "9i4pu4"
 	}]
 ]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Heart = createLucideIcon("heart", [["path", {
-	d: "M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5",
-	key: "mvr1a0"
-}]]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -12151,36 +12177,6 @@ var Maximize2 = createLucideIcon("maximize-2", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var MessageSquareWarning = createLucideIcon("message-square-warning", [
-	["path", {
-		d: "M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z",
-		key: "18887p"
-	}],
-	["path", {
-		d: "M12 15h.01",
-		key: "q59x07"
-	}],
-	["path", {
-		d: "M12 7v4",
-		key: "xawao1"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var MessageSquare = createLucideIcon("message-square", [["path", {
-	d: "M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z",
-	key: "18887p"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
 var Minimize2 = createLucideIcon("minimize-2", [
 	["path", {
 		d: "m14 10 7-7",
@@ -12295,19 +12291,6 @@ var RefreshCw = createLucideIcon("refresh-cw", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var Send = createLucideIcon("send", [["path", {
-	d: "M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z",
-	key: "1ffxy3"
-}], ["path", {
-	d: "m21.854 2.147-10.94 10.939",
-	key: "12cjpa"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
 var Settings = createLucideIcon("settings", [["path", {
 	d: "M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915",
 	key: "1i5ecw"
@@ -12394,38 +12377,6 @@ var TriangleAlert = createLucideIcon("triangle-alert", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var Trophy = createLucideIcon("trophy", [
-	["path", {
-		d: "M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978",
-		key: "1n3hpd"
-	}],
-	["path", {
-		d: "M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978",
-		key: "rfe1zi"
-	}],
-	["path", {
-		d: "M18 9h1.5a1 1 0 0 0 0-5H18",
-		key: "7xy6bh"
-	}],
-	["path", {
-		d: "M4 22h16",
-		key: "57wxv0"
-	}],
-	["path", {
-		d: "M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z",
-		key: "1mhfuq"
-	}],
-	["path", {
-		d: "M6 9H4.5a1 1 0 0 1 0-5H6",
-		key: "tex48p"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
 var Tv = createLucideIcon("tv", [["path", {
 	d: "m17 2-5 5-5-5",
 	key: "16satq"
@@ -12477,63 +12428,6 @@ var UserCheck = createLucideIcon("user-check", [
 		cy: "7",
 		r: "4",
 		key: "nufk8"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var UserPlus = createLucideIcon("user-plus", [
-	["path", {
-		d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2",
-		key: "1yyitq"
-	}],
-	["circle", {
-		cx: "9",
-		cy: "7",
-		r: "4",
-		key: "nufk8"
-	}],
-	["line", {
-		x1: "19",
-		x2: "19",
-		y1: "8",
-		y2: "14",
-		key: "1bvyxn"
-	}],
-	["line", {
-		x1: "22",
-		x2: "16",
-		y1: "11",
-		y2: "11",
-		key: "1shjgl"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var UserMinus = createLucideIcon("user-minus", [
-	["path", {
-		d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2",
-		key: "1yyitq"
-	}],
-	["circle", {
-		cx: "9",
-		cy: "7",
-		r: "4",
-		key: "nufk8"
-	}],
-	["line", {
-		x1: "22",
-		x2: "16",
-		y1: "11",
-		y2: "11",
-		key: "1shjgl"
 	}]
 ]);
 /**
@@ -13313,6 +13207,15 @@ function validateIndexedDBOpenable() {
 			reject(error);
 		}
 	});
+}
+/**
+*
+* This method checks whether cookie is enabled within current browser
+* @return true if cookie is enabled within current browser
+*/
+function areCookiesEnabled() {
+	if (typeof navigator === "undefined" || !navigator.cookieEnabled) return false;
+	return true;
 }
 /**
 * @license
@@ -14457,6 +14360,16 @@ function openDB(name, version, { blocked, upgrade, blocking, terminated } = {}) 
 	}).catch(() => {});
 	return openPromise;
 }
+/**
+* Delete a database.
+*
+* @param name Name of the database.
+*/
+function deleteDB(name, { blocked } = {}) {
+	const request = indexedDB.deleteDatabase(name);
+	if (blocked) request.addEventListener("blocked", (event) => blocked(event.oldVersion, event));
+	return wrap(request).then(() => void 0);
+}
 var readMethods = [
 	"get",
 	"getKey",
@@ -14574,12 +14487,12 @@ var name$8 = "@firebase/performance-compat";
 var name$7 = "@firebase/remote-config";
 var name$6 = "@firebase/remote-config-compat";
 var name$5 = "@firebase/storage";
-var name$4 = "@firebase/storage-compat";
-var name$3 = "@firebase/firestore";
+var name$4$1 = "@firebase/storage-compat";
+var name$3$1 = "@firebase/firestore";
 var name$2$1 = "@firebase/ai";
 var name$1$1 = "@firebase/firestore-compat";
 var name$10 = "firebase";
-var version$3 = "13.4.0";
+var version$5 = "13.4.0";
 /**
 * @license
 * Copyright 2019 Google LLC
@@ -14626,8 +14539,8 @@ var PLATFORM_LOG_STRING = {
 	[name$7]: "fire-rc",
 	[name$6]: "fire-rc-compat",
 	[name$5]: "fire-gcs",
-	[name$4]: "fire-gcs-compat",
-	[name$3]: "fire-fst",
+	[name$4$1]: "fire-gcs-compat",
+	[name$3$1]: "fire-fst",
 	[name$1$1]: "fire-fst-compat",
 	[name$2$1]: "fire-vertex",
 	"fire-js": "fire-js",
@@ -14735,7 +14648,7 @@ function _isFirebaseServerApp(obj) {
 * See the License for the specific language governing permissions and
 * limitations under the License.
 */
-var ERROR_FACTORY$1 = new ErrorFactory("app", "Firebase", {
+var ERROR_FACTORY$3 = new ErrorFactory("app", "Firebase", {
 	["no-app"]: "No Firebase App '{$appName}' has been created - call initializeApp() first",
 	["bad-app-name"]: "Illegal App name: '{$appName}'",
 	["duplicate-app"]: "Firebase App named '{$appName}' already exists with different {$mismatchedParam}. Existing: '{$oldValue}'. New: '{$newValue}'.",
@@ -14811,7 +14724,7 @@ var FirebaseAppImpl = class {
 	* use before performing API actions on the App.
 	*/
 	checkDestroyed() {
-		if (this.isDeleted) throw ERROR_FACTORY$1.create("app-deleted", { appName: this._name });
+		if (this.isDeleted) throw ERROR_FACTORY$3.create("app-deleted", { appName: this._name });
 	}
 };
 /**
@@ -14851,7 +14764,7 @@ var FirebaseAppImpl = class {
 *
 * @public
 */
-var SDK_VERSION = version$3;
+var SDK_VERSION = version$5;
 function initializeApp(_options, rawConfig = {}) {
 	let options = _options;
 	if (typeof rawConfig !== "object") rawConfig = { name: rawConfig };
@@ -14861,18 +14774,18 @@ function initializeApp(_options, rawConfig = {}) {
 		...rawConfig
 	};
 	const name = config.name;
-	if (typeof name !== "string" || !name) throw ERROR_FACTORY$1.create("bad-app-name", { appName: String(name) });
+	if (typeof name !== "string" || !name) throw ERROR_FACTORY$3.create("bad-app-name", { appName: String(name) });
 	options || (options = getDefaultAppConfig());
-	if (!options) throw ERROR_FACTORY$1.create("no-options");
+	if (!options) throw ERROR_FACTORY$3.create("no-options");
 	const existingApp = _apps.get(name);
 	if (existingApp) {
-		if (!deepEqual(options, existingApp.options)) throw ERROR_FACTORY$1.create("duplicate-app", {
+		if (!deepEqual(options, existingApp.options)) throw ERROR_FACTORY$3.create("duplicate-app", {
 			appName: name,
 			mismatchedParam: "options",
 			oldValue: JSON.stringify(existingApp.options),
 			newValue: JSON.stringify(options)
 		});
-		else if (!deepEqual(config, existingApp.config)) throw ERROR_FACTORY$1.create("duplicate-app", {
+		else if (!deepEqual(config, existingApp.config)) throw ERROR_FACTORY$3.create("duplicate-app", {
 			appName: name,
 			mismatchedParam: "config",
 			oldValue: JSON.stringify(existingApp.config),
@@ -14918,7 +14831,7 @@ function initializeApp(_options, rawConfig = {}) {
 function getApp(name = DEFAULT_ENTRY_NAME) {
 	const app = _apps.get(name);
 	if (!app && name === "[DEFAULT]" && getDefaultAppConfig()) return initializeApp();
-	if (!app) throw ERROR_FACTORY$1.create("no-app", { appName: name });
+	if (!app) throw ERROR_FACTORY$3.create("no-app", { appName: name });
 	return app;
 }
 /**
@@ -14973,9 +14886,9 @@ function registerVersion(libraryKeyOrName, version, variant) {
 var DB_NAME$3 = "firebase-heartbeat-database";
 var DB_VERSION$2 = 1;
 var STORE_NAME$2 = "firebase-heartbeat-store";
-var dbPromise$1 = null;
-function getDbPromise() {
-	if (!dbPromise$1) dbPromise$1 = openDB(DB_NAME$3, DB_VERSION$2, { upgrade: (db, oldVersion) => {
+var dbPromise$3 = null;
+function getDbPromise$2() {
+	if (!dbPromise$3) dbPromise$3 = openDB(DB_NAME$3, DB_VERSION$2, { upgrade: (db, oldVersion) => {
 		switch (oldVersion) {
 			case 0: try {
 				db.createObjectStore(STORE_NAME$2);
@@ -14984,33 +14897,33 @@ function getDbPromise() {
 			}
 		}
 	} }).catch((e) => {
-		throw ERROR_FACTORY$1.create("idb-open", { originalErrorMessage: e.message });
+		throw ERROR_FACTORY$3.create("idb-open", { originalErrorMessage: e.message });
 	});
-	return dbPromise$1;
+	return dbPromise$3;
 }
 async function readHeartbeatsFromIndexedDB(app) {
 	try {
-		const tx = (await getDbPromise()).transaction(STORE_NAME$2);
+		const tx = (await getDbPromise$2()).transaction(STORE_NAME$2);
 		const result = await tx.objectStore(STORE_NAME$2).get(computeKey$1(app));
 		await tx.done;
 		return result;
 	} catch (e) {
 		if (e instanceof FirebaseError) logger$1.warn(e.message);
 		else {
-			const idbGetError = ERROR_FACTORY$1.create("idb-get", { originalErrorMessage: e?.message });
+			const idbGetError = ERROR_FACTORY$3.create("idb-get", { originalErrorMessage: e?.message });
 			logger$1.warn(idbGetError.message);
 		}
 	}
 }
 async function writeHeartbeatsToIndexedDB(app, heartbeatObject) {
 	try {
-		const tx = (await getDbPromise()).transaction(STORE_NAME$2, "readwrite");
+		const tx = (await getDbPromise$2()).transaction(STORE_NAME$2, "readwrite");
 		await tx.objectStore(STORE_NAME$2).put(heartbeatObject, computeKey$1(app));
 		await tx.done;
 	} catch (e) {
 		if (e instanceof FirebaseError) logger$1.warn(e.message);
 		else {
-			const idbGetError = ERROR_FACTORY$1.create("idb-set", { originalErrorMessage: e?.message });
+			const idbGetError = ERROR_FACTORY$3.create("idb-set", { originalErrorMessage: e?.message });
 			logger$1.warn(idbGetError.message);
 		}
 	}
@@ -15742,7 +15655,7 @@ var CookieAuthProxiedEndpoints = [
 	"/v1/accounts:signInWithPhoneNumber",
 	"/v1/token"
 ];
-var DEFAULT_API_TIMEOUT_MS = new Delay(3e4, 6e4);
+var DEFAULT_API_TIMEOUT_MS$1 = new Delay(3e4, 6e4);
 function _addTidIfNecessary(auth, request) {
 	if (auth.tenantId && !request.tenantId) return {
 		...request,
@@ -15835,7 +15748,7 @@ var NetworkTimeout = class {
 		this.promise = new Promise((_, reject) => {
 			this.timer = setTimeout(() => {
 				return reject(_createError(this.auth, "network-request-failed"));
-			}, DEFAULT_API_TIMEOUT_MS.get());
+			}, DEFAULT_API_TIMEOUT_MS$1.get());
 		});
 	}
 };
@@ -22797,8 +22710,8 @@ var TotpSecret = class TotpSecret {
 function _isEmptyString(input) {
 	return typeof input === "undefined" || input?.length === 0;
 }
-var name$2 = "@firebase/auth";
-var version$2 = "1.13.11";
+var name$4 = "@firebase/auth";
+var version$4 = "1.13.11";
 /**
 * @license
 * Copyright 2020 Google LLC
@@ -22906,8 +22819,8 @@ function registerAuth(clientPlatform) {
 	_registerComponent(new Component$2("auth-internal", (container) => {
 		return ((auth) => new AuthInterop(auth))(_castAuth(container.getProvider("auth").getImmediate()));
 	}, "PRIVATE").setInstantiationMode("EXPLICIT"));
-	registerVersion(name$2, version$2, getVersionForPlatform(clientPlatform));
-	registerVersion(name$2, version$2, "esm2020");
+	registerVersion(name$4, version$4, getVersionForPlatform(clientPlatform));
+	registerVersion(name$4, version$4, "esm2020");
 }
 /**
 * @license
@@ -40201,18 +40114,6 @@ var __PRIVATE_ServerTimestampFieldValueImpl = class __PRIVATE_ServerTimestampFie
 		return e instanceof __PRIVATE_ServerTimestampFieldValueImpl;
 	}
 };
-var __PRIVATE_NumericIncrementFieldValueImpl = class __PRIVATE_NumericIncrementFieldValueImpl extends FieldValue {
-	constructor(e, t) {
-		super(e), this.Vi = t;
-	}
-	_toFieldTransform(e) {
-		const t = new __PRIVATE_NumericIncrementTransformOperation(e.serializer, toNumber(e.serializer, this.Vi));
-		return new FieldTransform(e.path, t);
-	}
-	isEqual(e) {
-		return e instanceof __PRIVATE_NumericIncrementFieldValueImpl && (this.Vi === e.Vi || Number.isNaN(this.Vi) && Number.isNaN(e.Vi));
-	}
-};
 /** Parse update data from an update() call. */ function __PRIVATE_parseUpdateData(e, t, n, r) {
 	const i = e.createContext(1, t, n);
 	__PRIVATE_validatePlainObject("Data must be an object, but it was:", i, r);
@@ -40511,27 +40412,6 @@ function __PRIVATE_isFirestoreValue(e) {
 * include a server-generated timestamp in the written data.
 */ function serverTimestamp() {
 	return new __PRIVATE_ServerTimestampFieldValueImpl("serverTimestamp");
-}
-/**
-* Returns a special value that can be used with {@link @firebase/firestore/lite#(setDoc:1)} or {@link
-* @firebase/firestore/lite#(updateDoc:1)} that tells the server to increment the field's current value by
-* the given value.
-*
-* If either the operand or the current field value uses floating point
-* precision, all arithmetic follows IEEE 754 semantics. If both values are
-* integers, values outside of JavaScript's safe number range
-* (`Number.MIN_SAFE_INTEGER` to `Number.MAX_SAFE_INTEGER`) are also subject to
-* precision loss. Furthermore, once processed by the Firestore backend, all
-* integer operations are capped between -2^63 and 2^63-1.
-*
-* If the current field value is not of type `number`, or if the field does not
-* yet exist, the transformation sets the field to the given value.
-*
-* @param n - The value to increment by.
-* @returns The `FieldValue` sentinel for use in a call to `setDoc()` or
-* `updateDoc()`
-*/ function increment(e) {
-	return new __PRIVATE_NumericIncrementFieldValueImpl("increment", e);
 }
 /**
 * Creates a new `VectorValue` constructed with a copy of the given array of numbers.
@@ -48936,16 +48816,6 @@ async function __PRIVATE_getEventManager(e) {
 	const t = await __PRIVATE_ensureOnlineComponents(e), n = t.eventManager;
 	return n.onListen = __PRIVATE_syncEngineListen.bind(null, t.syncEngine), n.onUnlisten = __PRIVATE_syncEngineUnlisten.bind(null, t.syncEngine), n.onFirstRemoteStoreListen = __PRIVATE_triggerRemoteStoreListen.bind(null, t.syncEngine), n.onLastRemoteStoreUnlisten = __PRIVATE_triggerRemoteStoreUnlisten.bind(null, t.syncEngine), n;
 }
-/**
-* Returns a Promise that resolves when all writes that were pending at the time
-* this method was called received server acknowledgement. An acknowledgement
-* can be either acceptance or rejection.
-*/ function __PRIVATE_firestoreClientListen(e, t, n, r) {
-	const i = new __PRIVATE_AsyncObserver(r), s = new __PRIVATE_QueryListener(t, i, n);
-	return e.asyncQueue.enqueueAndForget((async () => __PRIVATE_eventManagerListen(await __PRIVATE_getEventManager(e), s))), () => {
-		i.Bu(), e.asyncQueue.enqueueAndForget((async () => __PRIVATE_eventManagerUnlisten(await __PRIVATE_getEventManager(e), s)));
-	};
-}
 function __PRIVATE_firestoreClientGetDocumentViaSnapshotListener(e, t, n = {}) {
 	const r = new __PRIVATE_Deferred();
 	return e.asyncQueue.enqueueAndForget((async () => function __PRIVATE_readDocumentViaSnapshotListener(e, t, n, r, i) {
@@ -50099,38 +49969,23 @@ function __PRIVATE_validateNewFieldFilter(e, t) {
 * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 * See the License for the specific language governing permissions and
 * limitations under the License.
-*/ function __PRIVATE_isPartialObserver(e) {
-	/**
-	* Returns true if obj is an object and contains at least one of the specified
-	* methods.
-	*/
-	return function __PRIVATE_implementsAnyMethods(e, t) {
-		if ("object" != typeof e || null === e) return false;
-		const n = e;
-		for (const e of t) if (e in n && "function" == typeof n[e]) return true;
-		return false;
-	}(e, [
-		"next",
-		"error",
-		"complete"
-	]);
-	/**
-	* @license
-	* Copyright 2022 Google LLC
-	*
-	* Licensed under the Apache License, Version 2.0 (the "License");
-	* you may not use this file except in compliance with the License.
-	* You may obtain a copy of the License at
-	*
-	*   http://www.apache.org/licenses/LICENSE-2.0
-	*
-	* Unless required by applicable law or agreed to in writing, software
-	* distributed under the License is distributed on an "AS IS" BASIS,
-	* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-	* See the License for the specific language governing permissions and
-	* limitations under the License.
-	*/
-}
+*/
+/**
+* @license
+* Copyright 2022 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
 /**
 * @license
 * Copyright 2023 Google LLC
@@ -50179,62 +50034,6 @@ function __PRIVATE_validateNewFieldFilter(e, t) {
 * See the License for the specific language governing permissions and
 * limitations under the License.
 */
-/**
-* A write batch, used to perform multiple writes as a single atomic unit.
-*
-* A `WriteBatch` object can be acquired by calling {@link writeBatch}. It
-* provides methods for adding writes to the write batch. None of the writes
-* will be committed (or visible locally) until {@link WriteBatch.commit} is
-* called.
-*/
-var WriteBatch = class {
-	/** @hideconstructor */
-	constructor(e, t) {
-		this._firestore = e, this._commitHandler = t, this._mutations = [], this._committed = false, this._dataReader = da(e);
-	}
-	set(e, t, n) {
-		this._verifyNotCommitted();
-		const r = __PRIVATE_validateReference(e, this._firestore), s = __PRIVATE_applyFirestoreDataConverter(r.converter, t, n), a = __PRIVATE_parseSetData(this._dataReader, "WriteBatch.set", r._key, s, null !== r.converter, n);
-		return this._mutations.push(a.toMutation(r._key, Precondition.none())), this;
-	}
-	update(e, t, n, ...r) {
-		this._verifyNotCommitted();
-		const s = __PRIVATE_validateReference(e, this._firestore);
-		let a;
-		return a = "string" == typeof (t = getModularInstance(t)) || t instanceof FieldPath ? __PRIVATE_parseUpdateVarargs(this._dataReader, "WriteBatch.update", s._key, t, n, r) : __PRIVATE_parseUpdateData(this._dataReader, "WriteBatch.update", s._key, t), this._mutations.push(a.toMutation(s._key, Precondition.exists(true))), this;
-	}
-	/**
-	* Deletes the document referred to by the provided {@link DocumentReference}.
-	*
-	* @param documentRef - A reference to the document to be deleted.
-	* @returns This `WriteBatch` instance. Used for chaining method calls.
-	*/ delete(e) {
-		this._verifyNotCommitted();
-		const t = __PRIVATE_validateReference(e, this._firestore);
-		return this._mutations = this._mutations.concat(new __PRIVATE_DeleteMutation(t._key, Precondition.none())), this;
-	}
-	/**
-	* Commits all of the writes in this write batch as a single atomic unit.
-	*
-	* The result of these writes will only be reflected in document reads that
-	* occur after the returned promise resolves. If the client is offline, the
-	* write fails. If you would like to see local modifications or buffer writes
-	* until the client is online, use the full Firestore SDK.
-	*
-	* @returns A `Promise` resolved once all of the writes in the batch have been
-	* successfully written to the backend as an atomic unit (note that it won't
-	* resolve while you're offline).
-	*/ commit() {
-		return this._verifyNotCommitted(), this._committed = true, this._mutations.length > 0 ? this._commitHandler(this._mutations) : Promise.resolve();
-	}
-	_verifyNotCommitted() {
-		if (this._committed) throw new J(K.FAILED_PRECONDITION, "A write batch can no longer be used after commit() has been called.");
-	}
-};
-function __PRIVATE_validateReference(e, t) {
-	if ((e = getModularInstance(e)).firestore !== t) throw new J(K.INVALID_ARGUMENT, "Provided document reference is from a different Firestore instance.");
-	return e;
-}
 /**
 * @license
 * Copyright 2020 Google LLC
@@ -50299,17 +50098,6 @@ function __PRIVATE_validateReference(e, t) {
 	const t = ua(e.firestore, fa);
 	return __PRIVATE_firestoreClientGetDocumentViaSnapshotListener(ha(t), e._key).then(((n) => __PRIVATE_convertToDocSnapshot(t, e, n)));
 }
-/**
-* Reads the document referred to by this `DocumentReference` from the server.
-* Returns an error if the network is not available.
-*
-* @returns A `Promise` that resolves with a `DocumentSnapshot` containing the
-* document contents.
-*/ function getDocFromServer(e) {
-	e = ua(e, ta);
-	const t = ua(e.firestore, fa);
-	return __PRIVATE_firestoreClientGetDocumentViaSnapshotListener(ha(t), e._key, { source: "server" }).then(((n) => __PRIVATE_convertToDocSnapshot(t, e, n)));
-}
 function getDocs(e) {
 	e = ua(e, Query);
 	const t = ua(e.firestore, fa), n = ha(t), r = new pa(t);
@@ -50352,43 +50140,6 @@ function updateDoc(e, t, n, ...r) {
 */ function deleteDoc(e) {
 	return executeWrite(ua(e.firestore, fa), [new __PRIVATE_DeleteMutation(e._key, Precondition.none())]);
 }
-function onSnapshot(e, ...t) {
-	e = getModularInstance(e);
-	let n = {
-		includeMetadataChanges: false,
-		source: "default"
-	}, r = 0;
-	"object" != typeof t[r] || __PRIVATE_isPartialObserver(t[r]) || (n = t[r++]);
-	const s = {
-		includeMetadataChanges: n.includeMetadataChanges,
-		source: n.source
-	};
-	if (__PRIVATE_isPartialObserver(t[r])) {
-		const e = t[r];
-		t[r] = e.next?.bind(e), t[r + 1] = e.error?.bind(e), t[r + 2] = e.complete?.bind(e);
-	}
-	let a, i, c;
-	if (e instanceof ta) i = ua(e.firestore, fa), c = __PRIVATE_newQueryForPath(e._key.path), a = {
-		next: (n) => {
-			t[r] && t[r](__PRIVATE_convertToDocSnapshot(i, e, n));
-		},
-		error: t[r + 1],
-		complete: t[r + 2]
-	};
-	else {
-		const n = ua(e, Query);
-		i = ua(n.firestore, fa), c = n._query;
-		const s = new pa(i);
-		a = {
-			next: (e) => {
-				t[r] && t[r](new QuerySnapshot(i, s, n, e));
-			},
-			error: t[r + 1],
-			complete: t[r + 2]
-		}, __PRIVATE_validateHasExplicitOrderByForLimitToLast(e._query);
-	}
-	return __PRIVATE_firestoreClientListen(ha(i), c, s, a);
-}
 /**
 * @license
 * Copyright 2020 Google LLC
@@ -50417,9 +50168,6 @@ function onSnapshot(e, ...t) {
 */ function __PRIVATE_convertToDocSnapshot(e, t, n) {
 	const r = n.docs.get(t._key);
 	return new DocumentSnapshot(e, new pa(e), t._key, r, new SnapshotMetadata(n.hasPendingWrites, n.fromCache), t.converter);
-}
-function writeBatch(e) {
-	return e = ua(e, fa), ha(e), new WriteBatch(e, ((t) => executeWrite(e, t)));
 }
 /**
 * @license
@@ -50645,7 +50393,7 @@ var Refresher = class {
 		try {
 			this.pending = new Deferred();
 			this.pending.promise.catch((_e) => {});
-			await sleep(this.getNextRun(hasSucceeded));
+			await sleep$1(this.getNextRun(hasSucceeded));
 			this.pending.resolve();
 			await this.pending.promise;
 			this.pending = new Deferred();
@@ -50671,7 +50419,7 @@ var Refresher = class {
 		}
 	}
 };
-function sleep(ms) {
+function sleep$1(ms) {
 	return new Promise((resolve) => {
 		setTimeout(resolve, ms);
 	});
@@ -50692,7 +50440,7 @@ function sleep(ms) {
 * See the License for the specific language governing permissions and
 * limitations under the License.
 */
-var ERROR_FACTORY = new ErrorFactory("appCheck", "AppCheck", {
+var ERROR_FACTORY$2 = new ErrorFactory("appCheck", "AppCheck", {
 	["already-initialized"]: "You have already called initializeAppCheck() for FirebaseApp {$appName} with different options. To avoid this error, call initializeAppCheck() with the same options as when it was originally called. This will return the already initialized instance.",
 	["use-before-activation"]: "App Check is being used before initializeAppCheck() is called for FirebaseApp {$appName}. Call initializeAppCheck() before instantiating other Firebase services.",
 	["fetch-network-error"]: "Fetch failed to connect to a network. Check Internet connection. Original error: {$originalErrorMessage}.",
@@ -50726,7 +50474,7 @@ function getRecaptcha(isEnterprise = false) {
 	return self.grecaptcha;
 }
 function ensureActivated(app) {
-	if (!getStateReference(app).activated) throw ERROR_FACTORY.create("use-before-activation", { appName: app.name });
+	if (!getStateReference(app).activated) throw ERROR_FACTORY$2.create("use-before-activation", { appName: app.name });
 }
 function getDurationString(durationInMillis) {
 	const totalSeconds = Math.round(durationInMillis / 1e3);
@@ -50776,17 +50524,17 @@ async function exchangeToken({ url, body }, heartbeatServiceProvider) {
 	try {
 		response = await fetch(url, options);
 	} catch (originalError) {
-		throw ERROR_FACTORY.create("fetch-network-error", { originalErrorMessage: originalError?.message });
+		throw ERROR_FACTORY$2.create("fetch-network-error", { originalErrorMessage: originalError?.message });
 	}
-	if (response.status !== 200) throw ERROR_FACTORY.create("fetch-status-error", { httpStatus: response.status });
+	if (response.status !== 200) throw ERROR_FACTORY$2.create("fetch-status-error", { httpStatus: response.status });
 	let responseBody;
 	try {
 		responseBody = await response.json();
 	} catch (originalError) {
-		throw ERROR_FACTORY.create("fetch-parse-error", { originalErrorMessage: originalError?.message });
+		throw ERROR_FACTORY$2.create("fetch-parse-error", { originalErrorMessage: originalError?.message });
 	}
 	const match = responseBody.ttl.match(/^([\d.]+)(s)$/);
-	if (!match || !match[2] || isNaN(Number(match[1]))) throw ERROR_FACTORY.create("fetch-parse-error", { originalErrorMessage: `ttl field (timeToLive) is not in standard Protobuf Duration format: ${responseBody.ttl}` });
+	if (!match || !match[2] || isNaN(Number(match[1]))) throw ERROR_FACTORY$2.create("fetch-parse-error", { originalErrorMessage: `ttl field (timeToLive) is not in standard Protobuf Duration format: ${responseBody.ttl}` });
 	const timeToLiveAsNumber = Number(match[1]) * 1e3;
 	const now = Date.now();
 	return {
@@ -50829,17 +50577,17 @@ var DB_NAME$1 = "firebase-app-check-database";
 var DB_VERSION = 1;
 var STORE_NAME$1 = "firebase-app-check-store";
 var DEBUG_TOKEN_KEY = "debug-token";
-var dbPromise = null;
+var dbPromise$2 = null;
 function getDBPromise() {
-	if (dbPromise) return dbPromise;
-	dbPromise = new Promise((resolve, reject) => {
+	if (dbPromise$2) return dbPromise$2;
+	dbPromise$2 = new Promise((resolve, reject) => {
 		try {
 			const request = indexedDB.open(DB_NAME$1, DB_VERSION);
 			request.onsuccess = (event) => {
 				resolve(event.target.result);
 			};
 			request.onerror = (event) => {
-				reject(ERROR_FACTORY.create("storage-open", { originalErrorMessage: event.target.error?.message }));
+				reject(ERROR_FACTORY$2.create("storage-open", { originalErrorMessage: event.target.error?.message }));
 			};
 			request.onupgradeneeded = (event) => {
 				const db = event.target.result;
@@ -50848,10 +50596,10 @@ function getDBPromise() {
 				}
 			};
 		} catch (e) {
-			reject(ERROR_FACTORY.create("storage-open", { originalErrorMessage: e?.message }));
+			reject(ERROR_FACTORY$2.create("storage-open", { originalErrorMessage: e?.message }));
 		}
 	});
-	return dbPromise;
+	return dbPromise$2;
 }
 function readTokenFromIndexedDB(app) {
 	return read(computeKey(app));
@@ -50876,7 +50624,7 @@ async function write(key, value) {
 			resolve();
 		};
 		transaction.onerror = (event) => {
-			reject(ERROR_FACTORY.create("storage-set", { originalErrorMessage: event.target.error?.message }));
+			reject(ERROR_FACTORY$2.create("storage-set", { originalErrorMessage: event.target.error?.message }));
 		};
 	});
 }
@@ -50890,7 +50638,7 @@ async function read(key) {
 			else resolve(void 0);
 		};
 		transaction.onerror = (event) => {
-			reject(ERROR_FACTORY.create("storage-get", { originalErrorMessage: event.target.error?.message }));
+			reject(ERROR_FACTORY$2.create("storage-get", { originalErrorMessage: event.target.error?.message }));
 		};
 	});
 }
@@ -51042,7 +50790,7 @@ function formatDummyToken(tokenErrorData) {
 * The result will contain an error field if there is any error.
 * In case there is an error, the token field in the result will be populated with a dummy value
 */
-async function getToken$2(appCheck, forceRefresh = false, shouldLogErrors = false) {
+async function getToken$2$1(appCheck, forceRefresh = false, shouldLogErrors = false) {
 	const app = appCheck.app;
 	ensureActivated(app);
 	const state = getStateReference(app);
@@ -51196,8 +50944,8 @@ function createTokenRefresher(appCheck) {
 	return new Refresher(async () => {
 		const state = getStateReference(app);
 		let result;
-		if (!state.token) result = await getToken$2(appCheck);
-		else result = await getToken$2(appCheck, true);
+		if (!state.token) result = await getToken$2$1(appCheck);
+		else result = await getToken$2$1(appCheck, true);
 		/**
 		* getToken() always resolves. In case the result has an error field defined, it means
 		* the operation failed, and we should retry.
@@ -51273,16 +51021,16 @@ var AppCheckService = class {
 function factory$1(app, heartbeatServiceProvider) {
 	return new AppCheckService(app, heartbeatServiceProvider);
 }
-function internalFactory(appCheck) {
+function internalFactory$1(appCheck) {
 	return {
-		getToken: (forceRefresh) => getToken$2(appCheck, forceRefresh),
+		getToken: (forceRefresh) => getToken$2$1(appCheck, forceRefresh),
 		getLimitedUseToken: () => getLimitedUseToken$1(appCheck),
 		addTokenListener: (listener) => addTokenListener(appCheck, "INTERNAL", listener),
 		removeTokenListener: (listener) => removeTokenListener(appCheck.app, listener)
 	};
 }
-var name$1 = "@firebase/app-check";
-var version$1 = "0.13.2";
+var name$3 = "@firebase/app-check";
+var version$3 = "0.13.2";
 /**
 * @license
 * Copyright 2020 Google LLC
@@ -51335,7 +51083,7 @@ function makeDiv(app) {
 	document.body.appendChild(invisibleDiv);
 	return divId;
 }
-async function getToken$1(app) {
+async function getToken$1$3(app) {
 	ensureActivated(app);
 	const recaptcha = await getStateReference(app).reCAPTCHAState.initialized.promise;
 	return new Promise((resolve, _reject) => {
@@ -51414,10 +51162,10 @@ var ReCaptchaV3Provider = class ReCaptchaV3Provider {
 	*/
 	async getToken(isLimitedUse = false) {
 		throwIfThrottled(this._throttleData);
-		const attestedClaimsToken = await getToken$1(this._app).catch((_e) => {
-			throw ERROR_FACTORY.create("recaptcha-error");
+		const attestedClaimsToken = await getToken$1$3(this._app).catch((_e) => {
+			throw ERROR_FACTORY$2.create("recaptcha-error");
 		});
-		if (!getStateReference(this._app).reCAPTCHAState?.succeeded) throw ERROR_FACTORY.create("recaptcha-error");
+		if (!getStateReference(this._app).reCAPTCHAState?.succeeded) throw ERROR_FACTORY$2.create("recaptcha-error");
 		let result;
 		try {
 			const request = getExchangeRecaptchaV3TokenRequest(this._app, attestedClaimsToken);
@@ -51426,7 +51174,7 @@ var ReCaptchaV3Provider = class ReCaptchaV3Provider {
 		} catch (e) {
 			if (e.code?.includes("fetch-status-error")) {
 				this._throttleData = setBackoff(Number(e.customData?.httpStatus), this._throttleData);
-				throw ERROR_FACTORY.create("initial-throttle", {
+				throw ERROR_FACTORY$2.create("initial-throttle", {
 					time: getDurationString(this._throttleData.allowRequestsAfter - Date.now()),
 					httpStatus: this._throttleData.httpStatus
 				});
@@ -51491,7 +51239,7 @@ function setBackoff(httpStatus, throttleData) {
 }
 function throwIfThrottled(throttleData) {
 	if (throttleData) {
-		if (Date.now() - throttleData.allowRequestsAfter <= 0) throw ERROR_FACTORY.create("throttled", {
+		if (Date.now() - throttleData.allowRequestsAfter <= 0) throw ERROR_FACTORY$2.create("throttled", {
 			time: getDurationString(throttleData.allowRequestsAfter - Date.now()),
 			httpStatus: throttleData.httpStatus
 		});
@@ -51530,7 +51278,7 @@ function initializeAppCheck(app = getApp(), options) {
 		const existingInstance = provider.getImmediate();
 		const initialOptions = provider.getOptions();
 		if (initialOptions && !!initialOptions.isTokenAutoRefreshEnabled === !!options.isTokenAutoRefreshEnabled && initialOptions.provider?.isEqual(options.provider)) return existingInstance;
-		else throw ERROR_FACTORY.create("already-initialized", { appName: app.name });
+		else throw ERROR_FACTORY$2.create("already-initialized", { appName: app.name });
 	}
 	const appCheck = provider.initialize({ options });
 	_activate(app, options.provider, options.isTokenAutoRefreshEnabled);
@@ -51574,8 +51322,8 @@ function _activate(app, provider, isTokenAutoRefreshEnabled = false) {
 * If false, will use a cached token if found in storage.
 * @public
 */
-async function getToken(appCheckInstance, forceRefresh) {
-	const result = await getToken$2(appCheckInstance, forceRefresh);
+async function getToken$3(appCheckInstance, forceRefresh) {
+	const result = await getToken$2$1(appCheckInstance, forceRefresh);
 	if (result.error) throw result.error;
 	if (result.internalError) throw result.internalError;
 	return { token: result.token };
@@ -51615,9 +51363,9 @@ function registerAppCheck() {
 		container.getProvider(APP_CHECK_NAME_INTERNAL).initialize();
 	}));
 	_registerComponent(new Component$2(APP_CHECK_NAME_INTERNAL, (container) => {
-		return internalFactory(container.getProvider("app-check").getImmediate());
+		return internalFactory$1(container.getProvider("app-check").getImmediate());
 	}, "PUBLIC").setInstantiationMode("EXPLICIT"));
-	registerVersion(name$1, version$1);
+	registerVersion(name$3, version$3);
 }
 registerAppCheck();
 // node_modules/@firebase/storage/dist/index.esm.js
@@ -52744,8 +52492,8 @@ var FirebaseStorageImpl = class {
 		return this._makeRequest(requestInfo, requestFactory, authToken, appCheckToken).getPromise();
 	}
 };
-var name = "@firebase/storage";
-var version = "0.14.6";
+var name$2 = "@firebase/storage";
+var version$2 = "0.14.6";
 /**
 * @license
 * Copyright 2020 Google LLC
@@ -52852,8 +52600,8 @@ function factory(container, { instanceIdentifier: url }) {
 }
 function registerStorage() {
 	_registerComponent(new Component$2(STORAGE_TYPE, factory, "PUBLIC").setMultipleInstances(true));
-	registerVersion(name, version, "");
-	registerVersion(name, version, "esm2020");
+	registerVersion(name$2, version$2, "");
+	registerVersion(name$2, version$2, "esm2020");
 }
 registerStorage();
 var firebase_applet_config_default = {
@@ -52882,7 +52630,8 @@ function initAppCheckOnce() {
 		"DEV": false,
 		"MODE": "production",
 		"PROD": true,
-		"SSR": false
+		"SSR": false,
+		"VITE_FIREBASE_VAPID_KEY": "BCwzDZFzcH5O2fr2m9BLSqdk8h3vo4Q7nhPGWTcNiIfbdUglHbhp1tyFkoazRUCdIOfIM2y0Efel2TYoepMgg4s"
 	};
 	const siteKey = String(env.VITE_FIREBASE_APP_CHECK_SITE_KEY || env.VITE_RECAPTCHA_SITE_KEY || "").trim();
 	if (!siteKey || siteKey === "MY_RECAPTCHA_SITE_KEY") return null;
@@ -52897,6 +52646,7 @@ function initAppCheckOnce() {
 		return null;
 	}
 }
+var firebaseApp = app;
 var db = initFirestoreOnce();
 var auth = getAuth(app);
 getStorage(app);
@@ -52906,53 +52656,11 @@ googleProvider.setCustomParameters({ prompt: "select_account" });
 async function getAppCheckTokenHeader() {
 	if (!appCheck) return null;
 	try {
-		return (await getToken(appCheck, false))?.token || null;
+		return (await getToken$3(appCheck, false))?.token || null;
 	} catch {
 		return null;
 	}
 }
-async function testConnection() {
-	const baseInfo = {
-		projectId: firebase_applet_config_default.projectId,
-		storageBucket: firebase_applet_config_default.storageBucket || "",
-		appCheckConfigured: Boolean(appCheck),
-		appCheckTokenReady: false
-	};
-	try {
-		await auth.authStateReady();
-		if (appCheck) {
-			const token = await getAppCheckTokenHeader();
-			baseInfo.appCheckTokenReady = Boolean(token);
-		}
-		await getDocFromServer(doc(db, "test", "connection"));
-		return {
-			...baseInfo,
-			ok: true
-		};
-	} catch (error) {
-		const code = error?.code || "";
-		const msg = error instanceof Error ? error.message : String(error);
-		if (msg.includes("the client is offline") || msg.includes("Failed to fetch")) {
-			console.error("Firebase Firestore connection check: client offline or network blocked.", msg);
-			return {
-				...baseInfo,
-				ok: false,
-				reason: "offline_or_network"
-			};
-		}
-		if (code === "permission-denied" || msg.includes("Missing or insufficient permissions")) return {
-			...baseInfo,
-			ok: true,
-			reason: "reachable_rules_protected"
-		};
-		return {
-			...baseInfo,
-			ok: false,
-			reason: code || msg
-		};
-	}
-}
-if (typeof window !== "undefined") testConnection();
 // src/lib/firestoreErrors.ts
 var OperationType = /* @__PURE__ */ function(OperationType) {
 	OperationType["CREATE"] = "create";
@@ -52996,13 +52704,8 @@ function reportFirestoreDiagnostic(error, operationType, path) {
 	console.warn("Firestore Diagnostic:", JSON.stringify(errInfo));
 	return errInfo;
 }
-function handleFirestoreError(error, operationType, path) {
-	const errInfo = buildFirestoreErrorInfo(error, operationType, path);
-	console.error("Firestore Error: ", JSON.stringify(errInfo));
-	throw new Error(JSON.stringify(errInfo));
-}
 var LANGUAGE_STORAGE_KEY = "telltv_lang";
-var listeners = /* @__PURE__ */ new Set();
+var listeners$1 = /* @__PURE__ */ new Set();
 function normalizeLanguage(raw) {
 	return raw === "es" ? "es" : "en";
 }
@@ -53025,19 +52728,15 @@ function saveStoredLanguage(lang) {
 			document.title = normalized === "es" ? "TELL TV — Canal Mundial de Televisión Digital" : "TELL TV — Global Digital Television Channel";
 		}
 	}
-	for (const listener of listeners) try {
+	for (const listener of listeners$1) try {
 		listener(normalized);
 	} catch {}
 }
 function subscribeLanguageChange(fn) {
-	listeners.add(fn);
+	listeners$1.add(fn);
 	return () => {
-		listeners.delete(fn);
+		listeners$1.delete(fn);
 	};
-}
-function formatViewerCount(count, lang) {
-	const safe = Math.max(0, Math.floor(Number.isFinite(count) ? count : 0));
-	return new Intl.NumberFormat(lang === "es" ? "es" : "en-US").format(safe);
 }
 function translateVideoStatusLabel(status, displayStatusLabel, lang) {
 	if (lang === "es") {
@@ -53240,8 +52939,8 @@ var TRANSLATIONS = {
 		},
 		broadcast: {
 			cycleTransitionBadge: "CYCLE TRANSITION",
-			dailyCloseTitle: "Daily schedule closing window",
-			dailyCloseDesc: "The synchronized broadcast schedule resumes at 12:03 PM.",
+			dailyCloseTitle: "Programming will resume in 3 min",
+			dailyCloseDesc: "Tell TV will be back on air shortly.",
 			videoLoadInterrupted: "Playback interrupted while loading this slot video.",
 			retrySignal: "Retry signal",
 			contentCompletedWaiting: "CONTENT FINISHED · WAITING FOR NEXT SLOT",
@@ -53249,6 +52948,11 @@ var TRANSLATIONS = {
 			slotLabel: "Slot",
 			syncingSignal: "Syncing broadcast signal...",
 			reserveASlot: "Reserve a slot",
+			emptySlotStepsTitle: "How to appear on Tell TV",
+			emptySlotStep1: "Download Tell TV on Google Play Store.",
+			emptySlotStep2: "Reserve a slot.",
+			emptySlotStep3: "When it is your turn, upload a video up to 40 MB and 60 seconds.",
+			emptySlotStep4: "Show it to everyone!",
 			loadingStream: "Loading broadcast...",
 			globalSignalSubtitle: "TELL TV Global Signal",
 			showComments: "Comments",
@@ -53265,6 +52969,12 @@ var TRANSLATIONS = {
 			synchronizedSignalTitle: "Synchronized TELL TV Signal",
 			synchronizedSignalDesc: "daily 1-minute slots · 12:03 PM – 12:00 PM synchronized cycle",
 			viewAvailableSlots: "View available slots",
+			ownerOnlyBadge: "COMING SOON",
+			ownerOnlyTitle: "You'll be able to watch your videos here very soon!",
+			ownerOnlySubtitle: "For now, enjoy the live stream on TikTok.",
+			ownerOnlyAria: "Broadcast notice",
+			goToTikTokLive: "Go to live",
+			privateOwnerBadge: "Private owner screen",
 			syncErrorFallback: "Error syncing broadcast schedule.",
 			likeBtn: "Like video",
 			likedBtn: "Liked",
@@ -53363,6 +53073,10 @@ var TRANSLATIONS = {
 			bellDisabledBadge: "Alerts off",
 			bellOptionalHint: "Optional: turn on alerts to be notified when your turn is enabled.",
 			bellPermissionDeniedHint: "Alerts are blocked on your device, but your waiting position updates here.",
+			bellPushReadyHint: "Push alerts active: you will receive a notification when your turn unlocks.",
+			bellPushMissingVapidHint: "Alerts enabled in-app. Background Web Push requires the Firebase VAPID key to be configured.",
+			bellPushUnsupportedHint: "Alerts enabled in-app. This browser does not support background push notifications.",
+			bellPushErrorHint: "Alerts enabled in-app, but push registration could not finish. Try again later.",
 			turnReadyTitle: "You can now upload your video! Your turn is enabled.",
 			turnReadyBody: "You can now upload your video! Your turn is enabled.",
 			dismissAlertBtn: "Got it",
@@ -53410,16 +53124,18 @@ var TRANSLATIONS = {
 			durationExceededErrPrefix: "Video duration is",
 			durationExceededErrSuffix: "and exceeds the 1-minute (60s) limit.",
 			missingTitleErr: "Enter a title for your video.",
-			uploadingStatus: "Sending file...",
+			uploadingStatus: "Uploading video...",
 			optimizingStatus: "Verifying video...",
-			uploadingStorageStatus: "Saving to storage...",
-			uploadingStoragePercent: "Saving:",
+			uploadingStorageStatus: "Saving video...",
+			uploadingStoragePercent: "Saving video:",
 			publishingTurnStatus: "Publishing turn...",
-			preparingP2pStatus: "Preparing P2P playback availability...",
+			preparingP2pStatus: "Preparing playback availability...",
 			publishedPendingSeedTitle: "Turn published",
-			publishedPendingSeedDesc: "Your video is already published and saved. Local P2P preparation can be retried without uploading the file again.",
-			retryPrepareP2pBtn: "Retry P2P preparation",
+			publishedPendingSeedDesc: "Your video is already published and saved. You can retry preparing it for playback without uploading again.",
+			retryPrepareP2pBtn: "Retry preparation",
 			uploadErrorFallback: "Could not upload the video. Please try again.",
+			fileReferenceExpiredErr: "Access to the selected video expired. Select the same video again to continue.",
+			reselectSameVideoBtn: "Select the same video",
 			queueLockedWarning: "Your turn is still waiting to be enabled for upload.",
 			stepCompressHeader: "Upload video",
 			stepUploadHeader: "Upload video",
@@ -53523,6 +53239,8 @@ var TRANSLATIONS = {
 			passwordUpdateError: "Could not update password.",
 			privacyPublicChannelToggle: "Public channel visible in directory",
 			savePrivacyBtn: "Save privacy settings",
+			adPrivacyOptionsBtn: "Ad privacy options",
+			adPrivacyOptionsError: "Could not open ad privacy options right now.",
 			notifAlertsToggle: "Schedule & reservation alerts",
 			savePreferenceBtn: "Save preference",
 			recentNotificationsTitle: "Recent notifications",
@@ -53637,8 +53355,8 @@ var TRANSLATIONS = {
 			slotNumberLabel: "Slot number",
 			uploadingPct: "Uploading:",
 			compressingPct: "Compressing:",
-			savingStorageLabel: "Saving compressed MP4 to storage...",
-			uploadingOptimizingBtn: "Uploading, compressing (<= 40 MB), and saving...",
+			savingStorageLabel: "Saving video to storage...",
+			uploadingOptimizingBtn: "Uploading and saving video...",
 			uploadAndScheduleBtn: "Upload & schedule",
 			uploadAndSaveBtn: "Upload & save",
 			noVideosInCategory: "No videos in this category inside SCHEDULED VIDEOS.",
@@ -53885,8 +53603,8 @@ var TRANSLATIONS = {
 		},
 		broadcast: {
 			cycleTransitionBadge: "TRANSICIÓN DE CICLO",
-			dailyCloseTitle: "Cierre de programación diaria",
-			dailyCloseDesc: "La nueva programación sincronizada comienza a las 12:03 p. m.",
+			dailyCloseTitle: "La programación volverá a empezar en 3 min",
+			dailyCloseDesc: "Tell TV volverá al aire en unos momentos.",
 			videoLoadInterrupted: "Interrupción al cargar el video de este turno.",
 			retrySignal: "Reintentar señal",
 			contentCompletedWaiting: "CONTENIDO COMPLETADO · ESPERANDO SIGUIENTE TURNO",
@@ -53894,6 +53612,11 @@ var TRANSLATIONS = {
 			slotLabel: "Turno",
 			syncingSignal: "Sincronizando señal...",
 			reserveASlot: "Reservar un turno",
+			emptySlotStepsTitle: "Cómo aparecer en Tell TV",
+			emptySlotStep1: "Descarga Tell TV en Google Play Store.",
+			emptySlotStep2: "Reserva un turno.",
+			emptySlotStep3: "Cuando sea tu turno, sube un video de hasta 40 MB y 60 seg.",
+			emptySlotStep4: "¡Muéstralo a todos!",
 			loadingStream: "Cargando transmisión...",
 			globalSignalSubtitle: "Señal mundial TELL TV",
 			showComments: "Comentarios",
@@ -53910,6 +53633,12 @@ var TRANSLATIONS = {
 			synchronizedSignalTitle: "Señal sincronizada TELL TV",
 			synchronizedSignalDesc: "turnos diarios de 1 minuto · Ciclo sincronizado 12:03 PM – 12:00 PM",
 			viewAvailableSlots: "Ver turnos disponibles",
+			ownerOnlyBadge: "PRÓXIMAMENTE",
+			ownerOnlyTitle: "¡Muy pronto podrás ver tus videos aquí!",
+			ownerOnlySubtitle: "Por ahora disfruta del en vivo en TikTok.",
+			ownerOnlyAria: "Aviso de transmisión",
+			goToTikTokLive: "Ir al live",
+			privateOwnerBadge: "Pantalla privada del propietario",
 			syncErrorFallback: "Error sincronizando programación.",
 			likeBtn: "Me gusta",
 			likedBtn: "Te gusta",
@@ -54008,6 +53737,10 @@ var TRANSLATIONS = {
 			bellDisabledBadge: "Avisos desactivados",
 			bellOptionalHint: "Opcional: activa la campanita para recibir un aviso cuando tu turno se habilite.",
 			bellPermissionDeniedHint: "Los avisos están bloqueados en tu dispositivo, pero aquí verás tu posición en vivo.",
+			bellPushReadyHint: "Avisos push activos: recibirás una notificación en tu dispositivo cuando tu turno se habilite.",
+			bellPushMissingVapidHint: "Avisos activos dentro de la app. Para notificaciones push con la app cerrada falta configurar la clave VAPID de Firebase.",
+			bellPushUnsupportedHint: "Avisos activos dentro de la app. Este navegador no admite notificaciones push en segundo plano.",
+			bellPushErrorHint: "Avisos activos dentro de la app, pero no se pudo registrar el dispositivo para push. Intenta más tarde.",
 			turnReadyTitle: "¡Ya puedes subir tu video! Tu turno está habilitado.",
 			turnReadyBody: "¡Ya puedes subir tu video! Tu turno está habilitado.",
 			dismissAlertBtn: "Entendido",
@@ -54055,16 +53788,18 @@ var TRANSLATIONS = {
 			durationExceededErrPrefix: "El video dura",
 			durationExceededErrSuffix: "y supera el máximo de tu turno (1 minuto / 60s).",
 			missingTitleErr: "Ingresa un título para tu video.",
-			uploadingStatus: "Enviando archivo...",
+			uploadingStatus: "Subiendo video...",
 			optimizingStatus: "Verificando video...",
-			uploadingStorageStatus: "Guardando en almacenamiento...",
-			uploadingStoragePercent: "Guardando:",
+			uploadingStorageStatus: "Guardando video...",
+			uploadingStoragePercent: "Guardando video:",
 			publishingTurnStatus: "Publicando turno...",
-			preparingP2pStatus: "Preparando disponibilidad P2P...",
+			preparingP2pStatus: "Preparando disponibilidad para reproducción...",
 			publishedPendingSeedTitle: "Turno publicado",
-			publishedPendingSeedDesc: "Tu video ya está publicado y guardado. Puedes reintentar la preparación P2P local sin volver a subir el archivo.",
-			retryPrepareP2pBtn: "Reintentar preparación P2P",
+			publishedPendingSeedDesc: "Tu video ya está publicado y guardado. Puedes reintentar prepararlo para reproducción sin volver a subirlo.",
+			retryPrepareP2pBtn: "Reintentar preparación",
 			uploadErrorFallback: "No se pudo subir el video. Inténtalo nuevamente.",
+			fileReferenceExpiredErr: "Se perdió el acceso al video seleccionado. Selecciona nuevamente el mismo video para continuar.",
+			reselectSameVideoBtn: "Seleccionar el mismo video",
 			queueLockedWarning: "Tu turno todavía está en espera para poder subir video.",
 			stepCompressHeader: "Subir video",
 			stepUploadHeader: "Subir video",
@@ -54168,6 +53903,8 @@ var TRANSLATIONS = {
 			passwordUpdateError: "No se pudo actualizar la contraseña.",
 			privacyPublicChannelToggle: "Canal público visible en directorio",
 			savePrivacyBtn: "Guardar privacidad",
+			adPrivacyOptionsBtn: "Opciones de privacidad de anuncios",
+			adPrivacyOptionsError: "No se pudieron abrir las opciones de privacidad de anuncios en este momento.",
 			notifAlertsToggle: "Alertas de programación y reservas",
 			savePreferenceBtn: "Guardar preferencia",
 			recentNotificationsTitle: "Notificaciones recientes",
@@ -54419,14 +54156,15 @@ function mapFirebaseAuthError(err, fallback, lang = "en") {
 	}
 }
 // src/lib/runtimeConfig.ts
-function readEnvVar(name) {
+function readEnvVar$1(name) {
 	try {
 		const metaEnv = {
 			"BASE_URL": "/",
 			"DEV": false,
 			"MODE": "production",
 			"PROD": true,
-			"SSR": false
+			"SSR": false,
+			"VITE_FIREBASE_VAPID_KEY": "BCwzDZFzcH5O2fr2m9BLSqdk8h3vo4Q7nhPGWTcNiIfbdUglHbhp1tyFkoazRUCdIOfIM2y0Efel2TYoepMgg4s"
 		};
 		if (metaEnv && typeof metaEnv[name] === "string") return String(metaEnv[name]).trim();
 	} catch {}
@@ -54436,7 +54174,7 @@ function stripTrailingSlash(url) {
 	return url.replace(/\/+$/, "");
 }
 function getApiBaseUrl() {
-	const configured = readEnvVar("VITE_API_BASE_URL");
+	const configured = readEnvVar$1("VITE_API_BASE_URL");
 	if (!configured) return "";
 	try {
 		const parsed = new URL(configured);
@@ -54454,7 +54192,7 @@ function resolveApiUrl(path) {
 	return `${base}${path.startsWith("/") ? path : `/${path}`}`;
 }
 function resolveWsSignalUrl(explicitPath = "/api/p2p/signal") {
-	const explicitWs = readEnvVar("VITE_WS_SIGNAL_URL");
+	const explicitWs = readEnvVar$1("VITE_WS_SIGNAL_URL");
 	if (explicitWs) try {
 		const parsed = new URL(explicitWs);
 		if (parsed.protocol === "wss:" || parsed.protocol === "ws:") return parsed.toString();
@@ -54478,8 +54216,79 @@ function createUploadTraceId() {
 	const rand = typeof crypto !== "undefined" && typeof crypto.randomUUID === "function" ? crypto.randomUUID().replace(/-/g, "").slice(0, 10) : Math.random().toString(36).slice(2, 12);
 	return `up_${Date.now().toString(36)}_${rand}`;
 }
+function isFileNotReadableError(err) {
+	if (!err || typeof err !== "object") return false;
+	const e = err;
+	const name = typeof e.name === "string" ? e.name : "";
+	const code = typeof e.code === "string" ? e.code : "";
+	const message = typeof e.message === "string" ? e.message : "";
+	if (name === "NotReadableError" || code === "FILE_REFERENCE_EXPIRED") return true;
+	return /could not be read|permission problems.*reference to a file|notreadableerror|file_reference_expired/i.test(message);
+}
+function createFileReferenceExpiredError() {
+	const es = getStoredLanguage() === "es";
+	const err = /* @__PURE__ */ new Error(es ? "Se perdió el acceso al video seleccionado. Selecciona nuevamente el mismo video para continuar." : "Access to the selected video expired. Select the same video again to continue.");
+	err.name = "NotReadableError";
+	err.code = "FILE_REFERENCE_EXPIRED";
+	return err;
+}
+async function readChunkAsStableBlob(file, offset, end) {
+	try {
+		const buffer = await file.slice(offset, end).arrayBuffer();
+		return new Blob([buffer], { type: "application/octet-stream" });
+	} catch (err) {
+		if (isFileNotReadableError(err)) throw createFileReferenceExpiredError();
+		throw err;
+	}
+}
+var DEFAULT_API_TIMEOUT_MS = 15e3;
+var TRANSIENT_RETRY_STATUSES = /* @__PURE__ */ new Set([
+	502,
+	503,
+	504
+]);
+function withTimeoutPromise(promise, timeoutMs, label) {
+	if (!Number.isFinite(timeoutMs) || timeoutMs <= 0) return promise;
+	return new Promise((resolve, reject) => {
+		const timer = setTimeout(() => {
+			const err = /* @__PURE__ */ new Error(`${label} timed out after ${timeoutMs}ms`);
+			err.code = "REQUEST_TIMEOUT";
+			reject(err);
+		}, timeoutMs);
+		promise.then((val) => {
+			clearTimeout(timer);
+			resolve(val);
+		}, (err) => {
+			clearTimeout(timer);
+			reject(err);
+		});
+	});
+}
+function createFetchSignalWithTimeout(externalSignal, timeoutMs) {
+	const controller = new AbortController();
+	let timedOut = false;
+	const onExternalAbort = () => {
+		controller.abort(externalSignal?.reason);
+	};
+	if (externalSignal) {
+		if (externalSignal.aborted) controller.abort(externalSignal.reason);
+		else externalSignal.addEventListener("abort", onExternalAbort, { once: true });
+	}
+	const timer = Number.isFinite(timeoutMs) && timeoutMs > 0 ? setTimeout(() => {
+		timedOut = true;
+		controller.abort();
+	}, timeoutMs) : null;
+	return {
+		signal: controller.signal,
+		didTimeout: () => timedOut,
+		cleanup: () => {
+			if (timer) clearTimeout(timer);
+			if (externalSignal) externalSignal.removeEventListener("abort", onExternalAbort);
+		}
+	};
+}
 async function apiRequest(path, options = {}) {
-	const { requireAuth = false, uploadTraceId, headers: customHeaders, ...rest } = options;
+	const { requireAuth = false, uploadTraceId, timeoutMs = DEFAULT_API_TIMEOUT_MS, retries, headers: customHeaders, signal: externalSignal, ...rest } = options;
 	const headers = new Headers(customHeaders);
 	if (uploadTraceId) headers.set("X-TellTV-Upload-Trace", uploadTraceId);
 	if (!headers.has("Accept")) headers.set("Accept", "application/json");
@@ -54487,20 +54296,58 @@ async function apiRequest(path, options = {}) {
 	if (requireAuth || auth.currentUser) {
 		const user = auth.currentUser;
 		if (user) {
-			const idToken = await user.getIdToken();
+			const idToken = await withTimeoutPromise(user.getIdToken(), Math.min(1e4, Math.max(4e3, timeoutMs)), "Auth token");
 			headers.set("Authorization", `Bearer ${idToken}`);
 		} else if (requireAuth) throw new Error(getStoredLanguage() === "es" ? "Debes iniciar sesión para realizar esta operación." : "You must sign in to perform this action.");
 	}
-	const appCheckToken = await getAppCheckTokenHeader();
-	if (appCheckToken) headers.set("X-Firebase-AppCheck", appCheckToken);
+	try {
+		const appCheckToken = await withTimeoutPromise(getAppCheckTokenHeader(), 4e3, "AppCheck");
+		if (appCheckToken) headers.set("X-Firebase-AppCheck", appCheckToken);
+	} catch {}
 	if (rest.body && !(rest.body instanceof FormData) && !headers.has("Content-Type")) headers.set("Content-Type", "application/json");
 	const method = String(rest.method || "GET").toUpperCase();
+	const maxRetries = typeof retries === "number" ? Math.max(0, Math.min(2, retries)) : method === "GET" ? 1 : 0;
 	const resolvedUrl = resolveApiUrl(path);
-	const res = await fetch(resolvedUrl, {
-		credentials: "same-origin",
-		...rest,
-		headers
-	});
+	const executeFetch = async () => {
+		let lastError = null;
+		for (let attempt = 0; attempt <= maxRetries; attempt++) {
+			const { signal, cleanup, didTimeout } = createFetchSignalWithTimeout(externalSignal, timeoutMs);
+			try {
+				const response = await fetch(resolvedUrl, {
+					credentials: "same-origin",
+					...rest,
+					headers,
+					signal
+				});
+				cleanup();
+				if (attempt < maxRetries && method === "GET" && TRANSIENT_RETRY_STATUSES.has(response.status)) {
+					await new Promise((r) => setTimeout(r, 350 * (attempt + 1)));
+					continue;
+				}
+				return response;
+			} catch (err) {
+				cleanup();
+				lastError = err;
+				if (Boolean(externalSignal?.aborted)) throw err;
+				const isTimeout = didTimeout();
+				if (attempt < maxRetries && method === "GET") {
+					await new Promise((r) => setTimeout(r, 350 * (attempt + 1)));
+					continue;
+				}
+				if (isTimeout) {
+					const es = getStoredLanguage() === "es";
+					const timeoutErr = /* @__PURE__ */ new Error(es ? "La conexión tardó demasiado. Inténtalo de nuevo." : "The request took too long. Please try again.");
+					timeoutErr.code = "REQUEST_TIMEOUT";
+					timeoutErr.status = 408;
+					timeoutErr.endpoint = `${method} ${path}`;
+					throw timeoutErr;
+				}
+				throw lastError;
+			}
+		}
+		throw lastError instanceof Error ? lastError : /* @__PURE__ */ new Error("Network request failed.");
+	};
+	const res = await executeFetch();
 	const resolvedTraceId = res.headers.get("x-telltv-upload-trace") || uploadTraceId || "";
 	const responseContentType = res.headers.get("content-type") || "";
 	if (res.status === 204) return;
@@ -54655,8 +54502,16 @@ function sendChunkXhr(url, chunk, idToken, onChunkProgress, appCheckToken, uploa
 				reject(/* @__PURE__ */ new Error(es ? `Respuesta inválida del servidor al recibir fragmento (HTTP ${xhr.status}, ${ct || "sin content-type"}).${refPart}` : `Invalid server response receiving chunk (HTTP ${xhr.status}, ${ct || "no content-type"}).${refPart}`));
 			}
 		};
-		xhr.ontimeout = () => reject(/* @__PURE__ */ new Error(getStoredLanguage() === "es" ? "Tiempo de espera agotado enviando fragmento. Puedes reanudar desde donde quedó." : "Timed out sending chunk. You can resume from saved progress."));
-		xhr.onerror = () => reject(/* @__PURE__ */ new Error(getStoredLanguage() === "es" ? "Conexión interrumpida durante la subida. Puedes reanudar sin empezar de cero." : "Connection interrupted during upload. You can resume without starting over."));
+		xhr.ontimeout = () => {
+			const err = /* @__PURE__ */ new Error(getStoredLanguage() === "es" ? "Tiempo de espera agotado enviando fragmento. Puedes reanudar desde donde quedó." : "Timed out sending chunk. You can resume from saved progress.");
+			err.code = "UPLOAD_CONNECTION_INTERRUPTED";
+			reject(err);
+		};
+		xhr.onerror = () => {
+			const err = /* @__PURE__ */ new Error(getStoredLanguage() === "es" ? "Conexión interrumpida durante la subida. Puedes reanudar sin empezar de cero." : "Connection interrupted during upload. You can resume without starting over.");
+			err.code = "UPLOAD_CONNECTION_INTERRUPTED";
+			reject(err);
+		};
 		xhr.onabort = () => reject(/* @__PURE__ */ new Error(getStoredLanguage() === "es" ? "Subida cancelada." : "Upload cancelled."));
 		xhr.send(chunk);
 	});
@@ -54697,13 +54552,19 @@ async function resumableVideoUpload(params) {
 		});
 	}
 	let transientRetries = 0;
+	let cachedChunk = null;
 	while (offset < file.size) {
 		const end = Math.min(file.size, offset + chunkSize);
-		const slice = file.slice(offset, end);
+		const chunkBlob = cachedChunk && cachedChunk.offset === offset && cachedChunk.end === end ? cachedChunk.blob : await readChunkAsStableBlob(file, offset, end);
+		cachedChunk = {
+			offset,
+			end,
+			blob: chunkBlob
+		};
 		const idToken = await user.getIdToken();
 		const appCheckToken = await getAppCheckTokenHeader();
 		try {
-			offset = (await sendChunkXhr(`/api/media/upload/chunk/${encodeURIComponent(initRes.uploadId)}?offset=${offset}`, slice, idToken, (loaded) => {
+			offset = (await sendChunkXhr(`/api/media/upload/chunk/${encodeURIComponent(initRes.uploadId)}?offset=${offset}`, chunkBlob, idToken, (loaded) => {
 				const totalLoaded = Math.min(file.size, offset + loaded);
 				const pct = Math.min(99, Math.round(totalLoaded / file.size * 100));
 				onProgress(pct);
@@ -54713,6 +54574,7 @@ async function resumableVideoUpload(params) {
 					compressionPercent: 0
 				});
 			}, appCheckToken, traceId)).receivedBytes;
+			cachedChunk = null;
 			transientRetries = 0;
 			const pct = Math.min(99, Math.round(offset / file.size * 100));
 			onProgress(pct);
@@ -54722,14 +54584,17 @@ async function resumableVideoUpload(params) {
 				compressionPercent: 0
 			});
 		} catch (err) {
+			if (isFileNotReadableError(err)) throw createFileReferenceExpiredError();
 			const e = err;
 			if (typeof e.expectedOffset === "number" && e.expectedOffset >= 0 && e.expectedOffset <= file.size) {
 				offset = e.expectedOffset;
+				cachedChunk = null;
 				continue;
 			}
-			if (transientRetries < 3) {
+			if (transientRetries < 4) {
 				transientRetries += 1;
-				await new Promise((r) => setTimeout(r, 700 * transientRetries));
+				const backoffMs = Math.min(3e3, 600 * transientRetries);
+				await new Promise((r) => setTimeout(r, backoffMs));
 				try {
 					const syncRes = await apiRequest("/api/media/upload/init", {
 						method: "POST",
@@ -54747,7 +54612,10 @@ async function resumableVideoUpload(params) {
 							durationSeconds
 						})
 					});
-					if (typeof syncRes?.offset === "number" && syncRes.offset >= 0 && syncRes.offset <= file.size) offset = syncRes.offset;
+					if (typeof syncRes?.offset === "number" && syncRes.offset >= 0 && syncRes.offset <= file.size) {
+						if (syncRes.offset !== offset) cachedChunk = null;
+						offset = syncRes.offset;
+					}
 				} catch {}
 				continue;
 			}
@@ -54878,15 +54746,20 @@ async function computeFileSha256Hex(file) {
 		const slices = [];
 		const size = Math.max(0, Number(file.size) || 0);
 		slices.push(new TextEncoder().encode(`telltv_v2:${size}:${file.name}:${file.lastModified}:`));
-		if (size <= SAMPLE_BYTES * 3) {
-			const buf = await file.arrayBuffer();
-			slices.push(new Uint8Array(buf));
-		} else {
-			const headBuf = await file.slice(0, SAMPLE_BYTES).arrayBuffer();
-			const midStart = Math.max(0, Math.floor(size / 2) - Math.floor(SAMPLE_BYTES / 2));
-			const midBuf = await file.slice(midStart, midStart + SAMPLE_BYTES).arrayBuffer();
-			const tailBuf = await file.slice(Math.max(0, size - SAMPLE_BYTES), size).arrayBuffer();
-			slices.push(new Uint8Array(headBuf), new Uint8Array(midBuf), new Uint8Array(tailBuf));
+		try {
+			if (size <= SAMPLE_BYTES * 3) {
+				const buf = await file.arrayBuffer();
+				slices.push(new Uint8Array(buf));
+			} else {
+				const headBuf = await file.slice(0, SAMPLE_BYTES).arrayBuffer();
+				const midStart = Math.max(0, Math.floor(size / 2) - Math.floor(SAMPLE_BYTES / 2));
+				const midBuf = await file.slice(midStart, midStart + SAMPLE_BYTES).arrayBuffer();
+				const tailBuf = await file.slice(Math.max(0, size - SAMPLE_BYTES), size).arrayBuffer();
+				slices.push(new Uint8Array(headBuf), new Uint8Array(midBuf), new Uint8Array(tailBuf));
+			}
+		} catch (err) {
+			if (isFileNotReadableError(err)) throw createFileReferenceExpiredError();
+			throw err;
 		}
 		const totalLen = slices.reduce((acc, s) => acc + s.byteLength, 0);
 		const combined = new Uint8Array(totalLen);
@@ -54945,17 +54818,19 @@ async function ackUploadQueueNotification(reservationId) {
 		body: JSON.stringify(reservationId ? { reservationId } : {})
 	});
 }
-async function toggleVideoLike(videoId) {
-	return apiRequest(`/api/videos/${encodeURIComponent(videoId)}/like`, {
+async function registerFcmPushToken(params) {
+	return apiRequest("/api/push/fcm-token", {
 		method: "POST",
-		requireAuth: true
+		requireAuth: true,
+		body: JSON.stringify(params)
 	});
 }
-async function fetchVideoLikes(videoId) {
-	return apiRequest(`/api/videos/${encodeURIComponent(videoId)}/likes`);
-}
-async function fetchDailyRankings(cycleId) {
-	return apiRequest(`/api/rankings/daily${cycleId ? `?cycleId=${encodeURIComponent(cycleId)}` : ""}`);
+async function unregisterFcmPushToken(params) {
+	return apiRequest("/api/push/fcm-token", {
+		method: "DELETE",
+		requireAuth: true,
+		body: JSON.stringify(params)
+	});
 }
 async function fetchP2pSeedSessions() {
 	return apiRequest("/api/p2p/seed-sessions", { requireAuth: true });
@@ -55016,6 +54891,169 @@ function getTellTvTerms(lang) {
 	return TELL_TV_TERMS_BY_LANG[lang === "es" ? "es" : "en"];
 }
 TELL_TV_TERMS_BY_LANG.en;
+var ALL_TUTORIAL_TOURS = [
+	"turnos",
+	"live",
+	"profile"
+];
+function shouldShowTutorial(state, currentVersion = 1) {
+	if (!state) return true;
+	if (state.version < currentVersion) return true;
+	if (state.status === "completed" || state.status === "skipped") return false;
+	return state.status === "pending";
+}
+function normalizeTutorialState(raw) {
+	if (!raw || typeof raw !== "object") return null;
+	const obj = raw;
+	const versionNum = Number(obj.version);
+	const version = Number.isFinite(versionNum) && versionNum >= 0 ? Math.floor(versionNum) : 0;
+	const rawStatus = String(obj.status || "pending");
+	const status = rawStatus === "completed" || rawStatus === "skipped" || rawStatus === "pending" ? rawStatus : "pending";
+	const rawTours = Array.isArray(obj.completedTours) ? obj.completedTours : [];
+	return {
+		version,
+		status,
+		completedTours: Array.from(new Set(rawTours.filter((t) => t === "turnos" || t === "live" || t === "profile"))),
+		updatedAt: typeof obj.updatedAt === "string" ? obj.updatedAt : void 0
+	};
+}
+var TUTORIAL_STEPS = [
+	{
+		id: "turnos-nav",
+		tourId: "turnos",
+		tab: "turnos",
+		selector: "[data-tour=\"turnos-slots-list\"]",
+		fallbackSelector: "[data-tour=\"nav-turnos\"]",
+		title: {
+			en: "1. Reserve your slot",
+			es: "1. Reserva tu turno"
+		},
+		body: {
+			en: "Pick any available 1-minute slot from the daily schedule. Tap Reserve to save it to your account.",
+			es: "Elige cualquier turno disponible de 1 minuto en la programación diaria. Pulsa Reservar para guardarlo en tu cuenta."
+		}
+	},
+	{
+		id: "turnos-reserve",
+		tourId: "turnos",
+		tab: "turnos",
+		selector: "[data-tour=\"turnos-reserve-btn\"]",
+		fallbackSelector: "[data-tour=\"turnos-slots-list\"]",
+		title: {
+			en: "Save your reservation",
+			es: "Guarda tu reserva"
+		},
+		body: {
+			en: "Confirm the Reserve button on your chosen time. Once saved, that slot belongs to you for broadcast.",
+			es: "Pulsa el botón Reservar en el horario que prefieras. Al guardarse, ese turno queda asignado a tu cuenta."
+		}
+	},
+	{
+		id: "turnos-my-reservations",
+		tourId: "turnos",
+		tab: "turnos",
+		selector: "[data-tour=\"turnos-my-reservations\"]",
+		fallbackSelector: "[data-tour=\"turnos-slots-list\"]",
+		title: {
+			en: "Where your saved slot appears",
+			es: "Dónde aparece tu reserva"
+		},
+		body: {
+			en: "Your saved reservation appears here. Only the next 6 consecutive turns unlock uploading automatically—up to 6 at the same time.",
+			es: "Tu reserva guardada aparece aquí. Los siguientes 6 turnos consecutivos se habilitan automáticamente para subir video."
+		}
+	},
+	{
+		id: "turnos-upload",
+		tourId: "turnos",
+		tab: "turnos",
+		selector: "[data-tour=\"turnos-upload-btn\"]",
+		fallbackSelector: "[data-tour=\"turnos-my-reservations\"]",
+		title: {
+			en: "Upload rules: size & duration",
+			es: "Límites para subir video"
+		},
+		body: {
+			en: "When unlocked, tap Upload video to choose from your gallery and confirm. Maximum file size: 40 MB. Maximum duration: 60 seconds.",
+			es: "Cuando esté habilitado, pulsa Subir video para elegirlo de tu galería y confirmar. Tamaño máximo: 40 MB. Duración máxima: 60 segundos."
+		}
+	},
+	{
+		id: "live-stage",
+		tourId: "live",
+		tab: "live",
+		selector: "[data-tour=\"live-stage\"]",
+		fallbackSelector: "[data-tour=\"nav-live\"]",
+		title: {
+			en: "2. Tell TV Live",
+			es: "2. En vivo en Tell TV"
+		},
+		body: {
+			en: "You'll be able to watch your videos here very soon! For now, enjoy the live stream on TikTok.",
+			es: "¡Muy pronto podrás ver tus videos aquí! Por ahora disfruta del en vivo en TikTok."
+		}
+	},
+	{
+		id: "profile-view",
+		tourId: "profile",
+		tab: "profile",
+		selector: "[data-tour=\"profile-card\"]",
+		fallbackSelector: "[data-tour=\"nav-profile\"]",
+		title: {
+			en: "3. Your Profile",
+			es: "3. Tu Perfil"
+		},
+		body: {
+			en: "Here you can see your profile photo, username, and bio.",
+			es: "Aquí ves tu foto de perfil, tu nombre de usuario y tu biografía."
+		}
+	},
+	{
+		id: "profile-photo",
+		tourId: "profile",
+		tab: "profile",
+		selector: "[data-tour=\"profile-avatar\"]",
+		fallbackSelector: "[data-tour=\"profile-card\"]",
+		title: {
+			en: "Profile photo",
+			es: "Foto de perfil"
+		},
+		body: {
+			en: "Tap your photo or camera icon to update the picture shown next to your name.",
+			es: "Toca tu foto o el ícono de cámara para cambiar la imagen que aparece junto a tu nombre."
+		}
+	},
+	{
+		id: "profile-bio",
+		tourId: "profile",
+		tab: "profile",
+		selector: "[data-tour=\"profile-bio-edit\"]",
+		fallbackSelector: "[data-tour=\"profile-card\"]",
+		title: {
+			en: "Edit your bio",
+			es: "Edita tu biografía"
+		},
+		body: {
+			en: "Write a short bio here and save it so viewers know more about your channel.",
+			es: "Escribe aquí una breve biografía y guárdala para que te conozcan mejor."
+		}
+	},
+	{
+		id: "profile-settings",
+		tourId: "profile",
+		tab: "profile",
+		selector: "[data-tour=\"profile-settings-btn\"]",
+		fallbackSelector: "[data-tour=\"profile-card\"]",
+		title: {
+			en: "Settings icon",
+			es: "Ícono de Ajustes"
+		},
+		body: {
+			en: "This gear icon opens your account settings whenever you need them. You are all set!",
+			es: "Este ícono de engrane abre tus ajustes cuando los necesites. ¡Todo listo!"
+		}
+	}
+];
 // node_modules/react/cjs/react-jsx-runtime.production.js
 /**
 * @license React
@@ -55096,12 +55134,28 @@ function useLanguage() {
 	return ctx;
 }
 // src/context/AuthContext.tsx
-var AUTHORIZED_CREATOR_EMAIL = "delaguila2997@gmail.com";
+var AUTHORIZED_CREATOR_EMAIL$1 = "delaguila2997@gmail.com";
 function isUserIdentityVerified(user) {
 	if (!user) return false;
 	if (user.emailVerified) return true;
 	if (user.phoneNumber) return true;
 	return Array.isArray(user.providerData) && user.providerData.some((p) => p.providerId === "phone");
+}
+function withBoundedTimeout(promise, timeoutMs, label) {
+	return new Promise((resolve, reject) => {
+		const timer = setTimeout(() => {
+			const err = /* @__PURE__ */ new Error(`${label} timed out`);
+			err.code = "timeout";
+			reject(err);
+		}, timeoutMs);
+		promise.then((value) => {
+			clearTimeout(timer);
+			resolve(value);
+		}, (err) => {
+			clearTimeout(timer);
+			reject(err);
+		});
+	});
 }
 var AuthContext = (0, import_react.createContext)(null);
 function AuthProvider({ children }) {
@@ -55110,76 +55164,243 @@ function AuthProvider({ children }) {
 	const [firebaseUser, setFirebaseUser] = (0, import_react.useState)(null);
 	const [publicProfile, setPublicProfile] = (0, import_react.useState)(null);
 	const [privateInfo, setPrivateInfo] = (0, import_react.useState)(null);
+	const [tutorialState, setTutorialState] = (0, import_react.useState)(null);
+	const [tutorialReady, setTutorialReady] = (0, import_react.useState)(false);
 	const [isAdmin, setIsAdmin] = (0, import_react.useState)(false);
 	const [pendingAccountDeletion, setPendingAccountDeletion] = (0, import_react.useState)(null);
 	const [loadingProfile, setLoadingProfile] = (0, import_react.useState)(false);
 	const [firestoreNotice, setFirestoreNotice] = (0, import_react.useState)(null);
+	const langRef = (0, import_react.useRef)(lang);
+	langRef.current = lang;
+	const loadSeqRef = (0, import_react.useRef)(0);
+	const lastLoadedUidRef = (0, import_react.useRef)(null);
+	const inFlightRef = (0, import_react.useRef)(null);
 	const clearFirestoreNotice = (0, import_react.useCallback)(() => {
 		setFirestoreNotice(null);
 	}, []);
-	const loadUserRecords = (0, import_react.useCallback)(async (user) => {
+	const loadUserRecords = (0, import_react.useCallback)(async (user, options) => {
 		if (!user) {
+			loadSeqRef.current += 1;
+			lastLoadedUidRef.current = null;
+			inFlightRef.current = null;
 			setPublicProfile(null);
 			setPrivateInfo(null);
+			setTutorialState(null);
+			setTutorialReady(false);
 			setIsAdmin(false);
 			setPendingAccountDeletion(null);
 			setFirestoreNotice(null);
+			setLoadingProfile(false);
 			return;
 		}
-		const exclusiveAdminFlag = Boolean(user.emailVerified) && user.email?.trim().toLowerCase() === AUTHORIZED_CREATOR_EMAIL;
+		const force = Boolean(options?.force);
+		const silent = Boolean(options?.silent);
+		if (!force && inFlightRef.current && inFlightRef.current.uid === user.uid) return inFlightRef.current.promise;
+		const exclusiveAdminFlag = Boolean(user.emailVerified) && user.email?.trim().toLowerCase() === AUTHORIZED_CREATOR_EMAIL$1;
 		setIsAdmin(exclusiveAdminFlag);
-		setLoadingProfile(true);
+		const seq = ++loadSeqRef.current;
+		const isCurrent = () => loadSeqRef.current === seq;
+		if (!silent || lastLoadedUidRef.current !== user.uid) setLoadingProfile(true);
 		setFirestoreNotice(null);
-		const isEs = lang === "es";
-		try {
+		const isEs = langRef.current === "es";
+		const verified = isUserIdentityVerified(user);
+		const run = async () => {
 			try {
-				const pendingRes = await apiRequest("/api/account/pending-deletion", { requireAuth: true });
-				if (pendingRes.pending) {
-					setPendingAccountDeletion({
-						status: pendingRes.status,
-						pendingSystems: Array.isArray(pendingRes.pendingSystems) ? pendingRes.pendingSystems : []
-					});
-					setPublicProfile(null);
-					setPrivateInfo(null);
-					return;
-				}
-				if (pendingRes.status === "completed") {
+				const [pendingSettled, meSettled] = await Promise.allSettled([apiRequest("/api/account/pending-deletion", {
+					requireAuth: true,
+					timeoutMs: 1e4,
+					retries: 1
+				}), verified ? apiRequest("/api/profile/me", {
+					requireAuth: true,
+					timeoutMs: 1e4,
+					retries: 1
+				}) : Promise.resolve(null)]);
+				if (!isCurrent()) return;
+				if (pendingSettled.status === "fulfilled") {
+					const pendingRes = pendingSettled.value;
+					if (pendingRes.pending) {
+						setPendingAccountDeletion({
+							status: pendingRes.status,
+							pendingSystems: Array.isArray(pendingRes.pendingSystems) ? pendingRes.pendingSystems : []
+						});
+						setPublicProfile(null);
+						setPrivateInfo(null);
+						setTutorialState(null);
+						setTutorialReady(false);
+						return;
+					}
+					if (pendingRes.status === "completed") {
+						setPendingAccountDeletion(null);
+						setPublicProfile(null);
+						setPrivateInfo(null);
+						setTutorialState(null);
+						setTutorialReady(false);
+						setFirestoreNotice(isEs ? "Esta cuenta ya fue eliminada definitivamente." : "This account has already been permanently deleted.");
+						await signOut(auth).catch(() => {});
+						return;
+					}
 					setPendingAccountDeletion(null);
+				} else {
+					console.warn("[TELLTV-AUTH] pending-deletion check failed", { reason: pendingSettled.reason instanceof Error ? pendingSettled.reason.message : String(pendingSettled.reason) });
+					setPendingAccountDeletion(null);
+				}
+				if (!verified) {
 					setPublicProfile(null);
 					setPrivateInfo(null);
-					setFirestoreNotice(isEs ? "Esta cuenta ya fue eliminada definitivamente." : "This account has already been permanently deleted.");
-					await signOut(auth).catch(() => {});
+					setTutorialState(null);
+					setTutorialReady(false);
+					setFirestoreNotice(null);
 					return;
 				}
-				setPendingAccountDeletion(null);
-			} catch {
-				setPendingAccountDeletion(null);
-			}
-			if (!isUserIdentityVerified(user)) {
-				setPublicProfile(null);
-				setPrivateInfo(null);
-				setFirestoreNotice(null);
-				return;
-			}
-			let serverMe = null;
-			try {
-				const meRes = await apiRequest("/api/profile/me", { requireAuth: true });
-				if (meRes?.profile) {
-					serverMe = meRes.profile;
-					if (meRes.profile.language === "en" || meRes.profile.language === "es") hydrateUserLanguage(meRes.profile.language);
-					else if (meRes.language === "en" || meRes.language === "es") hydrateUserLanguage(meRes.language);
-				} else if (meRes?.language === "en" || meRes?.language === "es") hydrateUserLanguage(meRes.language);
-			} catch {
-				serverMe = null;
-			}
-			const pubRef = doc(db, "users", user.uid);
-			const privRef = doc(db, "users", user.uid, "private", "info");
-			let pubSnap;
-			try {
-				pubSnap = await getDoc(pubRef);
-			} catch (err) {
-				reportFirestoreDiagnostic(err, OperationType.GET, `users/${user.uid}`);
-				if (serverMe && serverMe.status !== "deleted") {
+				let serverMe = null;
+				let serverProfileReachable = false;
+				if (meSettled.status === "fulfilled" && meSettled.value) {
+					serverProfileReachable = true;
+					const meRes = meSettled.value;
+					if (meRes.profile) {
+						serverMe = meRes.profile;
+						if (meRes.profile.language === "en" || meRes.profile.language === "es") hydrateUserLanguage(meRes.profile.language);
+						else if (meRes.language === "en" || meRes.language === "es") hydrateUserLanguage(meRes.language);
+					} else if (meRes.language === "en" || meRes.language === "es") hydrateUserLanguage(meRes.language);
+					setTutorialState(normalizeTutorialState(meRes.tutorialState));
+					setTutorialReady(true);
+				} else if (meSettled.status === "rejected") {
+					console.warn("[TELLTV-AUTH] /api/profile/me failed", { reason: meSettled.reason instanceof Error ? meSettled.reason.message : String(meSettled.reason) });
+					setTutorialReady(false);
+				}
+				const pubRef = doc(db, "users", user.uid);
+				const privRef = doc(db, "users", user.uid, "private", "info");
+				let pubSnap;
+				try {
+					pubSnap = await withBoundedTimeout(getDoc(pubRef), 7e3, "Firestore profile read");
+				} catch (err) {
+					if (!isCurrent()) return;
+					reportFirestoreDiagnostic(err, OperationType.GET, `users/${user.uid}`);
+					if (serverMe && serverMe.status !== "deleted") {
+						lastLoadedUidRef.current = user.uid;
+						setPublicProfile({
+							uid: serverMe.uid,
+							username: serverMe.username,
+							channelName: serverMe.channelName,
+							bio: serverMe.bio || "",
+							photoUrl: serverMe.photoUrl || "",
+							photoStorageStatus: serverMe.photoStorageStatus,
+							photoBucket: serverMe.photoBucket ?? null,
+							followersCount: Number(serverMe.followersCount || 0),
+							location: serverMe.location || "",
+							termsAcceptedVersion: CURRENT_TERMS_VERSION,
+							status: serverMe.status
+						});
+						setPrivateInfo({
+							uid: serverMe.uid,
+							fullName: serverMe.fullName || "",
+							email: serverMe.email || user.email || "",
+							phoneCountryCode: "",
+							phoneNumber: "",
+							phoneE164: serverMe.phoneE164 || "",
+							location: serverMe.location || "",
+							notificationsEnabled: true,
+							privacyPublicProfile: true,
+							termsAcceptedVersion: CURRENT_TERMS_VERSION
+						});
+						return;
+					}
+					if (!serverProfileReachable) setFirestoreNotice(isEs ? "No se pudo cargar tu perfil por un problema de conexión. Intenta nuevamente." : "Could not load your profile due to a connection issue. Please try again.");
+					else if (isFirestoreNetworkError(err)) setFirestoreNotice(isEs ? "No se pudo conectar con la base de datos en este momento. Verifica tu red e intenta recargar." : "Could not connect right now. Check your network and try reloading.");
+					else if (isFirestorePermissionError(err)) setFirestoreNotice(isEs ? "No se pudo leer tu perfil en este momento. Intenta recargar." : "Could not read your profile right now. Please try reloading.");
+					else setFirestoreNotice(isEs ? "Error consultando tu perfil. Intenta nuevamente." : "Error loading your profile. Please try again.");
+					if (!silent || lastLoadedUidRef.current !== user.uid) {
+						setPublicProfile(null);
+						setPrivateInfo(null);
+					}
+					return;
+				}
+				if (!isCurrent()) return;
+				if (pubSnap.exists()) {
+					const rawPub = pubSnap.data();
+					if (rawPub.status === "deleted") {
+						setPublicProfile(null);
+						setPrivateInfo(null);
+						setTutorialState(null);
+						setTutorialReady(false);
+						setFirestoreNotice(isEs ? "Esta cuenta fue eliminada. Regístrate nuevamente si deseas crear una cuenta nueva." : "This account was deleted. Register again if you wish to create a new account.");
+						await signOut(auth).catch(() => {});
+						return;
+					}
+					const mergedBio = typeof serverMe?.bio === "string" && serverMe.bio.length > 0 ? serverMe.bio : typeof rawPub.bio === "string" ? rawPub.bio : "";
+					const mergedPhotoUrl = typeof serverMe?.photoUrl === "string" && serverMe.photoUrl.length > 0 ? serverMe.photoUrl : typeof rawPub.photoUrl === "string" ? rawPub.photoUrl : "";
+					const pubData = {
+						uid: String(rawPub.uid || user.uid),
+						username: String(rawPub.username || serverMe?.username || ""),
+						channelName: String(rawPub.channelName || serverMe?.channelName || (rawPub.username ? `channel${rawPub.username}` : "")),
+						bio: mergedBio,
+						photoUrl: mergedPhotoUrl,
+						photoStorageStatus: serverMe?.photoStorageStatus,
+						photoBucket: serverMe?.photoBucket ?? null,
+						followersCount: Math.max(Number(rawPub.followersCount || 0), Number(serverMe?.followersCount || 0)),
+						location: String(rawPub.location || serverMe?.location || ""),
+						termsAcceptedVersion: String(rawPub.termsAcceptedVersion || "2026.2"),
+						status: rawPub.status || "active",
+						createdAt: rawPub.createdAt,
+						updatedAt: rawPub.updatedAt
+					};
+					lastLoadedUidRef.current = user.uid;
+					setPublicProfile(pubData);
+					const patchFirestore = {};
+					if (mergedBio && mergedBio !== (rawPub.bio || "")) patchFirestore.bio = mergedBio;
+					if (mergedPhotoUrl && mergedPhotoUrl !== (rawPub.photoUrl || "")) patchFirestore.photoUrl = mergedPhotoUrl;
+					if (Object.keys(patchFirestore).length > 0) {
+						patchFirestore.updatedAt = serverTimestamp();
+						updateDoc(pubRef, patchFirestore).catch(() => {});
+					}
+					const handleSyncResult = (syncErr) => {
+						if (syncErr instanceof Error && syncErr.message.includes("eliminada")) {
+							setPublicProfile(null);
+							setPrivateInfo(null);
+							signOut(auth).catch(() => {});
+						}
+					};
+					try {
+						const privSnap = await withBoundedTimeout(getDoc(privRef), 6e3, "Firestore private info read");
+						if (!isCurrent()) return;
+						if (privSnap.exists()) {
+							const privData = privSnap.data();
+							setPrivateInfo(privData);
+							if (isUserIdentityVerified(user) && pubData.status === "active" && pubData.username) apiRequest("/api/auth/sync-index", {
+								method: "POST",
+								requireAuth: true,
+								timeoutMs: 1e4,
+								retries: 0,
+								body: JSON.stringify({
+									username: pubData.username,
+									phoneE164: privData.phoneE164 || void 0,
+									fullName: privData.fullName,
+									location: pubData.location,
+									...pubData.photoUrl ? { photoUrl: pubData.photoUrl } : {},
+									...typeof rawPub.bio === "string" && !serverMe?.bio && rawPub.bio ? { bio: rawPub.bio } : {}
+								})
+							}).catch(handleSyncResult);
+						} else {
+							setPrivateInfo(null);
+							if (isUserIdentityVerified(user) && pubData.status === "active" && pubData.username) apiRequest("/api/auth/sync-index", {
+								method: "POST",
+								requireAuth: true,
+								timeoutMs: 1e4,
+								retries: 0,
+								body: JSON.stringify({
+									username: pubData.username,
+									location: pubData.location,
+									...pubData.photoUrl ? { photoUrl: pubData.photoUrl } : {},
+									...typeof rawPub.bio === "string" && !serverMe?.bio && rawPub.bio ? { bio: rawPub.bio } : {}
+								})
+							}).catch(handleSyncResult);
+						}
+					} catch (err) {
+						reportFirestoreDiagnostic(err, OperationType.GET, `users/${user.uid}/private/info`);
+						if (!silent) setPrivateInfo(null);
+					}
+				} else if (serverMe && serverMe.status !== "deleted") {
+					lastLoadedUidRef.current = user.uid;
 					setPublicProfile({
 						uid: serverMe.uid,
 						username: serverMe.username,
@@ -55205,124 +55426,23 @@ function AuthProvider({ children }) {
 						privacyPublicProfile: true,
 						termsAcceptedVersion: CURRENT_TERMS_VERSION
 					});
-					return;
-				}
-				if (isFirestoreNetworkError(err)) setFirestoreNotice(isEs ? "No se pudo conectar con Cloud Firestore en este momento. Verifica tu red e intenta recargar tu perfil." : "Could not connect to Cloud Firestore right now. Check your network and try reloading your profile.");
-				else if (isFirestorePermissionError(err)) setFirestoreNotice(isEs ? "Cloud Firestore bloqueó la lectura en users/{uid}. Verifica tus reglas de seguridad." : "Cloud Firestore blocked reading users/{uid}. Check your security rules.");
-				else setFirestoreNotice(isEs ? "Error consultando tu perfil en Cloud Firestore." : "Error loading your profile from Cloud Firestore.");
-				setPublicProfile(null);
-				setPrivateInfo(null);
-				return;
-			}
-			if (pubSnap.exists()) {
-				const rawPub = pubSnap.data();
-				if (rawPub.status === "deleted") {
+				} else {
+					lastLoadedUidRef.current = user.uid;
 					setPublicProfile(null);
 					setPrivateInfo(null);
-					setFirestoreNotice(isEs ? "Esta cuenta fue eliminada. Regístrate nuevamente si deseas crear una cuenta nueva." : "This account was deleted. Register again if you wish to create a new account.");
-					await signOut(auth).catch(() => {});
-					return;
 				}
-				const mergedBio = typeof serverMe?.bio === "string" && serverMe.bio.length > 0 ? serverMe.bio : typeof rawPub.bio === "string" ? rawPub.bio : "";
-				const mergedPhotoUrl = typeof serverMe?.photoUrl === "string" && serverMe.photoUrl.length > 0 ? serverMe.photoUrl : typeof rawPub.photoUrl === "string" ? rawPub.photoUrl : "";
-				const pubData = {
-					uid: String(rawPub.uid || user.uid),
-					username: String(rawPub.username || serverMe?.username || ""),
-					channelName: String(rawPub.channelName || serverMe?.channelName || (rawPub.username ? `channel${rawPub.username}` : "")),
-					bio: mergedBio,
-					photoUrl: mergedPhotoUrl,
-					photoStorageStatus: serverMe?.photoStorageStatus,
-					photoBucket: serverMe?.photoBucket ?? null,
-					followersCount: Math.max(Number(rawPub.followersCount || 0), Number(serverMe?.followersCount || 0)),
-					location: String(rawPub.location || serverMe?.location || ""),
-					termsAcceptedVersion: String(rawPub.termsAcceptedVersion || "2026.2"),
-					status: rawPub.status || "active",
-					createdAt: rawPub.createdAt,
-					updatedAt: rawPub.updatedAt
-				};
-				setPublicProfile(pubData);
-				const patchFirestore = {};
-				if (mergedBio && mergedBio !== (rawPub.bio || "")) patchFirestore.bio = mergedBio;
-				if (mergedPhotoUrl && mergedPhotoUrl !== (rawPub.photoUrl || "")) patchFirestore.photoUrl = mergedPhotoUrl;
-				if (Object.keys(patchFirestore).length > 0) {
-					patchFirestore.updatedAt = serverTimestamp();
-					updateDoc(pubRef, patchFirestore).catch(() => {});
-				}
-				const handleSyncResult = (syncErr) => {
-					if (syncErr instanceof Error && syncErr.message.includes("eliminada")) {
-						setPublicProfile(null);
-						setPrivateInfo(null);
-						signOut(auth).catch(() => {});
-					}
-				};
-				try {
-					const privSnap = await getDoc(privRef);
-					if (privSnap.exists()) {
-						const privData = privSnap.data();
-						setPrivateInfo(privData);
-						if (isUserIdentityVerified(user) && pubData.status === "active" && pubData.username) apiRequest("/api/auth/sync-index", {
-							method: "POST",
-							requireAuth: true,
-							body: JSON.stringify({
-								username: pubData.username,
-								phoneE164: privData.phoneE164 || void 0,
-								fullName: privData.fullName,
-								location: pubData.location,
-								...pubData.photoUrl ? { photoUrl: pubData.photoUrl } : {},
-								...typeof rawPub.bio === "string" && !serverMe?.bio && rawPub.bio ? { bio: rawPub.bio } : {}
-							})
-						}).catch(handleSyncResult);
-					} else {
-						setPrivateInfo(null);
-						if (isUserIdentityVerified(user) && pubData.status === "active" && pubData.username) apiRequest("/api/auth/sync-index", {
-							method: "POST",
-							requireAuth: true,
-							body: JSON.stringify({
-								username: pubData.username,
-								location: pubData.location,
-								...pubData.photoUrl ? { photoUrl: pubData.photoUrl } : {},
-								...typeof rawPub.bio === "string" && !serverMe?.bio && rawPub.bio ? { bio: rawPub.bio } : {}
-							})
-						}).catch(handleSyncResult);
-					}
-				} catch (err) {
-					reportFirestoreDiagnostic(err, OperationType.GET, `users/${user.uid}/private/info`);
-					setPrivateInfo(null);
-				}
-			} else if (serverMe && serverMe.status !== "deleted") {
-				setPublicProfile({
-					uid: serverMe.uid,
-					username: serverMe.username,
-					channelName: serverMe.channelName,
-					bio: serverMe.bio || "",
-					photoUrl: serverMe.photoUrl || "",
-					photoStorageStatus: serverMe.photoStorageStatus,
-					photoBucket: serverMe.photoBucket ?? null,
-					followersCount: Number(serverMe.followersCount || 0),
-					location: serverMe.location || "",
-					termsAcceptedVersion: CURRENT_TERMS_VERSION,
-					status: serverMe.status
-				});
-				setPrivateInfo({
-					uid: serverMe.uid,
-					fullName: serverMe.fullName || "",
-					email: serverMe.email || user.email || "",
-					phoneCountryCode: "",
-					phoneNumber: "",
-					phoneE164: serverMe.phoneE164 || "",
-					location: serverMe.location || "",
-					notificationsEnabled: true,
-					privacyPublicProfile: true,
-					termsAcceptedVersion: CURRENT_TERMS_VERSION
-				});
-			} else {
-				setPublicProfile(null);
-				setPrivateInfo(null);
+			} finally {
+				if (inFlightRef.current?.uid === user.uid) inFlightRef.current = null;
+				if (isCurrent()) setLoadingProfile(false);
 			}
-		} finally {
-			setLoadingProfile(false);
-		}
-	}, [hydrateUserLanguage, lang]);
+		};
+		const promise = run();
+		inFlightRef.current = {
+			uid: user.uid,
+			promise
+		};
+		return promise;
+	}, [hydrateUserLanguage]);
 	(0, import_react.useEffect)(() => {
 		let active = true;
 		let unsubscribe;
@@ -55332,7 +55452,8 @@ function AuthProvider({ children }) {
 				if (!active) return;
 				setFirebaseUser(user);
 				setAuthReady(true);
-				loadUserRecords(user);
+				const alreadyLoadedSameUser = Boolean(user && lastLoadedUidRef.current === user.uid);
+				loadUserRecords(user, { silent: alreadyLoadedSameUser });
 			});
 		});
 		return () => {
@@ -55346,9 +55467,37 @@ function AuthProvider({ children }) {
 			await auth.currentUser.reload();
 			await auth.currentUser.getIdToken(true);
 			setFirebaseUser(auth.currentUser);
-			await loadUserRecords(auth.currentUser);
+			await loadUserRecords(auth.currentUser, { force: true });
 		}
 	}, [loadUserRecords]);
+	const saveTutorialState = (0, import_react.useCallback)(async (update) => {
+		const version = update.version ?? 1;
+		const optimistic = {
+			version,
+			status: update.status,
+			completedTours: Array.from(new Set(update.completedTours)),
+			updatedAt: (/* @__PURE__ */ new Date()).toISOString()
+		};
+		setTutorialState(optimistic);
+		setTutorialReady(true);
+		if (!auth.currentUser) return;
+		try {
+			const normalized = normalizeTutorialState((await apiRequest("/api/profile/tutorial", {
+				method: "PUT",
+				requireAuth: true,
+				timeoutMs: 1e4,
+				retries: 0,
+				body: JSON.stringify({
+					version,
+					status: update.status,
+					completedTours: optimistic.completedTours
+				})
+			}))?.tutorialState);
+			if (normalized) setTutorialState(normalized);
+		} catch (err) {
+			console.warn("[TELLTV-AUTH] failed to persist tutorial state", { reason: err instanceof Error ? err.message : String(err) });
+		}
+	}, []);
 	const signInGoogle = (0, import_react.useCallback)(async () => {
 		await signInWithPopup(auth, googleProvider);
 	}, []);
@@ -55576,6 +55725,8 @@ function AuthProvider({ children }) {
 		firebaseUser,
 		publicProfile,
 		privateInfo,
+		tutorialState,
+		tutorialReady,
 		isAdmin,
 		pendingAccountDeletion,
 		needsEmailVerification,
@@ -55585,6 +55736,7 @@ function AuthProvider({ children }) {
 		firestoreNotice,
 		clearFirestoreNotice,
 		refreshProfile,
+		saveTutorialState,
 		signInGoogle,
 		signInEmail,
 		logOut,
@@ -55597,6 +55749,8 @@ function AuthProvider({ children }) {
 		firebaseUser,
 		publicProfile,
 		privateInfo,
+		tutorialState,
+		tutorialReady,
 		isAdmin,
 		pendingAccountDeletion,
 		needsEmailVerification,
@@ -55606,6 +55760,7 @@ function AuthProvider({ children }) {
 		firestoreNotice,
 		clearFirestoreNotice,
 		refreshProfile,
+		saveTutorialState,
 		signInGoogle,
 		signInEmail,
 		logOut,
@@ -55683,15 +55838,16 @@ var ErrorBoundary = class extends import_react.Component {
 	}
 };
 // src/components/TellTvLogo.tsx
-var TELLTV_LOGO_SRC = "/assets/aistudio/file_00000000df38821293e0bc26c516de92_7e169ac4.png";
+var TELLTV_LOGO_SRC = "/assets/telltv-logo-transparent.png";
+var TELLTV_LOGO_LIGHT_SRC = "/assets/telltv-logo-light-transparent.png";
 function TellTvLogo({ size = "md", variant = "dark" }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: variant === "light" ? "inline-flex items-center rounded-lg bg-black px-2 py-1 border border-zinc-800 select-none" : "inline-flex items-center select-none",
+		className: "inline-flex items-center select-none bg-transparent",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-			src: TELLTV_LOGO_SRC,
+			src: variant === "light" ? TELLTV_LOGO_LIGHT_SRC : TELLTV_LOGO_SRC,
 			alt: "TELL TV",
 			draggable: false,
-			className: `${size === "lg" ? "h-20" : size === "sm" ? "h-8" : "h-11"} w-auto object-contain select-none`
+			className: `${size === "lg" ? "h-16 sm:h-20" : size === "sm" ? "h-7 sm:h-8" : "h-10 sm:h-11"} w-auto object-contain select-none bg-transparent`
 		})
 	});
 }
@@ -66357,12 +66513,1226 @@ function AuthModalViews({ mode, onChangeMode, onBackToWelcome, onForceWelcome, o
 		]
 	});
 }
+// node_modules/@capacitor/core/dist/index.js
+/*! Capacitor: https://capacitorjs.com/ - MIT License */
+var ExceptionCode;
+(function(ExceptionCode) {
+	/**
+	* API is not implemented.
+	*
+	* This usually means the API can't be used because it is not implemented for
+	* the current platform.
+	*/
+	ExceptionCode["Unimplemented"] = "UNIMPLEMENTED";
+	/**
+	* API is not available.
+	*
+	* This means the API can't be used right now because:
+	*   - it is currently missing a prerequisite, such as network connectivity
+	*   - it requires a particular platform or browser version
+	*/
+	ExceptionCode["Unavailable"] = "UNAVAILABLE";
+})(ExceptionCode || (ExceptionCode = {}));
+var CapacitorException = class extends Error {
+	constructor(message, code, data) {
+		super(message);
+		this.message = message;
+		this.code = code;
+		this.data = data;
+	}
+};
+var getPlatformId = (win) => {
+	var _a, _b;
+	if (win === null || win === void 0 ? void 0 : win.androidBridge) return "android";
+	else if ((_b = (_a = win === null || win === void 0 ? void 0 : win.webkit) === null || _a === void 0 ? void 0 : _a.messageHandlers) === null || _b === void 0 ? void 0 : _b.bridge) return "ios";
+	else return "web";
+};
+var createCapacitor = (win) => {
+	const capCustomPlatform = win.CapacitorCustomPlatform || null;
+	const cap = win.Capacitor || {};
+	const Plugins = cap.Plugins = cap.Plugins || {};
+	const getPlatform = () => {
+		return capCustomPlatform !== null ? capCustomPlatform.name : getPlatformId(win);
+	};
+	const isNativePlatform = () => getPlatform() !== "web";
+	const isPluginAvailable = (pluginName) => {
+		const plugin = registeredPlugins.get(pluginName);
+		if (plugin === null || plugin === void 0 ? void 0 : plugin.platforms.has(getPlatform())) return true;
+		if (getPluginHeader(pluginName)) return true;
+		return false;
+	};
+	const getPluginHeader = (pluginName) => {
+		var _a;
+		return (_a = cap.PluginHeaders) === null || _a === void 0 ? void 0 : _a.find((h) => h.name === pluginName);
+	};
+	const handleError = (err) => win.console.error(err);
+	const registeredPlugins = /* @__PURE__ */ new Map();
+	const registerPlugin = (pluginName, jsImplementations = {}) => {
+		const registeredPlugin = registeredPlugins.get(pluginName);
+		if (registeredPlugin) {
+			console.warn(`Capacitor plugin "${pluginName}" already registered. Cannot register plugins twice.`);
+			return registeredPlugin.proxy;
+		}
+		const platform = getPlatform();
+		const pluginHeader = getPluginHeader(pluginName);
+		let jsImplementation;
+		const loadPluginImplementation = async () => {
+			if (!jsImplementation && platform in jsImplementations) jsImplementation = typeof jsImplementations[platform] === "function" ? jsImplementation = await jsImplementations[platform]() : jsImplementation = jsImplementations[platform];
+			else if (capCustomPlatform !== null && !jsImplementation && "web" in jsImplementations) jsImplementation = typeof jsImplementations["web"] === "function" ? jsImplementation = await jsImplementations["web"]() : jsImplementation = jsImplementations["web"];
+			return jsImplementation;
+		};
+		const createPluginMethod = (impl, prop) => {
+			var _a, _b;
+			if (pluginHeader) {
+				const methodHeader = pluginHeader === null || pluginHeader === void 0 ? void 0 : pluginHeader.methods.find((m) => prop === m.name);
+				if (methodHeader) {
+					if (methodHeader.rtype === "promise") return (options) => cap.nativePromise(pluginName, prop.toString(), options);
+					else return (options, callback) => cap.nativeCallback(pluginName, prop.toString(), options, callback);
+				} else if (impl) return (_a = impl[prop]) === null || _a === void 0 ? void 0 : _a.bind(impl);
+			} else if (impl) return (_b = impl[prop]) === null || _b === void 0 ? void 0 : _b.bind(impl);
+			else throw new CapacitorException(`"${pluginName}" plugin is not implemented on ${platform}`, ExceptionCode.Unimplemented);
+		};
+		const createPluginMethodWrapper = (prop) => {
+			let remove;
+			const wrapper = (...args) => {
+				const p = loadPluginImplementation().then((impl) => {
+					const fn = createPluginMethod(impl, prop);
+					if (fn) {
+						const p = fn(...args);
+						remove = p === null || p === void 0 ? void 0 : p.remove;
+						return p;
+					} else throw new CapacitorException(`"${pluginName}.${prop}()" is not implemented on ${platform}`, ExceptionCode.Unimplemented);
+				});
+				if (prop === "addListener") p.remove = async () => remove();
+				return p;
+			};
+			wrapper.toString = () => `${prop.toString()}() { [capacitor code] }`;
+			Object.defineProperty(wrapper, "name", {
+				value: prop,
+				writable: false,
+				configurable: false
+			});
+			return wrapper;
+		};
+		const addListener = createPluginMethodWrapper("addListener");
+		const removeListener = createPluginMethodWrapper("removeListener");
+		const addListenerNative = (eventName, callback) => {
+			const call = addListener({ eventName }, callback);
+			const remove = async () => {
+				const callbackId = await call;
+				removeListener({
+					eventName,
+					callbackId
+				}, callback);
+			};
+			const p = new Promise((resolve) => call.then(() => resolve({ remove })));
+			p.remove = async () => {
+				console.warn(`Using addListener() without 'await' is deprecated.`);
+				await remove();
+			};
+			return p;
+		};
+		const proxy = new Proxy({}, { get(_, prop) {
+			switch (prop) {
+				case "$$typeof": return;
+				case "toJSON": return () => ({});
+				case "addListener": return pluginHeader ? addListenerNative : addListener;
+				case "removeListener": return removeListener;
+				default: return createPluginMethodWrapper(prop);
+			}
+		} });
+		Plugins[pluginName] = proxy;
+		registeredPlugins.set(pluginName, {
+			name: pluginName,
+			proxy,
+			platforms: /* @__PURE__ */ new Set([...Object.keys(jsImplementations), ...pluginHeader ? [platform] : []])
+		});
+		return proxy;
+	};
+	if (!cap.convertFileSrc) cap.convertFileSrc = (filePath) => filePath;
+	cap.getPlatform = getPlatform;
+	cap.handleError = handleError;
+	cap.isNativePlatform = isNativePlatform;
+	cap.isPluginAvailable = isPluginAvailable;
+	cap.registerPlugin = registerPlugin;
+	cap.Exception = CapacitorException;
+	cap.DEBUG = !!cap.DEBUG;
+	cap.isLoggingEnabled = !!cap.isLoggingEnabled;
+	return cap;
+};
+var initCapacitorGlobal = (win) => win.Capacitor = createCapacitor(win);
+var Capacitor = /*#__PURE__*/ initCapacitorGlobal(typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : typeof global !== "undefined" ? global : {});
+var registerPlugin = Capacitor.registerPlugin;
+/**
+* Base class web plugins should extend.
+*/
+var WebPlugin = class {
+	constructor() {
+		this.listeners = {};
+		this.retainedEventArguments = {};
+		this.windowListeners = {};
+	}
+	addListener(eventName, listenerFunc) {
+		let firstListener = false;
+		if (!this.listeners[eventName]) {
+			this.listeners[eventName] = [];
+			firstListener = true;
+		}
+		this.listeners[eventName].push(listenerFunc);
+		const windowListener = this.windowListeners[eventName];
+		if (windowListener && !windowListener.registered) this.addWindowListener(windowListener);
+		if (firstListener) this.sendRetainedArgumentsForEvent(eventName);
+		const remove = async () => this.removeListener(eventName, listenerFunc);
+		return Promise.resolve({ remove });
+	}
+	async removeAllListeners() {
+		this.listeners = {};
+		for (const listener in this.windowListeners) this.removeWindowListener(this.windowListeners[listener]);
+		this.windowListeners = {};
+	}
+	notifyListeners(eventName, data, retainUntilConsumed) {
+		const listeners = this.listeners[eventName];
+		if (!listeners) {
+			if (retainUntilConsumed) {
+				let args = this.retainedEventArguments[eventName];
+				if (!args) args = [];
+				args.push(data);
+				this.retainedEventArguments[eventName] = args;
+			}
+			return;
+		}
+		listeners.forEach((listener) => listener(data));
+	}
+	hasListeners(eventName) {
+		var _a;
+		return !!((_a = this.listeners[eventName]) === null || _a === void 0 ? void 0 : _a.length);
+	}
+	registerWindowListener(windowEventName, pluginEventName) {
+		this.windowListeners[pluginEventName] = {
+			registered: false,
+			windowEventName,
+			pluginEventName,
+			handler: (event) => {
+				this.notifyListeners(pluginEventName, event);
+			}
+		};
+	}
+	unimplemented(msg = "not implemented") {
+		return new Capacitor.Exception(msg, ExceptionCode.Unimplemented);
+	}
+	unavailable(msg = "not available") {
+		return new Capacitor.Exception(msg, ExceptionCode.Unavailable);
+	}
+	async removeListener(eventName, listenerFunc) {
+		const listeners = this.listeners[eventName];
+		if (!listeners) return;
+		const index = listeners.indexOf(listenerFunc);
+		this.listeners[eventName].splice(index, 1);
+		if (!this.listeners[eventName].length) this.removeWindowListener(this.windowListeners[eventName]);
+	}
+	addWindowListener(handle) {
+		window.addEventListener(handle.windowEventName, handle.handler);
+		handle.registered = true;
+	}
+	removeWindowListener(handle) {
+		if (!handle) return;
+		window.removeEventListener(handle.windowEventName, handle.handler);
+		handle.registered = false;
+	}
+	sendRetainedArgumentsForEvent(eventName) {
+		const args = this.retainedEventArguments[eventName];
+		if (!args) return;
+		delete this.retainedEventArguments[eventName];
+		args.forEach((arg) => {
+			this.notifyListeners(eventName, arg);
+		});
+	}
+};
+/******** END WEB VIEW PLUGIN ********/
+/******** COOKIES PLUGIN ********/
+/**
+* Safely web encode a string value (inspired by js-cookie)
+* @param str The string value to encode
+*/
+var encode$1 = (str) => encodeURIComponent(str).replace(/%(2[346B]|5E|60|7C)/g, decodeURIComponent).replace(/[()]/g, escape);
+/**
+* Safely web decode a string value (inspired by js-cookie)
+* @param str The string value to decode
+*/
+var decode = (str) => str.replace(/(%[\dA-F]{2})+/gi, decodeURIComponent);
+var CapacitorCookiesPluginWeb = class extends WebPlugin {
+	async getCookies() {
+		const cookies = document.cookie;
+		const cookieMap = {};
+		cookies.split(";").forEach((cookie) => {
+			if (cookie.length <= 0) return;
+			let [key, value] = cookie.replace(/=/, "CAP_COOKIE").split("CAP_COOKIE");
+			key = decode(key).trim();
+			value = decode(value).trim();
+			cookieMap[key] = value;
+		});
+		return cookieMap;
+	}
+	async setCookie(options) {
+		try {
+			const encodedKey = encode$1(options.key);
+			const encodedValue = encode$1(options.value);
+			const expires = options.expires ? `; expires=${options.expires.replace("expires=", "")}` : "";
+			const path = (options.path || "/").replace("path=", "");
+			const domain = options.url != null && options.url.length > 0 ? `domain=${options.url}` : "";
+			document.cookie = `${encodedKey}=${encodedValue || ""}${expires}; path=${path}; ${domain};`;
+		} catch (error) {
+			return Promise.reject(error);
+		}
+	}
+	async deleteCookie(options) {
+		try {
+			document.cookie = `${options.key}=; Max-Age=0`;
+		} catch (error) {
+			return Promise.reject(error);
+		}
+	}
+	async clearCookies() {
+		try {
+			const cookies = document.cookie.split(";") || [];
+			for (const cookie of cookies) document.cookie = cookie.replace(/^ +/, "").replace(/=.*/, `=;expires=${(/* @__PURE__ */ new Date()).toUTCString()};path=/`);
+		} catch (error) {
+			return Promise.reject(error);
+		}
+	}
+	async clearAllCookies() {
+		try {
+			await this.clearCookies();
+		} catch (error) {
+			return Promise.reject(error);
+		}
+	}
+};
+registerPlugin("CapacitorCookies", { web: () => new CapacitorCookiesPluginWeb() });
+/**
+* Read in a Blob value and return it as a base64 string
+* @param blob The blob value to convert to a base64 string
+*/
+var readBlobAsBase64 = async (blob) => new Promise((resolve, reject) => {
+	const reader = new FileReader();
+	reader.onload = () => {
+		const base64String = reader.result;
+		resolve(base64String.indexOf(",") >= 0 ? base64String.split(",")[1] : base64String);
+	};
+	reader.onerror = (error) => reject(error);
+	reader.readAsDataURL(blob);
+});
+/**
+* Normalize an HttpHeaders map by lowercasing all of the values
+* @param headers The HttpHeaders object to normalize
+*/
+var normalizeHttpHeaders = (headers = {}) => {
+	const originalKeys = Object.keys(headers);
+	return Object.keys(headers).map((k) => k.toLocaleLowerCase()).reduce((acc, key, index) => {
+		acc[key] = headers[originalKeys[index]];
+		return acc;
+	}, {});
+};
+/**
+* Builds a string of url parameters that
+* @param params A map of url parameters
+* @param shouldEncode true if you should encodeURIComponent() the values (true by default)
+*/
+var buildUrlParams = (params, shouldEncode = true) => {
+	if (!params) return null;
+	return Object.entries(params).reduce((accumulator, entry) => {
+		const [key, value] = entry;
+		let encodedValue;
+		let item;
+		if (Array.isArray(value)) {
+			item = "";
+			value.forEach((str) => {
+				encodedValue = shouldEncode ? encodeURIComponent(str) : str;
+				item += `${key}=${encodedValue}&`;
+			});
+			item.slice(0, -1);
+		} else {
+			encodedValue = shouldEncode ? encodeURIComponent(value) : value;
+			item = `${key}=${encodedValue}`;
+		}
+		return `${accumulator}&${item}`;
+	}, "").substr(1);
+};
+/**
+* Build the RequestInit object based on the options passed into the initial request
+* @param options The Http plugin options
+* @param extra Any extra RequestInit values
+*/
+var buildRequestInit = (options, extra = {}) => {
+	const output = Object.assign({
+		method: options.method || "GET",
+		headers: options.headers
+	}, extra);
+	const type = normalizeHttpHeaders(options.headers)["content-type"] || "";
+	if (typeof options.data === "string") output.body = options.data;
+	else if (type.includes("application/x-www-form-urlencoded")) {
+		const params = new URLSearchParams();
+		for (const [key, value] of Object.entries(options.data || {})) params.set(key, value);
+		output.body = params.toString();
+	} else if (type.includes("multipart/form-data") || options.data instanceof FormData) {
+		const form = new FormData();
+		if (options.data instanceof FormData) options.data.forEach((value, key) => {
+			form.append(key, value);
+		});
+		else for (const key of Object.keys(options.data)) form.append(key, options.data[key]);
+		output.body = form;
+		const headers = new Headers(output.headers);
+		headers.delete("content-type");
+		output.headers = headers;
+	} else if (type.includes("application/json") || typeof options.data === "object") output.body = JSON.stringify(options.data);
+	return output;
+};
+var CapacitorHttpPluginWeb = class extends WebPlugin {
+	/**
+	* Perform an Http request given a set of options
+	* @param options Options to build the HTTP request
+	*/
+	async request(options) {
+		const requestInit = buildRequestInit(options, options.webFetchExtra);
+		const urlParams = buildUrlParams(options.params, options.shouldEncodeUrlParams);
+		const url = urlParams ? `${options.url}?${urlParams}` : options.url;
+		const response = await fetch(url, requestInit);
+		const contentType = response.headers.get("content-type") || "";
+		let { responseType = "text" } = response.ok ? options : {};
+		if (contentType.includes("application/json")) responseType = "json";
+		let data;
+		let blob;
+		switch (responseType) {
+			case "arraybuffer":
+			case "blob":
+				blob = await response.blob();
+				data = await readBlobAsBase64(blob);
+				break;
+			case "json":
+				data = await response.json();
+				break;
+			default: data = await response.text();
+		}
+		const headers = {};
+		response.headers.forEach((value, key) => {
+			headers[key] = value;
+		});
+		return {
+			data,
+			headers,
+			status: response.status,
+			url: response.url
+		};
+	}
+	/**
+	* Perform an Http GET request given a set of options
+	* @param options Options to build the HTTP request
+	*/
+	async get(options) {
+		return this.request(Object.assign(Object.assign({}, options), { method: "GET" }));
+	}
+	/**
+	* Perform an Http POST request given a set of options
+	* @param options Options to build the HTTP request
+	*/
+	async post(options) {
+		return this.request(Object.assign(Object.assign({}, options), { method: "POST" }));
+	}
+	/**
+	* Perform an Http PUT request given a set of options
+	* @param options Options to build the HTTP request
+	*/
+	async put(options) {
+		return this.request(Object.assign(Object.assign({}, options), { method: "PUT" }));
+	}
+	/**
+	* Perform an Http PATCH request given a set of options
+	* @param options Options to build the HTTP request
+	*/
+	async patch(options) {
+		return this.request(Object.assign(Object.assign({}, options), { method: "PATCH" }));
+	}
+	/**
+	* Perform an Http DELETE request given a set of options
+	* @param options Options to build the HTTP request
+	*/
+	async delete(options) {
+		return this.request(Object.assign(Object.assign({}, options), { method: "DELETE" }));
+	}
+};
+registerPlugin("CapacitorHttp", { web: () => new CapacitorHttpPluginWeb() });
+// node_modules/@capacitor-community/admob/dist/esm/definitions.js
+var MaxAdContentRating;
+(function(MaxAdContentRating) {
+	/**
+	* Content suitable for general audiences, including families.
+	*/
+	MaxAdContentRating["General"] = "General";
+	/**
+	* Content suitable for most audiences with parental guidance.
+	*/
+	MaxAdContentRating["ParentalGuidance"] = "ParentalGuidance";
+	/**
+	* Content suitable for teen and older audiences.
+	*/
+	MaxAdContentRating["Teen"] = "Teen";
+	/**
+	* Content suitable only for mature audiences.
+	*/
+	MaxAdContentRating["MatureAudience"] = "MatureAudience";
+})(MaxAdContentRating || (MaxAdContentRating = {}));
+// node_modules/@capacitor-community/admob/dist/esm/banner/banner-ad-plugin-events.enum.js
+var BannerAdPluginEvents;
+(function(BannerAdPluginEvents) {
+	BannerAdPluginEvents["SizeChanged"] = "bannerAdSizeChanged";
+	BannerAdPluginEvents["Loaded"] = "bannerAdLoaded";
+	BannerAdPluginEvents["FailedToLoad"] = "bannerAdFailedToLoad";
+	/**
+	* Open "Adsense" Event after user click banner
+	*/
+	BannerAdPluginEvents["Opened"] = "bannerAdOpened";
+	/**
+	* Close "Adsense" Event after user click banner
+	*/
+	BannerAdPluginEvents["Closed"] = "bannerAdClosed";
+	/**
+	* Similarly, this method should be called when an impression is recorded for the ad by the mediated SDK.
+	*/
+	BannerAdPluginEvents["AdImpression"] = "bannerAdImpression";
+})(BannerAdPluginEvents || (BannerAdPluginEvents = {}));
+// node_modules/@capacitor-community/admob/dist/esm/banner/banner-ad-position.enum.js
+/**
+* @see https://developer.android.com/reference/android/widget/LinearLayout#attr_android:gravity
+*/
+var BannerAdPosition;
+(function(BannerAdPosition) {
+	/**
+	* Banner position be top-center
+	*/
+	BannerAdPosition["TOP_CENTER"] = "TOP_CENTER";
+	/**
+	* Banner position be center
+	*/
+	BannerAdPosition["CENTER"] = "CENTER";
+	/**
+	* Banner position be bottom-center(default)
+	*/
+	BannerAdPosition["BOTTOM_CENTER"] = "BOTTOM_CENTER";
+})(BannerAdPosition || (BannerAdPosition = {}));
+// node_modules/@capacitor-community/admob/dist/esm/banner/banner-ad-size.enum.js
+/**
+*  For more information:
+*  https://developers.google.com/admob/ios/banner#banner_sizes
+*  https://developers.google.com/android/reference/com/google/android/gms/ads/AdSize
+*
+* */
+var BannerAdSize;
+(function(BannerAdSize) {
+	/**
+	* Mobile Marketing Association (MMA)
+	* banner ad size (320x50 density-independent pixels).
+	*/
+	BannerAdSize["BANNER"] = "BANNER";
+	/**
+	* Interactive Advertising Bureau (IAB)
+	* full banner ad size (468x60 density-independent pixels).
+	*/
+	BannerAdSize["FULL_BANNER"] = "FULL_BANNER";
+	/**
+	* Large banner ad size (320x100 density-independent pixels).
+	*/
+	BannerAdSize["LARGE_BANNER"] = "LARGE_BANNER";
+	/**
+	* Interactive Advertising Bureau (IAB)
+	* medium rectangle ad size (300x250 density-independent pixels).
+	*/
+	BannerAdSize["MEDIUM_RECTANGLE"] = "MEDIUM_RECTANGLE";
+	/**
+	* Interactive Advertising Bureau (IAB)
+	* leaderboard ad size (728x90 density-independent pixels).
+	*/
+	BannerAdSize["LEADERBOARD"] = "LEADERBOARD";
+	/**
+	* A dynamically sized banner that is full-width and auto-height.
+	*/
+	BannerAdSize["ADAPTIVE_BANNER"] = "ADAPTIVE_BANNER";
+	/**
+	* @deprecated
+	* Will be removed in next AdMob versions use `ADAPTIVE_BANNER`
+	* Screen width x 32|50|90
+	*/
+	BannerAdSize["SMART_BANNER"] = "SMART_BANNER";
+})(BannerAdSize || (BannerAdSize = {}));
+// node_modules/@capacitor-community/admob/dist/esm/interstitial/interstitial-ad-plugin-events.enum.js
+var InterstitialAdPluginEvents;
+(function(InterstitialAdPluginEvents) {
+	/**
+	* Emits after trying to prepare and Interstitial, when it is loaded and ready to be show
+	*/
+	InterstitialAdPluginEvents["Loaded"] = "interstitialAdLoaded";
+	/**
+	* Emits after trying to prepare and Interstitial, when it could not be loaded
+	*/
+	InterstitialAdPluginEvents["FailedToLoad"] = "interstitialAdFailedToLoad";
+	/**
+	* Emits when the Interstitial ad is visible to the user
+	*/
+	InterstitialAdPluginEvents["Showed"] = "interstitialAdShowed";
+	/**
+	* Emits when the Interstitial ad is failed to show
+	*/
+	InterstitialAdPluginEvents["FailedToShow"] = "interstitialAdFailedToShow";
+	/**
+	* Emits when the Interstitial ad is not visible to the user anymore.
+	*/
+	InterstitialAdPluginEvents["Dismissed"] = "interstitialAdDismissed";
+})(InterstitialAdPluginEvents || (InterstitialAdPluginEvents = {}));
+// node_modules/@capacitor-community/admob/dist/esm/reward-interstitial/reward-interstitial-ad-plugin-events.enum.js
+var RewardInterstitialAdPluginEvents;
+(function(RewardInterstitialAdPluginEvents) {
+	/**
+	* Emits after trying to prepare a RewardAd and the Video is loaded and ready to be show
+	*/
+	RewardInterstitialAdPluginEvents["Loaded"] = "onRewardedInterstitialAdLoaded";
+	/**
+	* Emits after trying to prepare a RewardAd when it could not be loaded
+	*/
+	RewardInterstitialAdPluginEvents["FailedToLoad"] = "onRewardedInterstitialAdFailedToLoad";
+	/**
+	* Emits when the AdReward video is visible to the user
+	*/
+	RewardInterstitialAdPluginEvents["Showed"] = "onRewardedInterstitialAdShowed";
+	/**
+	* Emits when the AdReward video is failed to show
+	*/
+	RewardInterstitialAdPluginEvents["FailedToShow"] = "onRewardedInterstitialAdFailedToShow";
+	/**
+	* Emits when the AdReward video is not visible to the user anymore.
+	*
+	* **Important**: This has nothing to do with the reward it self. This event
+	* will emits in this two cases:
+	* 1. The user starts the video ad but close it before the reward emit.
+	* 2. The user start the video and see it until end, then gets the reward
+	* and after that the ad is closed.
+	*/
+	RewardInterstitialAdPluginEvents["Dismissed"] = "onRewardedInterstitialAdDismissed";
+	/**
+	* Emits when user get rewarded from AdReward
+	*/
+	RewardInterstitialAdPluginEvents["Rewarded"] = "onRewardedInterstitialAdReward";
+})(RewardInterstitialAdPluginEvents || (RewardInterstitialAdPluginEvents = {}));
+// node_modules/@capacitor-community/admob/dist/esm/reward/reward-ad-plugin-events.enum.js
+var RewardAdPluginEvents;
+(function(RewardAdPluginEvents) {
+	/**
+	* Emits after trying to prepare a RewardAd and the Video is loaded and ready to be show
+	*/
+	RewardAdPluginEvents["Loaded"] = "onRewardedVideoAdLoaded";
+	/**
+	* Emits after trying to prepare a RewardAd when it could not be loaded
+	*/
+	RewardAdPluginEvents["FailedToLoad"] = "onRewardedVideoAdFailedToLoad";
+	/**
+	* Emits when the AdReward video is visible to the user
+	*/
+	RewardAdPluginEvents["Showed"] = "onRewardedVideoAdShowed";
+	/**
+	* Emits when the AdReward video is failed to show
+	*/
+	RewardAdPluginEvents["FailedToShow"] = "onRewardedVideoAdFailedToShow";
+	/**
+	* Emits when the AdReward video is not visible to the user anymore.
+	*
+	* **Important**: This has nothing to do with the reward it self. This event
+	* will emits in this two cases:
+	* 1. The user starts the video ad but close it before the reward emit.
+	* 2. The user start the video and see it until end, then gets the reward
+	* and after that the ad is closed.
+	*/
+	RewardAdPluginEvents["Dismissed"] = "onRewardedVideoAdDismissed";
+	/**
+	* Emits when user get rewarded from AdReward
+	*/
+	RewardAdPluginEvents["Rewarded"] = "onRewardedVideoAdReward";
+})(RewardAdPluginEvents || (RewardAdPluginEvents = {}));
+// node_modules/@capacitor-community/admob/dist/esm/consent/consent-status.enum.js
+/**
+*  For more information:
+*  https://developers.google.com/admob/unity/reference/namespace/google-mobile-ads/ump/api#consentstatus
+*
+* */
+var AdmobConsentStatus;
+(function(AdmobConsentStatus) {
+	/**
+	* User consent not required.
+	*/
+	AdmobConsentStatus["NOT_REQUIRED"] = "NOT_REQUIRED";
+	/**
+	* User consent already obtained.
+	*/
+	AdmobConsentStatus["OBTAINED"] = "OBTAINED";
+	/**
+	* User consent required but not yet obtained.
+	*/
+	AdmobConsentStatus["REQUIRED"] = "REQUIRED";
+	/**
+	* Unknown consent status, AdsConsent.requestInfoUpdate needs to be called to update it.
+	*/
+	AdmobConsentStatus["UNKNOWN"] = "UNKNOWN";
+})(AdmobConsentStatus || (AdmobConsentStatus = {}));
+// node_modules/@capacitor-community/admob/dist/esm/consent/consent-debug-geography.enum.js
+/**
+*  For more information:
+*  https://developers.google.com/admob/unity/reference/namespace/google-mobile-ads/ump/api#debuggeography
+*
+* */
+var AdmobConsentDebugGeography;
+(function(AdmobConsentDebugGeography) {
+	/**
+	* Debug geography disabled.
+	*/
+	AdmobConsentDebugGeography[AdmobConsentDebugGeography["DISABLED"] = 0] = "DISABLED";
+	/**
+	* Geography appears as in EEA for debug devices.
+	*/
+	AdmobConsentDebugGeography[AdmobConsentDebugGeography["EEA"] = 1] = "EEA";
+	/**
+	* Geography appears as not in EEA for debug devices.
+	* @deprecated
+	*/
+	AdmobConsentDebugGeography[AdmobConsentDebugGeography["NOT_EEA"] = 2] = "NOT_EEA";
+	/**
+	* Geography appears as in regulated US state for debug devices.
+	*/
+	AdmobConsentDebugGeography[AdmobConsentDebugGeography["US"] = 3] = "US";
+	/**
+	* Geography appears as OTHER state for debug devices.
+	*/
+	AdmobConsentDebugGeography[AdmobConsentDebugGeography["OTHER"] = 4] = "OTHER";
+})(AdmobConsentDebugGeography || (AdmobConsentDebugGeography = {}));
+// \0vite/preload-helper.js
+var scriptRel = "modulepreload";
+var assetsURL = function(dep) {
+	return "/" + dep;
+};
+var seen = {};
+var failedCssLinks = {};
+var isCssPreloadUrl = function isCssPreloadUrl(url) {
+	return url.pathname.endsWith(".css");
+};
+var preloadOnce = function preloadOnce(seen, href, preload) {
+	if (href in seen) return seen[href];
+	const promise = preload();
+	if (!promise) {
+		seen[href] = void 0;
+		return;
+	}
+	const preloadPromise = promise.then(() => {
+		seen[href] = void 0;
+	}, (err) => {
+		delete seen[href];
+		throw err;
+	});
+	seen[href] = preloadPromise;
+	return preloadPromise;
+};
+var __vitePreload = function preload(baseModule, deps, importerUrl) {
+	let promise = Promise.resolve();
+	if (deps && deps.length > 0) {
+		let preloadedHrefs;
+		const cspNonceMeta = document.querySelector("meta[property=csp-nonce]");
+		const cspNonce = cspNonceMeta?.nonce || cspNonceMeta?.getAttribute("nonce");
+		function allSettled(promises) {
+			return Promise.all(promises.map((p) => Promise.resolve(p).then((value) => ({
+				status: "fulfilled",
+				value
+			}), (reason) => ({
+				status: "rejected",
+				reason
+			}))));
+		}
+		function importMetaResolve(specifier) {
+			if (import.meta.resolve) return new URL(import.meta.resolve(specifier));
+			return new URL(
+				specifier,
+				/** #__KEEP__ */
+				import.meta.url
+			);
+		}
+		promise = allSettled(deps.map((depString) => {
+			depString = assetsURL(depString, importerUrl);
+			const dep = importMetaResolve(depString);
+			const isCss = isCssPreloadUrl(dep);
+			return preloadOnce(seen, dep.href, () => {
+				if (preloadedHrefs === void 0) {
+					preloadedHrefs = {
+						all: /* @__PURE__ */ new Set(),
+						styles: /* @__PURE__ */ new Set()
+					};
+					const links = document.getElementsByTagName("link");
+					for (let i = links.length - 1; i >= 0; i--) {
+						const link = links[i];
+						preloadedHrefs.all.add(link.href);
+						if (link.rel === "stylesheet") preloadedHrefs.styles.add(link.href);
+					}
+				}
+				const preloadedHrefSet = isCss ? preloadedHrefs.styles : preloadedHrefs.all;
+				const failedCssLink = isCss ? failedCssLinks[dep.href] : void 0;
+				if (!failedCssLink && preloadedHrefSet.has(dep.href)) return;
+				const link = document.createElement("link");
+				link.rel = isCss ? "stylesheet" : scriptRel;
+				if (!isCss) link.as = "script";
+				link.crossOrigin = "";
+				link.href = dep.href;
+				if (cspNonce) link.setAttribute("nonce", cspNonce);
+				if (failedCssLink) delete failedCssLinks[dep.href];
+				if (failedCssLink?.isConnected) failedCssLink.replaceWith(link);
+				else document.head.appendChild(link);
+				if (isCss) return new Promise((res, rej) => {
+					const handleSettle = (e) => {
+						link.removeEventListener("load", handleSettle);
+						link.removeEventListener("error", handleSettle);
+						if (e.type === "error") {
+							failedCssLinks[dep.href] = link;
+							rej(/* @__PURE__ */ new Error(`Unable to preload CSS for ${dep}`));
+						} else res(e);
+					};
+					link.addEventListener("load", handleSettle);
+					link.addEventListener("error", handleSettle);
+				});
+			});
+		}).filter((p) => p !== void 0));
+	}
+	function handlePreloadError(err) {
+		const e = new Event("vite:preloadError", { cancelable: true });
+		e.payload = err;
+		window.dispatchEvent(e);
+		if (!e.defaultPrevented) throw err;
+	}
+	return promise.then((res) => {
+		for (const item of res || []) {
+			if (item.status !== "rejected") continue;
+			handlePreloadError(item.reason);
+		}
+		return baseModule().catch(handlePreloadError);
+	});
+};
+// node_modules/@capacitor-community/admob/dist/esm/index.js
+var AdMob = registerPlugin("AdMob", { web: () => __vitePreload(() => import("./web-D5bKiJN_.js").then((m) => new m.AdMobWeb()), []) });
+// node_modules/@capacitor/app/dist/esm/index.js
+var App$1 = registerPlugin("App", { web: () => __vitePreload(() => import("./web-BR5swJ-N.js").then((m) => new m.AppWeb()), []) });
+// src/lib/android/capacitorBridge.ts
+function isNativeAndroid() {
+	try {
+		return Capacitor.isNativePlatform() && Capacitor.getPlatform() === "android";
+	} catch {
+		return false;
+	}
+}
+/**
+* Registers hardware Android back button and app lifecycle listeners safely.
+* No-op on standard desktop/mobile browsers so web behavior is completely unchanged.
+*/
+function registerAndroidLifecycleHandlers(params) {
+	if (!isNativeAndroid()) return () => {};
+	let active = true;
+	const removers = [];
+	App$1.addListener("backButton", ({ canGoBack }) => {
+		if (!active) return;
+		if (params.onBackButton?.()) return;
+		if (canGoBack) {
+			window.history.back();
+			return;
+		}
+		App$1.minimizeApp().catch(() => {});
+	}).then((handle) => {
+		if (active) removers.push(() => handle.remove());
+		else handle.remove();
+	}).catch(() => {});
+	App$1.addListener("appStateChange", ({ isActive }) => {
+		if (!active || !isActive) return;
+		params.onResume?.();
+	}).then((handle) => {
+		if (active) removers.push(() => handle.remove());
+		else handle.remove();
+	}).catch(() => {});
+	return () => {
+		active = false;
+		for (const remove of removers) remove().catch(() => {});
+	};
+}
+// src/lib/ads/admobService.ts
+var AUTHORIZED_CREATOR_EMAIL = "delaguila2997@gmail.com";
+var GOOGLE_TEST_APP_ID_PREFIX = "ca-app-pub-3940256099942544";
+/** Official Google Android adaptive banner test unit ID (development/test mode ONLY). */
+var GOOGLE_TEST_BANNER_UNIT_ID = "ca-app-pub-3940256099942544/9214589741";
+var BANNER_BOTTOM_MARGIN_PX = 68;
+var AD_UNIT_PATTERN = /^ca-app-pub-\d{16}\/\d{10}$/;
+function readEnvVar(name) {
+	try {
+		const metaEnv = {
+			"BASE_URL": "/",
+			"DEV": false,
+			"MODE": "production",
+			"PROD": true,
+			"SSR": false,
+			"VITE_FIREBASE_VAPID_KEY": "BCwzDZFzcH5O2fr2m9BLSqdk8h3vo4Q7nhPGWTcNiIfbdUglHbhp1tyFkoazRUCdIOfIM2y0Efel2TYoepMgg4s"
+		};
+		if (metaEnv && typeof metaEnv[name] === "string") return String(metaEnv[name]).trim();
+	} catch {}
+	return "";
+}
+function resolveRuntimeConfig() {
+	const rawMode = readEnvVar("VITE_ADMOB_MODE").toLowerCase();
+	const rawUnitId = readEnvVar("VITE_ADMOB_BANNER_UNIT_ID");
+	const testingDevices = readEnvVar("VITE_ADMOB_TESTING_DEVICES").split(",").map((s) => s.trim()).filter(Boolean);
+	if (rawMode === "disabled") return {
+		mode: "disabled",
+		bannerUnitId: null,
+		testingDevices
+	};
+	if (rawMode === "production") {
+		if (!rawUnitId || !AD_UNIT_PATTERN.test(rawUnitId)) return {
+			mode: "disabled",
+			bannerUnitId: null,
+			testingDevices
+		};
+		if (rawUnitId.startsWith(GOOGLE_TEST_APP_ID_PREFIX)) return {
+			mode: "disabled",
+			bannerUnitId: null,
+			testingDevices
+		};
+		return {
+			mode: "production",
+			bannerUnitId: rawUnitId,
+			testingDevices
+		};
+	}
+	return {
+		mode: "test",
+		bannerUnitId: GOOGLE_TEST_BANNER_UNIT_ID,
+		testingDevices
+	};
+}
+function isAuthorizedOwnerEmail(email) {
+	return Boolean(email && email.trim().toLowerCase() === AUTHORIZED_CREATOR_EMAIL);
+}
+/**
+* Pure fail-closed eligibility guard.
+* Guarantees AdMob is NEVER initialized, requested, or displayed for:
+* - Non-Android platforms (web browsers)
+* - Unhydrated auth sessions (!authReady)
+* - Master account (Del Águila 2997) by role OR authorized email
+* - Private admin route (/creator)
+* - Welcome, auth, verification, completion, terms, or account-deletion screens
+*/
+function evaluateAdEligibility(ctx) {
+	if (!isNativeAndroid()) return false;
+	if (!ctx.authReady) return false;
+	if (ctx.routePath.startsWith("/creator")) return false;
+	if (ctx.isAdmin) return false;
+	if (isAuthorizedOwnerEmail(ctx.firebaseEmail)) return false;
+	if (ctx.flow !== "app") return false;
+	if (ctx.pendingAccountDeletion || ctx.needsEmailVerification || ctx.needsProfileCompletion || ctx.needsTermsAcceptance) return false;
+	return ctx.activeTab === "live" || ctx.activeTab === "turnos" || ctx.activeTab === "profile";
+}
+var runtimeConfig = resolveRuntimeConfig();
+var listeners = /* @__PURE__ */ new Set();
+var activeSuppressors = /* @__PURE__ */ new Set();
+var nativeListeners = [];
+var state = {
+	mode: runtimeConfig.mode,
+	eligible: false,
+	bannerVisible: false,
+	bannerHeightPx: 0,
+	privacyOptionsRequired: false,
+	lastError: null
+};
+var currentEpoch = 0;
+var sdkInitialized = false;
+var consentChecked = false;
+var consentInfo = null;
+var bannerCreated = false;
+var bannerHidden = false;
+var lastEligibility = false;
+var operationQueue = Promise.resolve();
+function emitState(patch) {
+	state = {
+		...state,
+		...patch
+	};
+	for (const listener of listeners) listener(state);
+}
+function enqueue(task) {
+	const next = operationQueue.then(task, task).catch(() => {});
+	operationQueue = next;
+	return next;
+}
+async function attachBannerListeners() {
+	if (nativeListeners.length > 0 || !isNativeAndroid()) return;
+	try {
+		nativeListeners = await Promise.all([
+			AdMob.addListener(BannerAdPluginEvents.SizeChanged, (size) => {
+				if (!lastEligibility || activeSuppressors.size > 0) return;
+				const height = Math.max(0, Math.round(size?.height ?? 0));
+				emitState({
+					bannerHeightPx: height,
+					bannerVisible: height > 0
+				});
+			}),
+			AdMob.addListener(BannerAdPluginEvents.Loaded, () => {
+				if (!lastEligibility || activeSuppressors.size > 0) {
+					enqueue(async () => {
+						if (!lastEligibility) await removeBannerInternal();
+						else if (activeSuppressors.size > 0) await hideBannerInternal();
+					});
+					return;
+				}
+				emitState({
+					bannerVisible: true,
+					bannerHeightPx: state.bannerHeightPx > 0 ? state.bannerHeightPx : 60,
+					lastError: null
+				});
+			}),
+			AdMob.addListener(BannerAdPluginEvents.FailedToLoad, (err) => {
+				emitState({
+					bannerVisible: false,
+					bannerHeightPx: 0,
+					lastError: err?.message || "Banner failed to load"
+				});
+			})
+		]);
+	} catch (err) {
+		emitState({ lastError: err instanceof Error ? err.message : "Unable to attach AdMob listeners" });
+	}
+}
+async function detachBannerListeners() {
+	const toRemove = nativeListeners;
+	nativeListeners = [];
+	for (const handle of toRemove) try {
+		await handle.remove();
+	} catch {}
+}
+async function removeBannerInternal() {
+	if (bannerCreated) {
+		try {
+			await AdMob.removeBanner();
+		} catch {}
+		bannerCreated = false;
+		bannerHidden = false;
+	}
+	if (state.bannerVisible || state.bannerHeightPx !== 0) emitState({
+		bannerVisible: false,
+		bannerHeightPx: 0
+	});
+}
+async function hideBannerInternal() {
+	if (bannerCreated && !bannerHidden) try {
+		await AdMob.hideBanner();
+		bannerHidden = true;
+	} catch {
+		await removeBannerInternal();
+		return;
+	}
+	if (state.bannerVisible || state.bannerHeightPx !== 0) emitState({
+		bannerVisible: false,
+		bannerHeightPx: 0
+	});
+}
+async function ensureConsentAndSdk(epoch) {
+	if (!isNativeAndroid() || runtimeConfig.mode === "disabled" || !runtimeConfig.bannerUnitId) return false;
+	if (epoch !== currentEpoch || !lastEligibility) return false;
+	if (!consentChecked) try {
+		let info = await AdMob.requestConsentInfo({
+			tagForUnderAgeOfConsent: true,
+			...runtimeConfig.mode === "test" && runtimeConfig.testingDevices.length > 0 ? { testDeviceIdentifiers: runtimeConfig.testingDevices } : {}
+		});
+		if (epoch !== currentEpoch || !lastEligibility) return false;
+		if (info.isConsentFormAvailable && info.status === AdmobConsentStatus.REQUIRED) info = await AdMob.showConsentForm();
+		if (epoch !== currentEpoch || !lastEligibility) return false;
+		consentInfo = info;
+		consentChecked = true;
+		emitState({ privacyOptionsRequired: info.privacyOptionsRequirementStatus === "REQUIRED" });
+	} catch (err) {
+		consentChecked = true;
+		emitState({ lastError: err instanceof Error ? err.message : "Consent info check failed" });
+		return false;
+	}
+	if (!consentInfo?.canRequestAds) return false;
+	if (!sdkInitialized) try {
+		await AdMob.initialize({
+			initializeForTesting: runtimeConfig.mode === "test",
+			testingDevices: runtimeConfig.testingDevices.length > 0 ? runtimeConfig.testingDevices : void 0,
+			maxAdContentRating: MaxAdContentRating.General,
+			tagForChildDirectedTreatment: false,
+			tagForUnderAgeOfConsent: true
+		});
+		sdkInitialized = true;
+		await attachBannerListeners();
+	} catch (err) {
+		emitState({ lastError: err instanceof Error ? err.message : "AdMob SDK initialization failed" });
+		return false;
+	}
+	return epoch === currentEpoch && lastEligibility;
+}
+async function showOrResumeBannerInternal(epoch) {
+	if (epoch !== currentEpoch || !lastEligibility || activeSuppressors.size > 0) return;
+	if (!await ensureConsentAndSdk(epoch) || !runtimeConfig.bannerUnitId || epoch !== currentEpoch || !lastEligibility) return;
+	if (activeSuppressors.size > 0) return;
+	if (bannerCreated) {
+		if (bannerHidden) try {
+			await AdMob.resumeBanner();
+			bannerHidden = false;
+			emitState({
+				bannerVisible: true,
+				bannerHeightPx: state.bannerHeightPx > 0 ? state.bannerHeightPx : 60,
+				lastError: null
+			});
+		} catch {
+			bannerCreated = false;
+			bannerHidden = false;
+		}
+		if (bannerCreated) return;
+	}
+	const requestNonPersonalized = consentInfo?.status !== AdmobConsentStatus.OBTAINED;
+	try {
+		await AdMob.showBanner({
+			adId: runtimeConfig.bannerUnitId,
+			adSize: BannerAdSize.ADAPTIVE_BANNER,
+			position: BannerAdPosition.BOTTOM_CENTER,
+			margin: BANNER_BOTTOM_MARGIN_PX,
+			isTesting: runtimeConfig.mode === "test",
+			npa: requestNonPersonalized
+		});
+		if (epoch !== currentEpoch || !lastEligibility) {
+			await AdMob.removeBanner().catch(() => {});
+			bannerCreated = false;
+			bannerHidden = false;
+			emitState({
+				bannerVisible: false,
+				bannerHeightPx: 0
+			});
+			return;
+		}
+		bannerCreated = true;
+		bannerHidden = false;
+		if (activeSuppressors.size > 0) await hideBannerInternal();
+	} catch (err) {
+		bannerCreated = false;
+		bannerHidden = false;
+		emitState({
+			bannerVisible: false,
+			bannerHeightPx: 0,
+			lastError: err instanceof Error ? err.message : "Unable to show banner"
+		});
+	}
+}
+function getAdMobState() {
+	return state;
+}
+function subscribeAdMobState(listener) {
+	listeners.add(listener);
+	listener(state);
+	return () => {
+		listeners.delete(listener);
+	};
+}
+/**
+* Synchronizes native AdMob state with the current React auth/navigation state.
+* Immediately destroys any active banner when eligibility turns false (e.g. master account sign-in or /creator).
+*/
+function syncAdMobSession(ctx) {
+	const nextEligible = runtimeConfig.mode !== "disabled" && Boolean(runtimeConfig.bannerUnitId) && evaluateAdEligibility(ctx);
+	const epoch = ++currentEpoch;
+	lastEligibility = nextEligible;
+	emitState({ eligible: nextEligible });
+	if (!nextEligible) {
+		enqueue(async () => {
+			await removeBannerInternal();
+			await detachBannerListeners();
+		});
+		return;
+	}
+	if (activeSuppressors.size > 0) {
+		enqueue(async () => {
+			await hideBannerInternal();
+		});
+		return;
+	}
+	enqueue(async () => {
+		await showOrResumeBannerInternal(epoch);
+	});
+}
+function setAdBannerSuppressed(reason, suppressed) {
+	const hadSuppression = activeSuppressors.size > 0;
+	if (suppressed) activeSuppressors.add(reason);
+	else activeSuppressors.delete(reason);
+	const hasSuppression = activeSuppressors.size > 0;
+	if (hadSuppression === hasSuppression) return;
+	const epoch = currentEpoch;
+	if (hasSuppression) enqueue(async () => {
+		await hideBannerInternal();
+	});
+	else if (lastEligibility) enqueue(async () => {
+		await showOrResumeBannerInternal(epoch);
+	});
+}
+/**
+* React hook that hides any native AdMob banner while a modal/overlay is mounted.
+*/
+function useSuppressAdBanner(reason, active) {
+	(0, import_react.useEffect)(() => {
+		if (!active) return;
+		setAdBannerSuppressed(reason, true);
+		return () => {
+			setAdBannerSuppressed(reason, false);
+		};
+	}, [reason, active]);
+}
+/**
+* Opens Google UMP Privacy Options form so users can update ad consent at any time.
+* Safe no-op on web or when the master account / /creator is active.
+*/
+async function openAdPrivacyOptionsForm() {
+	if (!isNativeAndroid() || !lastEligibility || !consentChecked) return {
+		ok: false,
+		error: "Ad privacy options are unavailable in this session."
+	};
+	try {
+		await AdMob.showPrivacyOptionsForm();
+		const updated = await AdMob.requestConsentInfo({ tagForUnderAgeOfConsent: true });
+		consentInfo = updated;
+		emitState({ privacyOptionsRequired: updated.privacyOptionsRequirementStatus === "REQUIRED" });
+		if (!updated.canRequestAds) await enqueue(removeBannerInternal);
+		else if (lastEligibility && activeSuppressors.size === 0) {
+			const epoch = currentEpoch;
+			await enqueue(() => showOrResumeBannerInternal(epoch));
+		}
+		return { ok: true };
+	} catch (err) {
+		return {
+			ok: false,
+			error: err instanceof Error ? err.message : "Unable to open privacy options."
+		};
+	}
+}
+/**
+* Re-applies banner visibility when Android app returns to foreground.
+*/
+function handleAdMobAppResume() {
+	if (!isNativeAndroid() || !lastEligibility || activeSuppressors.size > 0) return;
+	const epoch = currentEpoch;
+	enqueue(async () => {
+		await showOrResumeBannerInternal(epoch);
+	});
+}
 var P2P_UNAVAILABLE_BLOCK_MESSAGE = "No se pudo reproducir este video. Estamos intentando solucionar el problema.";
 var P2P_FAILURE_DIAGNOSTICS = {
 	no_seeders: "Falta una fuente P2P: no hay emisores (seed) disponibles con el video en la sala.",
 	no_peers: "No hay espectadores o pares disponibles en la sala P2P.",
 	ws_disconnected: "WebSocket de señalización P2P desconectado o sin respuesta.",
-	ice_failed: "Negociación ICE WebRTC fallida: no hay ruta directa STUN/host disponible.",
+	ice_failed: "Negociación ICE WebRTC fallida (estado failed): no hay ruta directa STUN/host disponible.",
+	ice_timeout_checking: "Negociación ICE WebRTC agotó el tiempo de espera durante checking sin alcanzar conexión directa.",
 	datachannel_closed: "RTCDataChannel cerrado o interrumpido durante la verificación o descarga.",
 	invalid_manifest: "Manifiesto P2P inválido, incompleto o credenciales de sala ausentes.",
 	missing_or_corrupt_chunks: "Fragmentos P2P inexistentes, incompletos o corruptos (SHA-256 inválido).",
@@ -66382,8 +67752,8 @@ var P2pConnectionError = class extends Error {
 };
 var DEFAULT_P2P_RESOURCE_LIMITS = {
 	maxPeerConnections: 6,
-	maxConcurrentChunkRequests: 4,
-	maxConcurrentRequestsPerPeer: 2,
+	maxConcurrentChunkRequests: 6,
+	maxConcurrentRequestsPerPeer: 3,
 	maxCacheBytes: 50331648,
 	maxUploadBytesPerSecond: 4194304,
 	maxDownloadBytesPerSecond: 8388608,
@@ -66474,10 +67844,16 @@ function isValidP2pManifest(m) {
 	for (const h of obj.chunkHashes) if (!normalizeHexSha256(h)) return false;
 	return true;
 }
-function containsRelayIceCandidate(candidateLine) {
+function extractIceCandidateType(candidateLine) {
 	const line = String(candidateLine || "").toLowerCase();
-	if (!line) return false;
-	return /\btyp\s+relay\b/i.test(line);
+	const match = /\btyp\s+(host|srflx|prflx|relay)\b/i.exec(line);
+	if (!match) return "unknown";
+	const kind = match[1].toLowerCase();
+	if (kind === "host" || kind === "srflx" || kind === "prflx" || kind === "relay") return kind;
+	return "unknown";
+}
+function containsRelayIceCandidate(candidateLine) {
+	return extractIceCandidateType(candidateLine) === "relay";
 }
 function sanitizeStunOnlyIceServers(rawServers) {
 	if (!Array.isArray(rawServers)) return [];
@@ -66485,113 +67861,3361 @@ function sanitizeStunOnlyIceServers(rawServers) {
 	for (const entry of rawServers) {
 		if (!entry || typeof entry !== "object") continue;
 		const rawUrls = entry.urls;
-		const stunOnly = (Array.isArray(rawUrls) ? rawUrls : [rawUrls]).map((u) => String(u || "").trim()).filter((u) => /^stuns?:/i.test(u) && !/^turns?:/i.test(u));
+		const list = Array.isArray(rawUrls) ? rawUrls : [rawUrls];
+		const seen = /* @__PURE__ */ new Set();
+		const stunOnly = [];
+		for (const raw of list) {
+			const u = String(raw || "").trim();
+			if (!u || !/^stuns?:/i.test(u) || /^turns?:/i.test(u)) continue;
+			const key = u.toLowerCase();
+			if (seen.has(key)) continue;
+			seen.add(key);
+			stunOnly.push(u);
+		}
 		if (stunOnly.length > 0) result.push({ urls: stunOnly.length === 1 ? stunOnly[0] : stunOnly });
 	}
 	return result;
 }
-// src/lib/p2p/deviceConstraints.ts
-function evaluateP2pConstraints(params) {
-	const { prefs, runtime, uploadedBytesThisHour } = params;
-	if (!runtime.webrtcSupported) return {
-		canReceiveP2p: false,
-		canSeedP2p: false,
-		reason: "webrtc_unsupported"
+var TOTAL_DAILY_SEGMENTS = 1437;
+// src/components/broadcast/LiveBroadcastView.tsx
+function formatMMSS(totalSeconds) {
+	const s = Math.max(0, Math.ceil(totalSeconds));
+	const m = Math.floor(s / 60);
+	const rem = s % 60;
+	return `${String(m).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+}
+function LiveBroadcastView({ onOpenPublicProfile, onNavigateToTurnos }) {
+	const { t } = useLanguage();
+	const { authReady, firebaseUser, isAdmin } = useAuth();
+	const [privacyOptionsRequired, setPrivacyOptionsRequired] = (0, import_react.useState)(() => getAdMobState().privacyOptionsRequired);
+	(0, import_react.useEffect)(() => {
+		return subscribeAdMobState((next) => {
+			setPrivacyOptionsRequired(next.privacyOptionsRequired);
+		});
+	}, []);
+	if (!authReady) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		"data-tour": "live-stage",
+		className: "w-full min-h-[calc(100dvh-128px)] flex items-center justify-center px-4 py-12",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "flex flex-col items-center gap-3 text-center",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "w-8 h-8 rounded-full border-2 border-zinc-800 border-t-red-500 animate-spin" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "text-xs font-mono text-zinc-400",
+				children: t.broadcast.syncingSignal
+			})]
+		})
+	});
+	if (!firebaseUser || !isAdmin) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		"data-tour": "live-stage",
+		className: "w-full min-h-[calc(100dvh-128px)] flex items-center justify-center px-4 py-10 pb-24 lg:pb-12",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+			"aria-label": t.broadcast.ownerOnlyAria,
+			className: "relative w-full max-w-lg rounded-3xl border border-zinc-800 bg-zinc-950/90 p-7 sm:p-10 text-center space-y-6 overflow-hidden shadow-2xl",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					"aria-hidden": "true",
+					className: "pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-72 h-72 rounded-full bg-red-600/15 blur-3xl"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "relative flex flex-col items-center gap-4",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+							src: TELLTV_LOGO_SRC,
+							alt: "Tell TV",
+							className: "h-9 w-auto object-contain opacity-95"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "w-16 h-16 rounded-2xl bg-red-600/15 border border-red-500/35 flex items-center justify-center text-red-400 shadow-inner",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Tv, { className: "w-8 h-8" })
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-[11px] font-mono font-semibold tracking-[0.2em] uppercase text-red-400",
+							children: t.broadcast.ownerOnlyBadge
+						})
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "relative space-y-2.5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+						className: "text-2xl sm:text-3xl font-display font-bold text-white leading-tight",
+						children: t.broadcast.ownerOnlyTitle
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-sm sm:text-base text-zinc-300 leading-relaxed max-w-md mx-auto",
+						children: t.broadcast.ownerOnlySubtitle
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "relative pt-2 flex flex-col sm:flex-row items-center justify-center gap-3",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+						href: "https://www.tiktok.com/@telltv6?_r=1&_t=ZS-9CaPOSVO2ic",
+						target: "_blank",
+						rel: "noopener noreferrer",
+						className: "w-full sm:w-auto min-h-[46px] px-6 rounded-xl bg-red-600 hover:bg-red-500 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors shadow-lg shadow-red-950/40",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExternalLink, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.broadcast.goToTikTokLive })]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: onNavigateToTurnos,
+						className: "w-full sm:w-auto min-h-[46px] px-6 rounded-xl border border-zinc-700 bg-zinc-900/90 hover:bg-zinc-800 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CalendarClock, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.broadcast.viewAvailableSlots })]
+					})]
+				}),
+				privacyOptionsRequired && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "relative pt-1",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => void openAdPrivacyOptionsForm(),
+						className: "text-xs text-zinc-400 hover:text-zinc-200 underline underline-offset-4 transition-colors",
+						children: t.settings.adPrivacyOptionsBtn
+					})
+				})
+			]
+		})
+	});
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OwnerPrivateBroadcastView, {
+		onOpenPublicProfile,
+		onNavigateToTurnos
+	});
+}
+function OwnerPrivateBroadcastView({ onOpenPublicProfile, onNavigateToTurnos }) {
+	const { t } = useLanguage();
+	const { firebaseUser, isAdmin } = useAuth();
+	const [liveData, setLiveData] = (0, import_react.useState)(null);
+	const [clockOffsetMs, setClockOffsetMs] = (0, import_react.useState)(0);
+	const [nowMs, setNowMs] = (0, import_react.useState)(() => Date.now());
+	const [fetchError, setFetchError] = (0, import_react.useState)(null);
+	const playerContainerRef = (0, import_react.useRef)(null);
+	const videoRef = (0, import_react.useRef)(null);
+	const [muted, setMuted] = (0, import_react.useState)(true);
+	const [videoBuffering, setVideoBuffering] = (0, import_react.useState)(false);
+	const [videoError, setVideoError] = (0, import_react.useState)(null);
+	const [videoEndedEarly, setVideoEndedEarly] = (0, import_react.useState)(false);
+	const [retryNonce, setRetryNonce] = (0, import_react.useState)(0);
+	const [retryingSignal, setRetryingSignal] = (0, import_react.useState)(false);
+	const [isFullscreen, setIsFullscreen] = (0, import_react.useState)(false);
+	const [failedAvatarUrl, setFailedAvatarUrl] = (0, import_react.useState)(null);
+	const lastSegmentKeyRef = (0, import_react.useRef)("");
+	const activeVideoIdRef = (0, import_react.useRef)("");
+	const initialSeekVideoIdRef = (0, import_react.useRef)("");
+	const lastSyncSeekAtRef = (0, import_react.useRef)(0);
+	const lastAutoResumeAtRef = (0, import_react.useRef)(0);
+	const currentOffsetRef = (0, import_react.useRef)(0);
+	const directRetryCountRef = (0, import_react.useRef)(0);
+	const retryTimerRef = (0, import_react.useRef)(null);
+	const [p2pStage, setP2pStage] = (0, import_react.useState)("idle");
+	const syncWithServer = (0, import_react.useCallback)(async () => {
+		try {
+			const t0 = Date.now();
+			const data = await apiRequest("/api/schedule/now", { requireAuth: Boolean(firebaseUser) });
+			const t1 = Date.now();
+			const roundTripHalf = (t1 - t0) / 2;
+			setClockOffsetMs(data.clock.serverTimeMs - (t1 - roundTripHalf));
+			setLiveData(data);
+			setFetchError(null);
+		} catch (err) {
+			setFetchError(err instanceof Error ? err.message : t.broadcast.syncErrorFallback);
+		}
+	}, [firebaseUser, t.broadcast.syncErrorFallback]);
+	(0, import_react.useEffect)(() => {
+		syncWithServer();
+		const interval = window.setInterval(() => {
+			syncWithServer();
+		}, 3e4);
+		const onOnline = () => void syncWithServer();
+		window.addEventListener("online", onOnline);
+		return () => {
+			window.clearInterval(interval);
+			window.removeEventListener("online", onOnline);
+		};
+	}, [syncWithServer]);
+	(0, import_react.useEffect)(() => {
+		const tick = window.setInterval(() => {
+			setNowMs(Date.now() + clockOffsetMs);
+		}, 250);
+		return () => window.clearInterval(tick);
+	}, [clockOffsetMs]);
+	const liveClock = liveData?.clock || null;
+	const isTransition = liveClock?.phase === "transition";
+	const remainingSeconds = (0, import_react.useMemo)(() => {
+		if (!liveClock) return 0;
+		if (liveClock.phase === "transition") {
+			const elapsedSinceFetch = (nowMs - liveClock.serverTimeMs) / 1e3;
+			return Math.max(0, liveClock.transitionRemainingSeconds - elapsedSinceFetch);
+		}
+		if (!liveClock.currentSlot) return 0;
+		return Math.max(0, (liveClock.currentSlot.endEpochMs - nowMs) / 1e3);
+	}, [liveClock, nowMs]);
+	const currentOffsetSeconds = (0, import_react.useMemo)(() => {
+		if (!liveClock || !liveClock.currentSlot) return 0;
+		return Math.max(0, (nowMs - liveClock.currentSlot.startEpochMs) / 1e3);
+	}, [liveClock, nowMs]);
+	const activeVideo = liveData?.currentVideo || null;
+	const activeVideoId = activeVideo?.videoId || "";
+	activeVideoIdRef.current = activeVideoId;
+	const activeVideoDuration = activeVideo?.durationSeconds || 0;
+	const activePlaybackUrl = activeVideo?.playbackUrl || "";
+	const activePlaybackUrlRef = (0, import_react.useRef)(activePlaybackUrl);
+	activePlaybackUrlRef.current = activePlaybackUrl;
+	const lastBoundarySyncKeyRef = (0, import_react.useRef)("");
+	const boundarySyncTimerRef = (0, import_react.useRef)(null);
+	const activeSegmentKey = liveClock ? `${liveClock.cycleId}_${liveClock.currentSegmentNumber}_${activeVideoId || "none"}` : "";
+	(0, import_react.useEffect)(() => {
+		return () => {
+			if (boundarySyncTimerRef.current !== null) {
+				window.clearTimeout(boundarySyncTimerRef.current);
+				boundarySyncTimerRef.current = null;
+			}
+		};
+	}, []);
+	(0, import_react.useEffect)(() => {
+		if (!liveClock || remainingSeconds > .15) return;
+		if (lastBoundarySyncKeyRef.current === activeSegmentKey) return;
+		lastBoundarySyncKeyRef.current = activeSegmentKey;
+		const jitterMs = 150 + Math.floor(Math.random() * 650);
+		if (boundarySyncTimerRef.current !== null) window.clearTimeout(boundarySyncTimerRef.current);
+		boundarySyncTimerRef.current = window.setTimeout(() => {
+			boundarySyncTimerRef.current = null;
+			syncWithServer();
+		}, jitterMs);
+	}, [
+		activeSegmentKey,
+		liveClock,
+		remainingSeconds,
+		syncWithServer
+	]);
+	currentOffsetRef.current = currentOffsetSeconds;
+	(0, import_react.useEffect)(() => {
+		const el = videoRef.current;
+		if (!el || !activeVideoId || videoEndedEarly || isTransition) {
+			setP2pStage("idle");
+			setVideoBuffering(false);
+			return;
+		}
+		if (!activePlaybackUrl) {
+			setP2pStage("idle");
+			setVideoBuffering(false);
+			setVideoError(P2P_UNAVAILABLE_BLOCK_MESSAGE);
+			return;
+		}
+		const directUrl = resolveApiUrl(activePlaybackUrl);
+		setVideoError(null);
+		setP2pStage("ready");
+		setVideoBuffering(true);
+		el.src = directUrl;
+		el.load();
+		el.play().catch(() => {});
+		return () => {
+			if (retryTimerRef.current !== null) {
+				window.clearTimeout(retryTimerRef.current);
+				retryTimerRef.current = null;
+			}
+			try {
+				el.pause();
+			} catch {}
+			try {
+				el.removeAttribute("src");
+				el.load();
+			} catch {}
+		};
+	}, [
+		activePlaybackUrl,
+		activeSegmentKey,
+		activeVideoId,
+		isTransition,
+		retryNonce,
+		videoEndedEarly
+	]);
+	(0, import_react.useEffect)(() => {
+		return () => {
+			if (retryTimerRef.current !== null) {
+				window.clearTimeout(retryTimerRef.current);
+				retryTimerRef.current = null;
+			}
+		};
+	}, []);
+	(0, import_react.useEffect)(() => {
+		if (activeSegmentKey !== lastSegmentKeyRef.current) {
+			lastSegmentKeyRef.current = activeSegmentKey;
+			initialSeekVideoIdRef.current = "";
+			lastSyncSeekAtRef.current = 0;
+			lastAutoResumeAtRef.current = 0;
+			directRetryCountRef.current = 0;
+			if (retryTimerRef.current !== null) {
+				window.clearTimeout(retryTimerRef.current);
+				retryTimerRef.current = null;
+			}
+			setRetryNonce(0);
+			setRetryingSignal(false);
+			setVideoEndedEarly(false);
+			setVideoError(null);
+			setP2pStage(activePlaybackUrl ? "ready" : "idle");
+			setVideoBuffering(Boolean(activePlaybackUrl));
+		}
+	}, [activePlaybackUrl, activeSegmentKey]);
+	const triggerSignalRetry = (0, import_react.useCallback)(async (isManual) => {
+		if (retryTimerRef.current !== null) {
+			window.clearTimeout(retryTimerRef.current);
+			retryTimerRef.current = null;
+		}
+		if (isManual) directRetryCountRef.current = 0;
+		initialSeekVideoIdRef.current = "";
+		setVideoError(null);
+		setVideoBuffering(true);
+		setRetryingSignal(true);
+		try {
+			await syncWithServer();
+		} finally {
+			setRetryNonce((n) => n + 1);
+			setRetryingSignal(false);
+		}
+	}, [syncWithServer]);
+	(0, import_react.useEffect)(() => {
+		const el = videoRef.current;
+		if (!el || !activeVideoId || activeVideoDuration <= 0) return;
+		if (currentOffsetSeconds >= activeVideoDuration) {
+			setVideoEndedEarly(true);
+			el.pause();
+			return;
+		}
+		if (initialSeekVideoIdRef.current !== activeVideoId || el.seeking || el.readyState < 2) return;
+		const now = Date.now();
+		if (now - lastSyncSeekAtRef.current < 1e4) return;
+		if (Math.abs(el.currentTime - currentOffsetSeconds) > 6 && Number.isFinite(currentOffsetSeconds)) {
+			lastSyncSeekAtRef.current = now;
+			try {
+				el.currentTime = Math.max(0, Math.min(activeVideoDuration - .2, currentOffsetSeconds));
+			} catch {}
+		}
+	}, [
+		activeVideoId,
+		activeVideoDuration,
+		currentOffsetSeconds
+	]);
+	(0, import_react.useEffect)(() => {
+		const onFsChange = () => {
+			setIsFullscreen(Boolean(document.fullscreenElement));
+		};
+		document.addEventListener("fullscreenchange", onFsChange);
+		return () => document.removeEventListener("fullscreenchange", onFsChange);
+	}, []);
+	const toggleFullscreen = async () => {
+		const target = playerContainerRef.current;
+		if (!target) return;
+		try {
+			if (!document.fullscreenElement) await target.requestFullscreen();
+			else await document.exitFullscreen();
+		} catch {}
 	};
-	if (runtime.saveData) return {
-		canReceiveP2p: true,
-		canSeedP2p: false,
-		reason: "save_data_enabled"
-	};
-	if (prefs.pauseOnLowBattery && runtime.batteryLevel !== null && runtime.batteryLevel <= .15 && runtime.batteryCharging === false) return {
-		canReceiveP2p: true,
-		canSeedP2p: false,
-		reason: "low_battery"
-	};
-	if (uploadedBytesThisHour >= prefs.maxSharedMbPerHour * 1024 * 1024) return {
-		canReceiveP2p: true,
-		canSeedP2p: false,
-		reason: "upload_quota_reached"
-	};
+	const currentResv = liveData?.currentReservation || null;
+	const displayAvatarUrl = currentResv?.photoUrl || activeVideo?.photoUrl || "";
+	const displayUsername = currentResv?.username || activeVideo?.username || "";
+	const displayOwnerId = currentResv?.ownerId || activeVideo?.ownerId || "";
+	const displayVideoTitle = activeVideo?.title || currentResv?.videoTitle || "";
+	const activeBlockMessage = videoError;
+	const showBlackFiller = !isTransition && (!activeVideo || videoEndedEarly || Boolean(activeBlockMessage));
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "w-full max-w-6xl mx-auto lg:px-6 lg:py-4 grid grid-cols-1 lg:grid-cols-12 gap-0 lg:gap-6 items-start",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			className: "lg:col-span-5 xl:col-span-5 flex flex-col items-center w-full",
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				ref: playerContainerRef,
+				"data-tour": "live-stage",
+				className: "relative w-full max-w-[430px] h-[calc(100dvh-64px)] lg:h-[calc(100dvh-104px)] lg:max-h-[820px] bg-black lg:rounded-3xl overflow-hidden border-0 lg:border lg:border-zinc-800 flex items-center justify-center",
+				children: [
+					activeVideo && !videoEndedEarly && !isTransition && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("video", {
+						ref: videoRef,
+						preload: "auto",
+						autoPlay: true,
+						playsInline: true,
+						muted,
+						controlsList: "nodownload noplaybackrate",
+						disablePictureInPicture: true,
+						disableRemotePlayback: true,
+						onContextMenu: (e) => e.preventDefault(),
+						className: `w-full h-full object-contain bg-black select-none ${activeBlockMessage ? "opacity-0 pointer-events-none" : ""}`,
+						onLoadedMetadata: () => {
+							const el = videoRef.current;
+							if (!el) return;
+							const targetOffset = currentOffsetRef.current;
+							if (targetOffset >= activeVideo.durationSeconds) {
+								setVideoEndedEarly(true);
+								setVideoBuffering(false);
+								return;
+							}
+							if (el.readyState >= 3) setVideoBuffering(false);
+							if (initialSeekVideoIdRef.current !== activeVideo.videoId) {
+								initialSeekVideoIdRef.current = activeVideo.videoId;
+								lastSyncSeekAtRef.current = Date.now();
+								if (targetOffset > 1.5 && Number.isFinite(targetOffset) && Math.abs(el.currentTime - targetOffset) > 2.5) try {
+									el.currentTime = Math.max(0, Math.min(activeVideo.durationSeconds - .2, targetOffset));
+								} catch {}
+								el.play().catch(() => {});
+							}
+						},
+						onWaiting: () => {
+							const el = videoRef.current;
+							if (!el || el.ended || videoEndedEarly || isTransition || activeBlockMessage) return;
+							setVideoBuffering(true);
+						},
+						onPlaying: () => {
+							directRetryCountRef.current = 0;
+							setP2pStage("ready");
+							setVideoBuffering(false);
+							setVideoError(null);
+						},
+						onCanPlay: () => {
+							setP2pStage("ready");
+							setVideoBuffering(false);
+							const el = videoRef.current;
+							if (!el || currentOffsetRef.current >= activeVideo.durationSeconds) return;
+							if (el.paused && !videoEndedEarly && !isTransition && !activeBlockMessage) el.play().catch(() => {});
+						},
+						onCanPlayThrough: () => {
+							directRetryCountRef.current = 0;
+							setP2pStage("ready");
+							setVideoBuffering(false);
+						},
+						onPause: () => {
+							const el = videoRef.current;
+							if (!el || el.ended || videoEndedEarly || isTransition || p2pStage !== "ready" || activeBlockMessage) return;
+							if (currentOffsetRef.current >= activeVideo.durationSeconds) return;
+							const now = Date.now();
+							if (now - lastAutoResumeAtRef.current < 1500) return;
+							lastAutoResumeAtRef.current = now;
+							if (el.readyState >= 2) el.play().catch(() => {});
+						},
+						onEnded: () => {
+							setVideoBuffering(false);
+							setVideoEndedEarly(true);
+						},
+						onError: (e) => {
+							const el = e.currentTarget;
+							if (activePlaybackUrlRef.current && directRetryCountRef.current < 1) {
+								directRetryCountRef.current += 1;
+								const base = resolveApiUrl(activePlaybackUrlRef.current);
+								const retryUrl = `${base}${base.includes("?") ? "&" : "?"}r=${directRetryCountRef.current}`;
+								try {
+									setVideoBuffering(true);
+									el.src = retryUrl;
+									el.load();
+									el.play().catch(() => {});
+									return;
+								} catch {}
+							}
+							console.error("[TELLTV-PLAYBACK-DIRECT]", {
+								videoId: activeVideo?.videoId,
+								mimeType: activeVideo?.mimeType,
+								mediaErrorCode: el.error?.code,
+								mediaErrorMessage: el.error?.message,
+								readyState: el.readyState,
+								networkState: el.networkState
+							});
+							setVideoBuffering(false);
+							setVideoError("No se pudo reproducir este video. Estamos intentando solucionar el problema.");
+						}
+					}, `${activeVideo.videoId}_${retryNonce}`),
+					(isTransition || showBlackFiller) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "absolute inset-0 bg-black flex flex-col items-center justify-center p-5 sm:p-8 text-center overflow-y-auto",
+						children: isTransition ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "w-full max-w-sm flex flex-col items-center justify-center gap-6 py-8 px-4 text-center",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+								src: "/assets/aistudio/file_00000000df38821293e0bc26c516de92_7e169ac4_7e169ac4.png",
+								alt: "Tell TV",
+								draggable: false,
+								className: "w-60 sm:w-72 h-auto object-contain select-none mix-blend-screen bg-transparent"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "space-y-2",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+										className: "text-lg sm:text-xl font-display font-bold text-white leading-snug",
+										children: t.broadcast.dailyCloseTitle
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-xs text-zinc-400",
+										children: t.broadcast.dailyCloseDesc
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-3xl sm:text-4xl font-mono font-bold text-red-400 tabular-nums pt-2",
+										children: formatMMSS(remainingSeconds)
+									})
+								]
+							})]
+						}) : activeBlockMessage ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "space-y-3.5 max-w-xs px-2",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "w-8 h-8 text-amber-400 mx-auto" }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-sm text-zinc-100 leading-relaxed font-medium",
+									children: activeBlockMessage
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									disabled: retryingSignal,
+									onClick: () => void triggerSignalRetry(true),
+									className: "min-h-[44px] px-5 rounded-xl bg-red-600 hover:bg-red-500 disabled:opacity-60 text-white text-xs font-semibold inline-flex items-center justify-center gap-2",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, { className: `w-4 h-4 ${retryingSignal ? "animate-spin" : ""}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.common.retry })]
+								})
+							]
+						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "space-y-2.5 max-w-xs w-full pt-10 pb-16",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-xs font-mono text-zinc-500",
+									children: activeVideo ? t.broadcast.contentCompletedWaiting : t.broadcast.availableBroadcastSlot
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-base font-display font-semibold text-white",
+									children: liveClock ? `${t.broadcast.slotLabel} #${String(liveClock.currentSegmentNumber).padStart(3, "0")} / 1437` : t.broadcast.syncingSignal
+								}),
+								[TRANSLATIONS.en.broadcast, TRANSLATIONS.es.broadcast].map((langDict, blockIdx) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "rounded-2xl border border-zinc-800/90 bg-zinc-950/90 p-3 text-left space-y-1.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-[11px] font-mono font-semibold uppercase tracking-wider text-red-400",
+										children: langDict.emptySlotStepsTitle
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ol", {
+										className: "space-y-1 text-xs text-zinc-200 leading-snug",
+										children: [
+											langDict.emptySlotStep1,
+											langDict.emptySlotStep2,
+											langDict.emptySlotStep3,
+											langDict.emptySlotStep4
+										].map((stepText, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+											className: "flex items-start gap-2",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "w-4 h-4 rounded-full bg-red-600/20 border border-red-500/40 text-red-300 text-[10px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5",
+												children: idx + 1
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: stepText })]
+										}, idx))
+									})]
+								}, blockIdx))
+							]
+						})
+					}),
+					activeVideo && activePlaybackUrl && !videoEndedEarly && !isTransition && !activeBlockMessage && videoBuffering && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "absolute inset-0 bg-black/75 flex items-center justify-center pointer-events-none px-6 text-center",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex flex-col items-center gap-2.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "w-8 h-8 rounded-full border-2 border-zinc-700 border-t-red-500 animate-spin" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-xs font-semibold text-zinc-100",
+								children: t.broadcast.loadingStream
+							})]
+						})
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "absolute top-0 inset-x-0 bg-gradient-to-b from-black/60 via-black/25 to-transparent px-3.5 pt-3 pb-4 pt-safe flex flex-col gap-2 pointer-events-none z-20 [text-shadow:0_1px_3px_rgba(0,0,0,0.95)]",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-start justify-between gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "flex items-center gap-2 min-w-0 pointer-events-auto",
+								children: displayUsername ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => {
+										if (displayOwnerId) onOpenPublicProfile(displayOwnerId);
+									},
+									className: "flex items-center gap-2 min-h-[40px] text-left group min-w-0",
+									children: [displayAvatarUrl && failedAvatarUrl !== displayAvatarUrl ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+										src: displayAvatarUrl,
+										alt: displayUsername,
+										referrerPolicy: "no-referrer",
+										onError: () => setFailedAvatarUrl(displayAvatarUrl || null),
+										className: "w-9 h-9 rounded-full object-cover border border-white/40 shrink-0"
+									}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "w-9 h-9 rounded-full bg-black/35 border border-white/35 flex items-center justify-center text-xs font-bold text-white shrink-0",
+										children: displayUsername.slice(0, 2).toUpperCase()
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "min-w-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+											className: "text-sm font-semibold text-white truncate group-hover:underline",
+											children: ["@", displayUsername]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "text-[11px] text-white/85 truncate",
+											children: displayVideoTitle || `${t.broadcast.slotLabel} · ${t.common.minutes1Short}`
+										})]
+									})]
+								}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "min-h-[40px] flex flex-col justify-center",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+										className: "text-xs font-semibold text-white inline-flex items-center gap-1.5",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, { className: "w-3.5 h-3.5 text-red-400" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.broadcast.privateOwnerBadge })]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-[11px] text-white/85",
+										children: t.broadcast.globalSignalSubtitle
+									})]
+								})
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "flex items-center gap-1.5 shrink-0 pointer-events-auto",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "text-right shrink-0 pl-0.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-xs font-mono font-semibold text-white tabular-nums",
+										children: liveClock?.phase === "live" ? `${t.broadcast.slotLabel} #${String(liveClock.currentSegmentNumber).padStart(3, "0")}` : t.broadcast.closingLabel
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-sm font-mono font-bold text-red-400 tabular-nums",
+										children: formatMMSS(remainingSeconds)
+									})]
+								})
+							})]
+						})
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						"aria-hidden": "true",
+						className: "absolute bottom-16 right-3 z-10 pointer-events-none select-none",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+							src: TELLTV_LOGO_SRC,
+							alt: "",
+							draggable: false,
+							className: "h-5 sm:h-6 w-auto opacity-35 object-contain bg-transparent"
+						})
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-4 flex items-end justify-between gap-3 z-10",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "min-w-0 flex-1",
+							children: [isAdmin && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs text-zinc-300 truncate",
+								children: liveClock ? `${t.broadcast.slotLabel} ${liveClock.currentSegmentNumber}/1437 · ${liveClock.currentSlot?.startTimeGtLabel || "12:03:00"}` : t.broadcast.syncingSignal
+							}), activeVideo && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-sm font-semibold text-white truncate mt-0.5",
+								children: activeVideo.title
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-1.5 shrink-0",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								"aria-label": muted ? t.broadcast.unmuteAudio : t.broadcast.muteAudio,
+								onClick: () => setMuted((m) => !m),
+								className: "min-h-[44px] min-w-[44px] rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center backdrop-blur-sm",
+								children: muted ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VolumeX, { className: "w-4 h-4" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: "w-4 h-4" })
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								"data-tour": "live-fullscreen-btn",
+								"aria-label": isFullscreen ? t.broadcast.exitFullscreen : t.broadcast.enterFullscreen,
+								onClick: toggleFullscreen,
+								className: "min-h-[44px] min-w-[44px] rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center backdrop-blur-sm",
+								children: isFullscreen ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Minimize2, { className: "w-4 h-4" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Maximize2, { className: "w-4 h-4" })
+							})]
+						})]
+					})
+				]
+			})
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "lg:col-span-7 xl:col-span-7 px-4 py-5 lg:p-0 space-y-5 pb-24 lg:pb-8",
+			children: [
+				fetchError && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "rounded-xl border border-amber-500/40 bg-amber-950/30 p-3 text-xs text-amber-200 flex items-center justify-between gap-3",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: fetchError }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => void syncWithServer(),
+						className: "underline shrink-0",
+						children: t.common.retry
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+					className: "rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4 space-y-3",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center justify-between gap-3",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: "text-xs font-mono font-semibold text-red-400 inline-flex items-center gap-1.5 uppercase tracking-wider",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.broadcast.privateOwnerBadge })]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "text-xs font-mono text-zinc-400 tabular-nums",
+							children: liveClock ? `${t.broadcast.slotLabel} #${String(liveClock.currentSegmentNumber).padStart(3, "0")} / ${TOTAL_DAILY_SEGMENTS}` : t.broadcast.syncingSignal
+						})]
+					}), displayUsername || displayVideoTitle ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-3.5 pt-1",
+						children: [displayAvatarUrl && failedAvatarUrl !== displayAvatarUrl ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+							src: displayAvatarUrl,
+							alt: displayUsername || displayVideoTitle,
+							referrerPolicy: "no-referrer",
+							onError: () => setFailedAvatarUrl(displayAvatarUrl || null),
+							className: "w-12 h-12 rounded-full object-cover border border-zinc-700 shrink-0"
+						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "w-12 h-12 rounded-full bg-zinc-800 border border-zinc-700 flex items-center justify-center text-sm font-bold text-white shrink-0",
+							children: (displayUsername || "TT").slice(0, 2).toUpperCase()
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "min-w-0 flex-1 space-y-0.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-base font-display font-bold text-white truncate",
+								children: displayVideoTitle || t.broadcast.availableBroadcastSlot
+							}), displayUsername && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => {
+									if (displayOwnerId) onOpenPublicProfile(displayOwnerId);
+								},
+								className: "text-xs text-zinc-400 hover:text-white hover:underline truncate block",
+								children: ["@", displayUsername]
+							})]
+						})]
+					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs text-zinc-400",
+						children: t.broadcast.availableBroadcastSlot
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+					className: "rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4 flex flex-wrap items-center justify-between gap-4",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "space-y-1",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+							className: "text-base font-display font-bold text-white",
+							children: t.broadcast.synchronizedSignalTitle
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+							className: "text-xs text-zinc-400",
+							children: [
+								TOTAL_DAILY_SEGMENTS,
+								" ",
+								t.broadcast.synchronizedSignalDesc
+							]
+						})]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: onNavigateToTurnos,
+						className: "min-h-[44px] px-4 rounded-xl bg-red-600 hover:bg-red-500 text-xs font-semibold text-white whitespace-nowrap shrink-0",
+						children: t.broadcast.viewAvailableSlots
+					})]
+				})
+			]
+		})]
+	});
+}
+// node_modules/@capacitor/push-notifications/dist/esm/index.js
+var PushNotifications = registerPlugin("PushNotifications", {});
+// node_modules/@firebase/installations/dist/esm/index.esm.js
+var name$1 = "@firebase/installations";
+var version$1 = "0.6.24";
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+var PENDING_TIMEOUT_MS = 1e4;
+var PACKAGE_VERSION = `w:${version$1}`;
+var INTERNAL_AUTH_VERSION = "FIS_v2";
+var INSTALLATIONS_API_URL = "https://firebaseinstallations.googleapis.com/v1";
+var TOKEN_EXPIRATION_BUFFER = 36e5;
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+var ERROR_FACTORY$1 = new ErrorFactory("installations", "Installations", {
+	["missing-app-config-values"]: "Missing App configuration value: \"{$valueName}\"",
+	["not-registered"]: "Firebase Installation is not registered.",
+	["installation-not-found"]: "Firebase Installation not found.",
+	["request-failed"]: "{$requestName} request failed with error \"{$serverCode} {$serverStatus}: {$serverMessage}\"",
+	["app-offline"]: "Could not process request. Application offline.",
+	["delete-pending-registration"]: "Can't delete installation while there is a pending registration request."
+});
+/** Returns true if error is a FirebaseError that is based on an error from the server. */
+function isServerError(error) {
+	return error instanceof FirebaseError && error.code.includes("request-failed");
+}
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+function getInstallationsEndpoint({ projectId }) {
+	return `${INSTALLATIONS_API_URL}/projects/${projectId}/installations`;
+}
+function extractAuthTokenInfoFromResponse(response) {
 	return {
-		canReceiveP2p: true,
-		canSeedP2p: true,
-		reason: "ok"
+		token: response.token,
+		requestStatus: 2,
+		expiresIn: getExpiresInFromResponseExpiresIn(response.expiresIn),
+		creationTime: Date.now()
 	};
 }
-var DeviceConstraintWatcher = class {
-	constructor(onChange) {
-		this.onChange = onChange;
-		this.batteryManager = null;
-		this.cleanupFns = [];
-		this.runtime = this.readSyncRuntime();
-		this.attachListeners();
+async function getErrorFromResponse(requestName, response) {
+	const errorData = (await response.json()).error;
+	return ERROR_FACTORY$1.create("request-failed", {
+		requestName,
+		serverCode: errorData.code,
+		serverMessage: errorData.message,
+		serverStatus: errorData.status
+	});
+}
+function getHeaders$1({ apiKey }) {
+	return new Headers({
+		"Content-Type": "application/json",
+		Accept: "application/json",
+		"x-goog-api-key": apiKey
+	});
+}
+function getHeadersWithAuth(appConfig, { refreshToken }) {
+	const headers = getHeaders$1(appConfig);
+	headers.append("Authorization", getAuthorizationHeader(refreshToken));
+	return headers;
+}
+/**
+* Calls the passed in fetch wrapper and returns the response.
+* If the returned response has a status of 5xx, re-runs the function once and
+* returns the response.
+*/
+async function retryIfServerError(fn) {
+	const result = await fn();
+	if (result.status >= 500 && result.status < 600) return fn();
+	return result;
+}
+function getExpiresInFromResponseExpiresIn(responseExpiresIn) {
+	return Number(responseExpiresIn.replace("s", "000"));
+}
+function getAuthorizationHeader(refreshToken) {
+	return `${INTERNAL_AUTH_VERSION} ${refreshToken}`;
+}
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+async function createInstallationRequest({ appConfig, heartbeatServiceProvider }, { fid }) {
+	const endpoint = getInstallationsEndpoint(appConfig);
+	const headers = getHeaders$1(appConfig);
+	const heartbeatService = heartbeatServiceProvider.getImmediate({ optional: true });
+	if (heartbeatService) {
+		const heartbeatsHeader = await heartbeatService.getHeartbeatsHeader();
+		if (heartbeatsHeader) headers.append("x-firebase-client", heartbeatsHeader);
 	}
-	getSnapshot() {
-		return { ...this.runtime };
-	}
-	readSyncRuntime() {
-		const conn = (typeof navigator !== "undefined" ? navigator : void 0)?.connection;
-		const rawType = String(conn?.type || "").toLowerCase();
+	const body = {
+		fid,
+		authVersion: INTERNAL_AUTH_VERSION,
+		appId: appConfig.appId,
+		sdkVersion: PACKAGE_VERSION
+	};
+	const request = {
+		method: "POST",
+		headers,
+		body: JSON.stringify(body)
+	};
+	const response = await retryIfServerError(() => fetch(endpoint, request));
+	if (response.ok) {
+		const responseValue = await response.json();
 		return {
-			webrtcSupported: typeof window !== "undefined" && typeof RTCPeerConnection !== "undefined" && typeof WebSocket !== "undefined",
-			networkType: rawType || "unknown",
-			saveData: Boolean(conn?.saveData),
-			batteryLevel: this.batteryManager ? this.batteryManager.level : null,
-			batteryCharging: this.batteryManager ? this.batteryManager.charging : null,
-			isHidden: typeof document !== "undefined" ? document.visibilityState === "hidden" : false
+			fid: responseValue.fid || fid,
+			registrationStatus: 2,
+			refreshToken: responseValue.refreshToken,
+			authToken: extractAuthTokenInfoFromResponse(responseValue.authToken)
+		};
+	} else throw await getErrorFromResponse("Create Installation", response);
+}
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/** Returns a promise that resolves after given time passes. */
+function sleep(ms) {
+	return new Promise((resolve) => {
+		setTimeout(resolve, ms);
+	});
+}
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+function bufferToBase64UrlSafe(array) {
+	return btoa(String.fromCharCode(...array)).replace(/\+/g, "-").replace(/\//g, "_");
+}
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+var VALID_FID_PATTERN = /^[cdef][\w-]{21}$/;
+var INVALID_FID = "";
+/**
+* Generates a new FID using random values from Web Crypto API.
+* Returns an empty string if FID generation fails for any reason.
+*/
+function generateFid() {
+	try {
+		const fidByteArray = /* @__PURE__ */ new Uint8Array(17);
+		(self.crypto || self.msCrypto).getRandomValues(fidByteArray);
+		fidByteArray[0] = 112 + fidByteArray[0] % 16;
+		const fid = encode(fidByteArray);
+		return VALID_FID_PATTERN.test(fid) ? fid : INVALID_FID;
+	} catch {
+		return INVALID_FID;
+	}
+}
+/** Converts a FID Uint8Array to a base64 string representation. */
+function encode(fidByteArray) {
+	return bufferToBase64UrlSafe(fidByteArray).substr(0, 22);
+}
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/** Returns a string key that can be used to identify the app. */
+function getKey$1(appConfig) {
+	return `${appConfig.appName}!${appConfig.appId}`;
+}
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+var fidChangeCallbacks = /* @__PURE__ */ new Map();
+/**
+* Calls the onIdChange callbacks with the new FID value, and broadcasts the
+* change to other tabs.
+*/
+function fidChanged(appConfig, fid) {
+	const key = getKey$1(appConfig);
+	callFidChangeCallbacks(key, fid);
+	broadcastFidChange(key, fid);
+}
+function addCallback(appConfig, callback) {
+	getBroadcastChannel();
+	const key = getKey$1(appConfig);
+	let callbackSet = fidChangeCallbacks.get(key);
+	if (!callbackSet) {
+		callbackSet = /* @__PURE__ */ new Set();
+		fidChangeCallbacks.set(key, callbackSet);
+	}
+	callbackSet.add(callback);
+}
+function removeCallback(appConfig, callback) {
+	const key = getKey$1(appConfig);
+	const callbackSet = fidChangeCallbacks.get(key);
+	if (!callbackSet) return;
+	callbackSet.delete(callback);
+	if (callbackSet.size === 0) fidChangeCallbacks.delete(key);
+	closeBroadcastChannel();
+}
+function callFidChangeCallbacks(key, fid) {
+	const callbacks = fidChangeCallbacks.get(key);
+	if (!callbacks) return;
+	for (const callback of callbacks) callback(fid);
+}
+function broadcastFidChange(key, fid) {
+	const channel = getBroadcastChannel();
+	if (channel) channel.postMessage({
+		key,
+		fid
+	});
+	closeBroadcastChannel();
+}
+var broadcastChannel = null;
+/** Opens and returns a BroadcastChannel if it is supported by the browser. */
+function getBroadcastChannel() {
+	if (!broadcastChannel && "BroadcastChannel" in self) {
+		broadcastChannel = new BroadcastChannel("[Firebase] FID Change");
+		broadcastChannel.onmessage = (e) => {
+			callFidChangeCallbacks(e.data.key, e.data.fid);
 		};
 	}
-	refresh() {
-		this.runtime = this.readSyncRuntime();
-		this.onChange(this.getSnapshot());
+	return broadcastChannel;
+}
+function closeBroadcastChannel() {
+	if (fidChangeCallbacks.size === 0 && broadcastChannel) {
+		broadcastChannel.close();
+		broadcastChannel = null;
 	}
-	attachListeners() {
-		if (typeof document !== "undefined") {
-			const onVis = () => this.refresh();
-			document.addEventListener("visibilitychange", onVis);
-			this.cleanupFns.push(() => document.removeEventListener("visibilitychange", onVis));
+}
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+var DATABASE_NAME$1 = "firebase-installations-database";
+var DATABASE_VERSION$1 = 1;
+var OBJECT_STORE_NAME = "firebase-installations-store";
+var dbPromise$1 = null;
+function getDbPromise$1() {
+	if (!dbPromise$1) dbPromise$1 = openDB(DATABASE_NAME$1, DATABASE_VERSION$1, { upgrade: (db, oldVersion) => {
+		switch (oldVersion) {
+			case 0: db.createObjectStore(OBJECT_STORE_NAME);
 		}
-		if (typeof navigator !== "undefined") {
-			const nav = navigator;
-			const conn = nav.connection;
-			if (conn?.addEventListener) {
-				const onConn = () => this.refresh();
-				conn.addEventListener("change", onConn);
-				this.cleanupFns.push(() => conn.removeEventListener?.("change", onConn));
+	} });
+	return dbPromise$1;
+}
+/** Assigns or overwrites the record for the given key with the given value. */
+async function set(appConfig, value) {
+	const key = getKey$1(appConfig);
+	const tx = (await getDbPromise$1()).transaction(OBJECT_STORE_NAME, "readwrite");
+	const objectStore = tx.objectStore(OBJECT_STORE_NAME);
+	const oldValue = await objectStore.get(key);
+	await objectStore.put(value, key);
+	await tx.done;
+	if (!oldValue || oldValue.fid !== value.fid) fidChanged(appConfig, value.fid);
+	return value;
+}
+/** Removes record(s) from the objectStore that match the given key. */
+async function remove(appConfig) {
+	const key = getKey$1(appConfig);
+	const tx = (await getDbPromise$1()).transaction(OBJECT_STORE_NAME, "readwrite");
+	await tx.objectStore(OBJECT_STORE_NAME).delete(key);
+	await tx.done;
+}
+/**
+* Atomically updates a record with the result of updateFn, which gets
+* called with the current value. If newValue is undefined, the record is
+* deleted instead.
+* @return Updated value
+*/
+async function update(appConfig, updateFn) {
+	const key = getKey$1(appConfig);
+	const tx = (await getDbPromise$1()).transaction(OBJECT_STORE_NAME, "readwrite");
+	const store = tx.objectStore(OBJECT_STORE_NAME);
+	const oldValue = await store.get(key);
+	const newValue = updateFn(oldValue);
+	if (newValue === void 0) await store.delete(key);
+	else await store.put(newValue, key);
+	await tx.done;
+	if (newValue && (!oldValue || oldValue.fid !== newValue.fid)) fidChanged(appConfig, newValue.fid);
+	return newValue;
+}
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Updates and returns the InstallationEntry from the database.
+* Also triggers a registration request if it is necessary and possible.
+*/
+async function getInstallationEntry(installations) {
+	let registrationPromise;
+	const installationEntry = await update(installations.appConfig, (oldEntry) => {
+		const entryWithPromise = triggerRegistrationIfNecessary(installations, updateOrCreateInstallationEntry(oldEntry));
+		registrationPromise = entryWithPromise.registrationPromise;
+		return entryWithPromise.installationEntry;
+	});
+	if (installationEntry.fid === INVALID_FID) return { installationEntry: await registrationPromise };
+	return {
+		installationEntry,
+		registrationPromise
+	};
+}
+/**
+* Creates a new Installation Entry if one does not exist.
+* Also clears timed out pending requests.
+*/
+function updateOrCreateInstallationEntry(oldEntry) {
+	return clearTimedOutRequest(oldEntry || {
+		fid: generateFid(),
+		registrationStatus: 0
+	});
+}
+/**
+* If the Firebase Installation is not registered yet, this will trigger the
+* registration and return an InProgressInstallationEntry.
+*
+* If registrationPromise does not exist, the installationEntry is guaranteed
+* to be registered.
+*/
+function triggerRegistrationIfNecessary(installations, installationEntry) {
+	if (installationEntry.registrationStatus === 0) {
+		if (!navigator.onLine) return {
+			installationEntry,
+			registrationPromise: Promise.reject(ERROR_FACTORY$1.create("app-offline"))
+		};
+		const inProgressEntry = {
+			fid: installationEntry.fid,
+			registrationStatus: 1,
+			registrationTime: Date.now()
+		};
+		return {
+			installationEntry: inProgressEntry,
+			registrationPromise: registerInstallation(installations, inProgressEntry)
+		};
+	} else if (installationEntry.registrationStatus === 1) return {
+		installationEntry,
+		registrationPromise: waitUntilFidRegistration(installations)
+	};
+	else return { installationEntry };
+}
+/** This will be executed only once for each new Firebase Installation. */
+async function registerInstallation(installations, installationEntry) {
+	try {
+		const registeredInstallationEntry = await createInstallationRequest(installations, installationEntry);
+		return set(installations.appConfig, registeredInstallationEntry);
+	} catch (e) {
+		if (isServerError(e) && e.customData.serverCode === 409) await remove(installations.appConfig);
+		else await set(installations.appConfig, {
+			fid: installationEntry.fid,
+			registrationStatus: 0
+		});
+		throw e;
+	}
+}
+/** Call if FID registration is pending in another request. */
+async function waitUntilFidRegistration(installations) {
+	let entry = await updateInstallationRequest(installations.appConfig);
+	while (entry.registrationStatus === 1) {
+		await sleep(100);
+		entry = await updateInstallationRequest(installations.appConfig);
+	}
+	if (entry.registrationStatus === 0) {
+		const { installationEntry, registrationPromise } = await getInstallationEntry(installations);
+		if (registrationPromise) return registrationPromise;
+		else return installationEntry;
+	}
+	return entry;
+}
+/**
+* Called only if there is a CreateInstallation request in progress.
+*
+* Updates the InstallationEntry in the DB based on the status of the
+* CreateInstallation request.
+*
+* Returns the updated InstallationEntry.
+*/
+function updateInstallationRequest(appConfig) {
+	return update(appConfig, (oldEntry) => {
+		if (!oldEntry) throw ERROR_FACTORY$1.create("installation-not-found");
+		return clearTimedOutRequest(oldEntry);
+	});
+}
+function clearTimedOutRequest(entry) {
+	if (hasInstallationRequestTimedOut(entry)) return {
+		fid: entry.fid,
+		registrationStatus: 0
+	};
+	return entry;
+}
+function hasInstallationRequestTimedOut(installationEntry) {
+	return installationEntry.registrationStatus === 1 && installationEntry.registrationTime + PENDING_TIMEOUT_MS < Date.now();
+}
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+async function generateAuthTokenRequest({ appConfig, heartbeatServiceProvider }, installationEntry) {
+	const endpoint = getGenerateAuthTokenEndpoint(appConfig, installationEntry);
+	const headers = getHeadersWithAuth(appConfig, installationEntry);
+	const heartbeatService = heartbeatServiceProvider.getImmediate({ optional: true });
+	if (heartbeatService) {
+		const heartbeatsHeader = await heartbeatService.getHeartbeatsHeader();
+		if (heartbeatsHeader) headers.append("x-firebase-client", heartbeatsHeader);
+	}
+	const body = { installation: {
+		sdkVersion: PACKAGE_VERSION,
+		appId: appConfig.appId
+	} };
+	const request = {
+		method: "POST",
+		headers,
+		body: JSON.stringify(body)
+	};
+	const response = await retryIfServerError(() => fetch(endpoint, request));
+	if (response.ok) return extractAuthTokenInfoFromResponse(await response.json());
+	else throw await getErrorFromResponse("Generate Auth Token", response);
+}
+function getGenerateAuthTokenEndpoint(appConfig, { fid }) {
+	return `${getInstallationsEndpoint(appConfig)}/${fid}/authTokens:generate`;
+}
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Returns a valid authentication token for the installation. Generates a new
+* token if one doesn't exist, is expired or about to expire.
+*
+* Should only be called if the Firebase Installation is registered.
+*/
+async function refreshAuthToken(installations, forceRefresh = false) {
+	let tokenPromise;
+	const entry = await update(installations.appConfig, (oldEntry) => {
+		if (!isEntryRegistered(oldEntry)) throw ERROR_FACTORY$1.create("not-registered");
+		const oldAuthToken = oldEntry.authToken;
+		if (!forceRefresh && isAuthTokenValid(oldAuthToken)) return oldEntry;
+		else if (oldAuthToken.requestStatus === 1) {
+			tokenPromise = waitUntilAuthTokenRequest(installations, forceRefresh);
+			return oldEntry;
+		} else {
+			if (!navigator.onLine) throw ERROR_FACTORY$1.create("app-offline");
+			const inProgressEntry = makeAuthTokenRequestInProgressEntry(oldEntry);
+			tokenPromise = fetchAuthTokenFromServer(installations, inProgressEntry);
+			return inProgressEntry;
+		}
+	});
+	return tokenPromise ? await tokenPromise : entry.authToken;
+}
+/**
+* Call only if FID is registered and Auth Token request is in progress.
+*
+* Waits until the current pending request finishes. If the request times out,
+* tries once in this thread as well.
+*/
+async function waitUntilAuthTokenRequest(installations, forceRefresh) {
+	let entry = await updateAuthTokenRequest(installations.appConfig);
+	while (entry.authToken.requestStatus === 1) {
+		await sleep(100);
+		entry = await updateAuthTokenRequest(installations.appConfig);
+	}
+	const authToken = entry.authToken;
+	if (authToken.requestStatus === 0) return refreshAuthToken(installations, forceRefresh);
+	else return authToken;
+}
+/**
+* Called only if there is a GenerateAuthToken request in progress.
+*
+* Updates the InstallationEntry in the DB based on the status of the
+* GenerateAuthToken request.
+*
+* Returns the updated InstallationEntry.
+*/
+function updateAuthTokenRequest(appConfig) {
+	return update(appConfig, (oldEntry) => {
+		if (!isEntryRegistered(oldEntry)) throw ERROR_FACTORY$1.create("not-registered");
+		if (hasAuthTokenRequestTimedOut(oldEntry.authToken)) return {
+			...oldEntry,
+			authToken: { requestStatus: 0 }
+		};
+		return oldEntry;
+	});
+}
+async function fetchAuthTokenFromServer(installations, installationEntry) {
+	try {
+		const authToken = await generateAuthTokenRequest(installations, installationEntry);
+		const updatedInstallationEntry = {
+			...installationEntry,
+			authToken
+		};
+		await set(installations.appConfig, updatedInstallationEntry);
+		return authToken;
+	} catch (e) {
+		if (isServerError(e) && (e.customData.serverCode === 401 || e.customData.serverCode === 404)) await remove(installations.appConfig);
+		else {
+			const updatedInstallationEntry = {
+				...installationEntry,
+				authToken: { requestStatus: 0 }
+			};
+			await set(installations.appConfig, updatedInstallationEntry);
+		}
+		throw e;
+	}
+}
+function isEntryRegistered(installationEntry) {
+	return installationEntry !== void 0 && installationEntry.registrationStatus === 2;
+}
+function isAuthTokenValid(authToken) {
+	return authToken.requestStatus === 2 && !isAuthTokenExpired(authToken);
+}
+function isAuthTokenExpired(authToken) {
+	const now = Date.now();
+	return now < authToken.creationTime || authToken.creationTime + authToken.expiresIn < now + TOKEN_EXPIRATION_BUFFER;
+}
+/** Returns an updated InstallationEntry with an InProgressAuthToken. */
+function makeAuthTokenRequestInProgressEntry(oldEntry) {
+	const inProgressAuthToken = {
+		requestStatus: 1,
+		requestTime: Date.now()
+	};
+	return {
+		...oldEntry,
+		authToken: inProgressAuthToken
+	};
+}
+function hasAuthTokenRequestTimedOut(authToken) {
+	return authToken.requestStatus === 1 && authToken.requestTime + PENDING_TIMEOUT_MS < Date.now();
+}
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Creates a Firebase Installation if there isn't one for the app and
+* returns the Installation ID.
+* @param installations - The `Installations` instance.
+*
+* @public
+*/
+async function getId(installations) {
+	const installationsImpl = installations;
+	const { installationEntry, registrationPromise } = await getInstallationEntry(installationsImpl);
+	if (registrationPromise) registrationPromise.catch(console.error);
+	else refreshAuthToken(installationsImpl).catch(console.error);
+	return installationEntry.fid;
+}
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Returns a Firebase Installations auth token, identifying the current
+* Firebase Installation.
+* @param installations - The `Installations` instance.
+* @param forceRefresh - Force refresh regardless of token expiration.
+*
+* @public
+*/
+async function getToken$2(installations, forceRefresh = false) {
+	const installationsImpl = installations;
+	await completeInstallationRegistration(installationsImpl);
+	return (await refreshAuthToken(installationsImpl, forceRefresh)).token;
+}
+async function completeInstallationRegistration(installations) {
+	const { registrationPromise } = await getInstallationEntry(installations);
+	if (registrationPromise) await registrationPromise;
+}
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Sets a new callback that will get called when Installation ID changes.
+* Returns an unsubscribe function that will remove the callback when called.
+* @param installations - The `Installations` instance.
+* @param callback - The callback function that is invoked when FID changes.
+* @returns A function that can be called to unsubscribe.
+*
+* @public
+*/
+function onIdChange(installations, callback) {
+	const { appConfig } = installations;
+	addCallback(appConfig, callback);
+	return () => {
+		removeCallback(appConfig, callback);
+	};
+}
+/**
+* @license
+* Copyright 2020 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+function extractAppConfig$1(app) {
+	if (!app || !app.options) throw getMissingValueError$1("App Configuration");
+	if (!app.name) throw getMissingValueError$1("App Name");
+	for (const keyName of [
+		"projectId",
+		"apiKey",
+		"appId"
+	]) if (!app.options[keyName]) throw getMissingValueError$1(keyName);
+	return {
+		appName: app.name,
+		projectId: app.options.projectId,
+		apiKey: app.options.apiKey,
+		appId: app.options.appId
+	};
+}
+function getMissingValueError$1(valueName) {
+	return ERROR_FACTORY$1.create("missing-app-config-values", { valueName });
+}
+/**
+* @license
+* Copyright 2020 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+var INSTALLATIONS_NAME = "installations";
+var INSTALLATIONS_NAME_INTERNAL = "installations-internal";
+var publicFactory = (container) => {
+	const app = container.getProvider("app").getImmediate();
+	return {
+		app,
+		appConfig: extractAppConfig$1(app),
+		heartbeatServiceProvider: _getProvider(app, "heartbeat"),
+		_delete: () => Promise.resolve()
+	};
+};
+var internalFactory = (container) => {
+	const installations = _getProvider(container.getProvider("app").getImmediate(), INSTALLATIONS_NAME).getImmediate();
+	return {
+		getId: () => getId(installations),
+		getToken: (forceRefresh) => getToken$2(installations, forceRefresh)
+	};
+};
+function registerInstallations() {
+	_registerComponent(new Component$2(INSTALLATIONS_NAME, publicFactory, "PUBLIC"));
+	_registerComponent(new Component$2(INSTALLATIONS_NAME_INTERNAL, internalFactory, "PRIVATE"));
+}
+/**
+* The Firebase Installations Web SDK.
+* This SDK does not work in a Node.js environment.
+*
+* @packageDocumentation
+*/
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+registerInstallations();
+registerVersion(name$1, version$1);
+registerVersion(name$1, version$1, "esm2020");
+// node_modules/@firebase/messaging/dist/esm/index.esm.js
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+var DEFAULT_SW_PATH = "/firebase-messaging-sw.js";
+var DEFAULT_SW_SCOPE = "/firebase-cloud-messaging-push-scope";
+var DEFAULT_VAPID_KEY = "BDOU99-h67HcA6JeFXHbSNMu7e2yNNu3RzoMj8TM4W88jITfq7ZmPvIM1Iv-4_l2LxQcYwhqby2xGpWwzjfAnG4";
+var ENDPOINT = "https://fcmregistrations.googleapis.com/v1";
+var CONSOLE_CAMPAIGN_ID = "google.c.a.c_id";
+var CONSOLE_CAMPAIGN_NAME = "google.c.a.c_l";
+var CONSOLE_CAMPAIGN_TIME = "google.c.a.ts";
+/** Set to '1' if Analytics is enabled for the campaign */
+var CONSOLE_CAMPAIGN_ANALYTICS_ENABLED = "google.c.a.e";
+var DEFAULT_REGISTRATION_TIMEOUT = 1e4;
+var MessageType$1;
+(function(MessageType) {
+	MessageType[MessageType["DATA_MESSAGE"] = 1] = "DATA_MESSAGE";
+	MessageType[MessageType["DISPLAY_NOTIFICATION"] = 3] = "DISPLAY_NOTIFICATION";
+})(MessageType$1 || (MessageType$1 = {}));
+/**
+* @license
+* Copyright 2018 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except
+* in compliance with the License. You may obtain a copy of the License at
+*
+* http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software distributed under the License
+* is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express
+* or implied. See the License for the specific language governing permissions and limitations under
+* the License.
+*/
+var MessageType;
+(function(MessageType) {
+	MessageType["PUSH_RECEIVED"] = "push-received";
+	MessageType["NOTIFICATION_CLICKED"] = "notification-clicked";
+	MessageType["FID_REGISTERED"] = "fid-registered";
+})(MessageType || (MessageType = {}));
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+function arrayToBase64(array) {
+	const uint8Array = new Uint8Array(array);
+	return btoa(String.fromCharCode(...uint8Array)).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
+}
+function base64ToArray(base64String) {
+	const base64 = (base64String + "=".repeat((4 - base64String.length % 4) % 4)).replace(/\-/g, "+").replace(/_/g, "/");
+	const rawData = atob(base64);
+	const outputArray = new Uint8Array(rawData.length);
+	for (let i = 0; i < rawData.length; ++i) outputArray[i] = rawData.charCodeAt(i);
+	return outputArray;
+}
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+var OLD_DB_NAME = "fcm_token_details_db";
+/**
+* The last DB version of 'fcm_token_details_db' was 4. This is one higher, so that the upgrade
+* callback is called for all versions of the old DB.
+*/
+var OLD_DB_VERSION = 5;
+var OLD_OBJECT_STORE_NAME = "fcm_token_object_Store";
+async function migrateOldDatabase(senderId) {
+	if ("databases" in indexedDB) {
+		if (!(await indexedDB.databases()).map((db) => db.name).includes(OLD_DB_NAME)) return null;
+	}
+	let tokenDetails = null;
+	(await openDB(OLD_DB_NAME, OLD_DB_VERSION, { upgrade: async (db, oldVersion, newVersion, upgradeTransaction) => {
+		if (oldVersion < 2) return;
+		if (!db.objectStoreNames.contains(OLD_OBJECT_STORE_NAME)) return;
+		const objectStore = upgradeTransaction.objectStore(OLD_OBJECT_STORE_NAME);
+		const value = await objectStore.index("fcmSenderId").get(senderId);
+		await objectStore.clear();
+		if (!value) return;
+		if (oldVersion === 2) {
+			const oldDetails = value;
+			if (!oldDetails.auth || !oldDetails.p256dh || !oldDetails.endpoint) return;
+			tokenDetails = {
+				token: oldDetails.fcmToken,
+				createTime: oldDetails.createTime ?? Date.now(),
+				subscriptionOptions: {
+					auth: oldDetails.auth,
+					p256dh: oldDetails.p256dh,
+					endpoint: oldDetails.endpoint,
+					swScope: oldDetails.swScope,
+					vapidKey: typeof oldDetails.vapidKey === "string" ? oldDetails.vapidKey : arrayToBase64(oldDetails.vapidKey)
+				}
+			};
+		} else if (oldVersion === 3) {
+			const oldDetails = value;
+			tokenDetails = {
+				token: oldDetails.fcmToken,
+				createTime: oldDetails.createTime,
+				subscriptionOptions: {
+					auth: arrayToBase64(oldDetails.auth),
+					p256dh: arrayToBase64(oldDetails.p256dh),
+					endpoint: oldDetails.endpoint,
+					swScope: oldDetails.swScope,
+					vapidKey: arrayToBase64(oldDetails.vapidKey)
+				}
+			};
+		} else if (oldVersion === 4) {
+			const oldDetails = value;
+			tokenDetails = {
+				token: oldDetails.fcmToken,
+				createTime: oldDetails.createTime,
+				subscriptionOptions: {
+					auth: arrayToBase64(oldDetails.auth),
+					p256dh: arrayToBase64(oldDetails.p256dh),
+					endpoint: oldDetails.endpoint,
+					swScope: oldDetails.swScope,
+					vapidKey: arrayToBase64(oldDetails.vapidKey)
+				}
+			};
+		}
+	} })).close();
+	await deleteDB(OLD_DB_NAME);
+	await deleteDB("fcm_vapid_details_db");
+	await deleteDB("undefined");
+	return checkTokenDetails(tokenDetails) ? tokenDetails : null;
+}
+function checkTokenDetails(tokenDetails) {
+	if (!tokenDetails || !tokenDetails.subscriptionOptions) return false;
+	const { subscriptionOptions } = tokenDetails;
+	return typeof tokenDetails.createTime === "number" && tokenDetails.createTime > 0 && typeof tokenDetails.token === "string" && tokenDetails.token.length > 0 && typeof subscriptionOptions.auth === "string" && subscriptionOptions.auth.length > 0 && typeof subscriptionOptions.p256dh === "string" && subscriptionOptions.p256dh.length > 0 && typeof subscriptionOptions.endpoint === "string" && subscriptionOptions.endpoint.length > 0 && typeof subscriptionOptions.swScope === "string" && subscriptionOptions.swScope.length > 0 && typeof subscriptionOptions.vapidKey === "string" && subscriptionOptions.vapidKey.length > 0;
+}
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+var ERROR_FACTORY = new ErrorFactory("messaging", "Messaging", {
+	["missing-app-config-values"]: "Missing App configuration value: \"{$valueName}\"",
+	["only-available-in-window"]: "This method is available in a Window context.",
+	["only-available-in-sw"]: "This method is available in a service worker context.",
+	["permission-default"]: "The notification permission was not granted and dismissed instead.",
+	["permission-blocked"]: "The notification permission was not granted and blocked instead.",
+	["unsupported-browser"]: "This browser doesn't support the API's required to use the Firebase SDK.",
+	["indexed-db-unsupported"]: "This browser doesn't support indexedDb.open() (ex. Safari iFrame, Firefox Private Browsing, etc)",
+	["failed-service-worker-registration"]: "We are unable to register the default service worker. {$browserErrorMessage}",
+	["token-subscribe-failed"]: "A problem occurred while subscribing the user to FCM: {$errorInfo}",
+	["token-subscribe-no-token"]: "FCM returned no token when subscribing the user to push.",
+	["fid-registration-failed"]: "A problem occurred while creating an FCM registration via FID: {$errorInfo}",
+	["fid-unregister-failed"]: "A problem occurred while unregistering the FCM registration via FID: {$errorInfo}",
+	["fid-registration-idb-schema-unavailable"]: "Unable to read or persist FID registration metadata because the messaging IndexedDB schema is unavailable (for example, the database could not be upgraded to the latest version).",
+	["token-unsubscribe-failed"]: "A problem occurred while unsubscribing the user from FCM: {$errorInfo}",
+	["token-update-failed"]: "A problem occurred while updating the user from FCM: {$errorInfo}",
+	["token-update-no-token"]: "FCM returned no token when updating the user to push.",
+	["use-sw-after-get-token"]: "The useServiceWorker() method may only be called once and must be called before calling getToken() to ensure your service worker is used.",
+	["invalid-sw-registration"]: "The input to useServiceWorker() must be a ServiceWorkerRegistration.",
+	["invalid-bg-handler"]: "The input to setBackgroundMessageHandler() must be a function.",
+	["invalid-vapid-key"]: "The public VAPID key must be a string.",
+	["use-vapid-key-after-get-token"]: "The usePublicVapidKey() method may only be called once and must be called before calling getToken() to ensure your VAPID key is used.",
+	["invalid-on-registered-handler"]: "No onRegistered callback handler was provided or registered. Implement onRegistered() before register()."
+});
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+var DATABASE_NAME = "firebase-messaging-database";
+var DATABASE_VERSION = 2;
+var TOKEN_OBJECT_STORE_NAME = "firebase-messaging-store";
+var FID_REGISTRATION_OBJECT_STORE_NAME = "firebase-messaging-fid-registration-store";
+var idbImpl = {
+	openDB,
+	deleteDB
+};
+var dbPromise = null;
+function migrateMessagingDb(upgradeDb, oldVersion, targetSchemaVersion) {
+	switch (oldVersion) {
+		case 0:
+			upgradeDb.createObjectStore(TOKEN_OBJECT_STORE_NAME);
+			if (targetSchemaVersion === 1) break;
+		case 1: if (targetSchemaVersion === 2) upgradeDb.createObjectStore(FID_REGISTRATION_OBJECT_STORE_NAME);
+	}
+}
+function createOpenDbOptions(targetSchemaVersion) {
+	return {
+		upgrade: (upgradeDb, oldVersion) => {
+			migrateMessagingDb(upgradeDb, oldVersion, targetSchemaVersion);
+		},
+		blocked: () => {},
+		blocking: (_currentVersion, _blockedVersion, event) => {
+			dbPromise = null;
+			event.target?.close();
+		},
+		terminated: () => {
+			dbPromise = null;
+		}
+	};
+}
+function getDbPromise() {
+	if (!dbPromise) dbPromise = idbImpl.openDB(DATABASE_NAME, DATABASE_VERSION, createOpenDbOptions(2)).catch(() => idbImpl.openDB(DATABASE_NAME, 1, createOpenDbOptions(1)));
+	return dbPromise;
+}
+function hasObjectStore(db, storeName) {
+	return db.objectStoreNames.contains(storeName);
+}
+function assertFidRegistrationObjectStore(db) {
+	if (!hasObjectStore(db, FID_REGISTRATION_OBJECT_STORE_NAME)) throw ERROR_FACTORY.create("fid-registration-idb-schema-unavailable");
+}
+async function dbGet(firebaseDependencies) {
+	const key = getKey(firebaseDependencies);
+	const tokenDetails = await (await getDbPromise()).transaction(TOKEN_OBJECT_STORE_NAME).objectStore(TOKEN_OBJECT_STORE_NAME).get(key);
+	if (tokenDetails) return tokenDetails;
+	else {
+		const oldTokenDetails = await migrateOldDatabase(firebaseDependencies.appConfig.senderId);
+		if (oldTokenDetails) {
+			await dbSet(firebaseDependencies, oldTokenDetails);
+			return oldTokenDetails;
+		}
+	}
+}
+async function dbSet(firebaseDependencies, tokenDetails) {
+	const key = getKey(firebaseDependencies);
+	const db = await getDbPromise();
+	const stores = [TOKEN_OBJECT_STORE_NAME];
+	const hasFidStore = hasObjectStore(db, FID_REGISTRATION_OBJECT_STORE_NAME);
+	if (hasFidStore) stores.push(FID_REGISTRATION_OBJECT_STORE_NAME);
+	const tx = db.transaction(stores, "readwrite");
+	await tx.objectStore(TOKEN_OBJECT_STORE_NAME).put(tokenDetails, key);
+	if (hasFidStore) await tx.objectStore(FID_REGISTRATION_OBJECT_STORE_NAME).delete(key);
+	await tx.done;
+	return tokenDetails;
+}
+async function dbRemove(firebaseDependencies) {
+	const key = getKey(firebaseDependencies);
+	const tx = (await getDbPromise()).transaction(TOKEN_OBJECT_STORE_NAME, "readwrite");
+	await tx.objectStore(TOKEN_OBJECT_STORE_NAME).delete(key);
+	await tx.done;
+}
+async function dbGetFidRegistration(firebaseDependencies) {
+	const key = getKey(firebaseDependencies);
+	const db = await getDbPromise();
+	assertFidRegistrationObjectStore(db);
+	return await db.transaction(FID_REGISTRATION_OBJECT_STORE_NAME).objectStore(FID_REGISTRATION_OBJECT_STORE_NAME).get(key);
+}
+async function dbSetFidRegistration(firebaseDependencies, details) {
+	const key = getKey(firebaseDependencies);
+	const db = await getDbPromise();
+	assertFidRegistrationObjectStore(db);
+	const tx = db.transaction([TOKEN_OBJECT_STORE_NAME, FID_REGISTRATION_OBJECT_STORE_NAME], "readwrite");
+	await tx.objectStore(FID_REGISTRATION_OBJECT_STORE_NAME).put(details, key);
+	await tx.objectStore(TOKEN_OBJECT_STORE_NAME).delete(key);
+	await tx.done;
+	return details;
+}
+async function dbRemoveFidRegistration(firebaseDependencies) {
+	const key = getKey(firebaseDependencies);
+	const db = await getDbPromise();
+	assertFidRegistrationObjectStore(db);
+	const tx = db.transaction(FID_REGISTRATION_OBJECT_STORE_NAME, "readwrite");
+	await tx.objectStore(FID_REGISTRATION_OBJECT_STORE_NAME).delete(key);
+	await tx.done;
+}
+function getKey({ appConfig }) {
+	return appConfig.appId;
+}
+var name = "@firebase/messaging";
+var version = "0.13.3";
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/** Max attempts (initial fetch + retries) when CreateRegistration `fetch()` throws. */
+var FID_REGISTRATION_FETCH_MAX_ATTEMPTS = 3;
+/** Base delay in ms; backoff is `BASE * 2^attempt` after each failed attempt. */
+var FID_REGISTRATION_FETCH_BASE_BACKOFF_MS = 1e3;
+async function requestGetToken(firebaseDependencies, subscriptionOptions) {
+	const headers = await getHeaders(firebaseDependencies);
+	const body = getBody(subscriptionOptions, firebaseDependencies.appConfig.appName, false);
+	const subscribeOptions = {
+		method: "POST",
+		headers,
+		body: JSON.stringify(body)
+	};
+	let responseData;
+	try {
+		responseData = await (await fetch(getEndpoint(firebaseDependencies.appConfig), subscribeOptions)).json();
+	} catch (err) {
+		throw ERROR_FACTORY.create("token-subscribe-failed", { errorInfo: err?.toString() });
+	}
+	if (responseData.error) {
+		const message = responseData.error.message;
+		throw ERROR_FACTORY.create("token-subscribe-failed", { errorInfo: message });
+	}
+	if (!responseData.token) throw ERROR_FACTORY.create("token-subscribe-no-token");
+	return responseData.token;
+}
+async function requestCreateRegistration(firebaseDependencies, subscriptionOptions) {
+	const headers = await getHeaders(firebaseDependencies);
+	const body = getBody(subscriptionOptions, firebaseDependencies.appConfig.appName, true);
+	const subscribeOptions = {
+		method: "POST",
+		headers,
+		body: JSON.stringify(body)
+	};
+	let response;
+	try {
+		response = await fetchWithExponentialRetry(() => fetch(getEndpoint(firebaseDependencies.appConfig), subscribeOptions), FID_REGISTRATION_FETCH_MAX_ATTEMPTS, FID_REGISTRATION_FETCH_BASE_BACKOFF_MS);
+	} catch (err) {
+		throw ERROR_FACTORY.create("fid-registration-failed", { errorInfo: err?.toString() });
+	}
+	if (response.ok) return { responseFid: await parseCreateRegistrationSuccessFid(response) };
+	let responseData;
+	try {
+		responseData = await response.json();
+	} catch (err) {
+		throw ERROR_FACTORY.create("fid-registration-failed", { errorInfo: response.statusText });
+	}
+	const message = responseData.error?.message ?? response.statusText;
+	throw ERROR_FACTORY.create("fid-registration-failed", { errorInfo: message });
+}
+/**
+* Deletes an FCM Web registration via DeleteRegistration using the Firebase Installation ID (FID).
+*/
+async function requestDeleteRegistration(firebaseDependencies, fid) {
+	const options = {
+		method: "DELETE",
+		headers: await getHeaders(firebaseDependencies)
+	};
+	let response;
+	try {
+		response = await fetch(`${getEndpoint(firebaseDependencies.appConfig)}/${fid}`, options);
+	} catch (err) {
+		throw ERROR_FACTORY.create("fid-unregister-failed", { errorInfo: err?.toString() });
+	}
+	if (response.ok) return;
+	try {
+		throw (await response.json()).error?.message ?? response.statusText;
+	} catch (err) {
+		throw ERROR_FACTORY.create("fid-unregister-failed", { errorInfo: typeof err === "string" && err || response.statusText || err?.toString() });
+	}
+}
+/**
+* Parses a successful CreateRegistration body. The backend must return JSON with a non-empty
+* string `name`: a resource name `projects/{projectId}/registrations/{fid}`
+*/
+async function parseCreateRegistrationSuccessFid(response) {
+	const text = await response.text();
+	if (!text.trim()) throw ERROR_FACTORY.create("fid-registration-failed", { errorInfo: "CreateRegistration succeeded but response body is empty" });
+	let data;
+	try {
+		data = JSON.parse(text);
+	} catch {
+		throw ERROR_FACTORY.create("fid-registration-failed", { errorInfo: "CreateRegistration succeeded but response body is not valid JSON" });
+	}
+	const name = data.name;
+	if (typeof name !== "string" || name.length === 0) throw ERROR_FACTORY.create("fid-registration-failed", { errorInfo: "CreateRegistration succeeded but response did not include a non-empty name" });
+	return parseFidFromRegistrationResourceName(name);
+}
+var REGISTRATIONS_NAME_SEGMENT = "/registrations/";
+/** Extracts the Firebase Installation ID from CreateRegistration `name` (resource path). */
+function parseFidFromRegistrationResourceName(name) {
+	const segmentIndex = name.indexOf(REGISTRATIONS_NAME_SEGMENT);
+	if (segmentIndex !== -1) {
+		const fid = name.slice(segmentIndex + 15);
+		if (fid.length > 0) return fid;
+	}
+	throw ERROR_FACTORY.create("fid-registration-failed", { errorInfo: "CreateRegistration succeeded but response name is not a valid registration resource name" });
+}
+async function requestUpdateToken(firebaseDependencies, tokenDetails) {
+	const headers = await getHeaders(firebaseDependencies);
+	const body = getBody(tokenDetails.subscriptionOptions, firebaseDependencies.appConfig.appName, false);
+	const updateOptions = {
+		method: "PATCH",
+		headers,
+		body: JSON.stringify(body)
+	};
+	let responseData;
+	try {
+		responseData = await (await fetch(`${getEndpoint(firebaseDependencies.appConfig)}/${tokenDetails.token}`, updateOptions)).json();
+	} catch (err) {
+		throw ERROR_FACTORY.create("token-update-failed", { errorInfo: err?.toString() });
+	}
+	if (responseData.error) {
+		const message = responseData.error.message;
+		throw ERROR_FACTORY.create("token-update-failed", { errorInfo: message });
+	}
+	if (!responseData.token) throw ERROR_FACTORY.create("token-update-no-token");
+	return responseData.token;
+}
+async function requestDeleteToken(firebaseDependencies, token) {
+	const unsubscribeOptions = {
+		method: "DELETE",
+		headers: await getHeaders(firebaseDependencies)
+	};
+	try {
+		const responseData = await (await fetch(`${getEndpoint(firebaseDependencies.appConfig)}/${token}`, unsubscribeOptions)).json();
+		if (responseData.error) {
+			const message = responseData.error.message;
+			throw ERROR_FACTORY.create("token-unsubscribe-failed", { errorInfo: message });
+		}
+	} catch (err) {
+		throw ERROR_FACTORY.create("token-unsubscribe-failed", { errorInfo: err?.toString() });
+	}
+}
+/**
+* Re-runs `operation` when it throws, with exponential backoff between attempts.
+* Rethrows the last error if all attempts fail.
+*/
+async function fetchWithExponentialRetry(operation, maxAttempts, baseBackoffMs) {
+	let lastError;
+	for (let attempt = 0; attempt < maxAttempts; attempt++) try {
+		return await operation();
+	} catch (err) {
+		lastError = err;
+		if (attempt < maxAttempts - 1) {
+			const delayMs = baseBackoffMs * Math.pow(2, attempt);
+			await new Promise((resolve) => setTimeout(resolve, delayMs));
+		}
+	}
+	throw lastError;
+}
+function getEndpoint({ projectId }) {
+	return `${ENDPOINT}/projects/${projectId}/registrations`;
+}
+async function getHeaders({ appConfig, installations }) {
+	const authToken = await installations.getToken();
+	return new Headers({
+		"Content-Type": "application/json",
+		Accept: "application/json",
+		"x-goog-api-key": appConfig.apiKey,
+		"x-goog-firebase-installations-auth": `FIS ${authToken}`
+	});
+}
+/**
+* Hostname for the registering web client (e.g. `www.example.com`), or the app name
+* (`appNameFallback`) when the scope cannot be resolved (e.g. some test environments).
+*/
+function getRegistrationOrigin(swScope, appNameFallback) {
+	try {
+		if (/^[a-zA-Z][a-zA-Z\d+\-.]*:/.test(swScope)) return new URL(swScope).host;
+	} catch {}
+	try {
+		if (typeof self !== "undefined" && self.location?.href) return new URL(swScope, self.location.origin).host;
+	} catch {}
+	if (typeof self !== "undefined" && self.location?.host) return self.location.host;
+	return appNameFallback;
+}
+function getBody({ p256dh, auth, endpoint, vapidKey, swScope }, appNameFallback, includeSdkVersion) {
+	const body = { web: {
+		origin: getRegistrationOrigin(swScope, appNameFallback),
+		endpoint,
+		auth,
+		p256dh
+	} };
+	if (includeSdkVersion) body.fcm_sdk_version = version;
+	if (vapidKey !== DEFAULT_VAPID_KEY) body.web.applicationPubKey = vapidKey;
+	return body;
+}
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+var TOKEN_EXPIRATION_MS = 6048e5;
+async function getTokenInternal(messaging) {
+	const pushSubscription = await getPushSubscription$1(messaging.swRegistration, messaging.vapidKey);
+	const subscriptionOptions = {
+		vapidKey: messaging.vapidKey,
+		swScope: messaging.swRegistration.scope,
+		endpoint: pushSubscription.endpoint,
+		auth: arrayToBase64(pushSubscription.getKey("auth")),
+		p256dh: arrayToBase64(pushSubscription.getKey("p256dh"))
+	};
+	const tokenDetails = await dbGet(messaging.firebaseDependencies);
+	if (!tokenDetails) return getNewToken(messaging.firebaseDependencies, subscriptionOptions);
+	else if (!isTokenValid(tokenDetails.subscriptionOptions, subscriptionOptions)) {
+		try {
+			await requestDeleteToken(messaging.firebaseDependencies, tokenDetails.token);
+		} catch (e) {
+			console.warn(e);
+		}
+		return getNewToken(messaging.firebaseDependencies, subscriptionOptions);
+	} else if (Date.now() >= tokenDetails.createTime + TOKEN_EXPIRATION_MS) return updateToken(messaging, {
+		token: tokenDetails.token,
+		createTime: Date.now(),
+		subscriptionOptions
+	});
+	else return tokenDetails.token;
+}
+/**
+* Legacy getToken() path: there is a token row in IndexedDB. Revoke it with FCM, drop the row, and
+* clear any leftover FID registration metadata (apps may mix APIs).
+*/
+async function revokeLegacyFcmTokenAndClearCaches(messaging, tokenDetails) {
+	await requestDeleteToken(messaging.firebaseDependencies, tokenDetails.token);
+	await dbRemove(messaging.firebaseDependencies);
+	await removeFidRegistrationBestEffort(messaging.firebaseDependencies);
+}
+/**
+* No legacy token row: the client may only have FID-based registration (register() flow). If so,
+* delete that registration on the server, always scrub local FID metadata, then surface
+* onUnregistered when we actually had an FID.
+*/
+async function revokeFidRegistrationIfStored(messaging) {
+	const fid = (await dbGetFidRegistration(messaging.firebaseDependencies).catch(() => void 0))?.fid;
+	if (fid) await requestDeleteRegistration(messaging.firebaseDependencies, fid);
+	await removeFidRegistrationBestEffort(messaging.firebaseDependencies);
+	if (fid) notifyOnUnregistered(messaging, fid);
+}
+/**
+* Revokes the app's FCM registration: legacy token (getToken/deleteToken) and/or FID-based
+* registration (register/unregister), clears local caches, notifies onUnregistered when a stored
+* FID existed, then unsubscribes the push subscription when present.
+*/
+async function revokeRegistrationInternal(messaging) {
+	const tokenDetails = await dbGet(messaging.firebaseDependencies);
+	if (tokenDetails) await revokeLegacyFcmTokenAndClearCaches(messaging, tokenDetails);
+	else await revokeFidRegistrationIfStored(messaging);
+	const pushSubscription = await messaging.swRegistration.pushManager.getSubscription();
+	if (pushSubscription) return pushSubscription.unsubscribe();
+	return true;
+}
+async function updateToken(messaging, tokenDetails) {
+	try {
+		const updatedToken = await requestUpdateToken(messaging.firebaseDependencies, tokenDetails);
+		const updatedTokenDetails = {
+			...tokenDetails,
+			token: updatedToken,
+			createTime: Date.now()
+		};
+		await dbSet(messaging.firebaseDependencies, updatedTokenDetails);
+		return updatedToken;
+	} catch (e) {
+		throw e;
+	}
+}
+async function getNewToken(firebaseDependencies, subscriptionOptions) {
+	const tokenDetails = {
+		token: await requestGetToken(firebaseDependencies, subscriptionOptions),
+		createTime: Date.now(),
+		subscriptionOptions
+	};
+	await dbSet(firebaseDependencies, tokenDetails);
+	return tokenDetails.token;
+}
+/**
+* Gets a PushSubscription for the current user.
+*/
+async function getPushSubscription$1(swRegistration, vapidKey) {
+	const subscription = await swRegistration.pushManager.getSubscription();
+	if (subscription) return subscription;
+	return swRegistration.pushManager.subscribe({
+		userVisibleOnly: true,
+		applicationServerKey: base64ToArray(vapidKey)
+	});
+}
+/**
+* Checks if the saved tokenDetails object matches the configuration provided.
+*/
+function isTokenValid(dbOptions, currentOptions) {
+	const isVapidKeyEqual = currentOptions.vapidKey === dbOptions.vapidKey;
+	const isEndpointEqual = currentOptions.endpoint === dbOptions.endpoint;
+	const isAuthEqual = currentOptions.auth === dbOptions.auth;
+	const isP256dhEqual = currentOptions.p256dh === dbOptions.p256dh;
+	return isVapidKeyEqual && isEndpointEqual && isAuthEqual && isP256dhEqual;
+}
+/** Clears FID registration metadata; apps may mix legacy getToken() with FID register/unregister. */
+async function removeFidRegistrationBestEffort(firebaseDependencies) {
+	try {
+		await dbRemoveFidRegistration(firebaseDependencies);
+	} catch {}
+}
+function notifyOnRegistered(messaging, fid) {
+	const handler = messaging.onRegisteredHandler;
+	if (!handler) return;
+	if (typeof handler === "function") handler(fid);
+	else handler.next(fid);
+}
+function notifyOnUnregistered(messaging, fid) {
+	const handler = messaging.onUnregisteredHandler;
+	if (!handler) return;
+	if (typeof handler === "function") handler(fid);
+	else handler.next(fid);
+}
+/**
+* @license
+* Copyright 2020 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+async function registerDefaultSw(messaging) {
+	try {
+		messaging.swRegistration = await navigator.serviceWorker.register(DEFAULT_SW_PATH, { scope: DEFAULT_SW_SCOPE });
+		messaging.swRegistration.update().catch(() => {});
+		await waitForRegistrationActive(messaging.swRegistration);
+	} catch (e) {
+		throw ERROR_FACTORY.create("failed-service-worker-registration", { browserErrorMessage: e?.message });
+	}
+}
+/**
+* Waits for registration to become active. MDN documentation claims that
+* a service worker registration should be ready to use after awaiting
+* navigator.serviceWorker.register() but that doesn't seem to be the case in
+* practice, causing the SDK to throw errors when calling
+* swRegistration.pushManager.subscribe() too soon after register(). The only
+* solution seems to be waiting for the service worker registration `state`
+* to become "active".
+*/
+async function waitForRegistrationActive(registration) {
+	return new Promise((resolve, reject) => {
+		const rejectTimeout = setTimeout(() => reject(/* @__PURE__ */ new Error(`Service worker not registered after ${DEFAULT_REGISTRATION_TIMEOUT} ms`)), DEFAULT_REGISTRATION_TIMEOUT);
+		const incomingSw = registration.installing || registration.waiting;
+		if (registration.active) {
+			clearTimeout(rejectTimeout);
+			resolve();
+		} else if (incomingSw) incomingSw.onstatechange = (ev) => {
+			if (ev.target?.state === "activated") {
+				incomingSw.onstatechange = null;
+				clearTimeout(rejectTimeout);
+				resolve();
 			}
-			if (typeof nav.getBattery === "function") nav.getBattery().then((bat) => {
-				this.batteryManager = bat;
-				const onBat = () => this.refresh();
-				bat.addEventListener?.("levelchange", onBat);
-				bat.addEventListener?.("chargingchange", onBat);
-				this.cleanupFns.push(() => {
-					bat.removeEventListener?.("levelchange", onBat);
-					bat.removeEventListener?.("chargingchange", onBat);
-				});
-				this.refresh();
-			}).catch(() => {});
+		};
+		else {
+			clearTimeout(rejectTimeout);
+			reject(/* @__PURE__ */ new Error("No incoming service worker found."));
 		}
+	});
+}
+/**
+* @license
+* Copyright 2020 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+async function updateSwReg(messaging, swRegistration) {
+	if (!swRegistration && !messaging.swRegistration) await registerDefaultSw(messaging);
+	if (!swRegistration && !!messaging.swRegistration) return;
+	if (!(swRegistration instanceof ServiceWorkerRegistration)) throw ERROR_FACTORY.create("invalid-sw-registration");
+	messaging.swRegistration = swRegistration;
+}
+/**
+* @license
+* Copyright 2020 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+async function updateVapidKey(messaging, vapidKey) {
+	if (!!vapidKey) messaging.vapidKey = vapidKey;
+	else if (!messaging.vapidKey) messaging.vapidKey = DEFAULT_VAPID_KEY;
+}
+/**
+* @license
+* Copyright 2020 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/** Retries when CreateRegistration echoes an FID that does not match Installations.getId(). */
+var FID_REGISTRATION_FID_MATCH_MAX_ATTEMPTS = 3;
+/**
+* For the new FID-based register path:
+* - Create (or refresh) an FCM Web registration in the backend via CreateRegistration.
+* - Use the FIS auth token produced by the installations instance (implicitly associated with FID).
+* - CreateRegistration must echo the installation in `name` (e.g.
+*   `projects/{projectId}/registrations/{fid}`); it must match `expectedFid` from
+*   Installations.getId(). On mismatch we refresh the auth token and retry, then fail with
+*   `fid-registration-failed`.
+*/
+async function registerFcmRegistrationWithFid(messaging, expectedFid) {
+	const pushSubscription = await getPushSubscription(messaging.swRegistration, messaging.vapidKey);
+	const subscriptionOptions = {
+		vapidKey: messaging.vapidKey,
+		swScope: messaging.swRegistration.scope,
+		endpoint: pushSubscription.endpoint,
+		auth: arrayToBase64(pushSubscription.getKey("auth")),
+		p256dh: arrayToBase64(pushSubscription.getKey("p256dh"))
+	};
+	const installations = messaging.firebaseDependencies.installations;
+	for (let attempt = 0; attempt < FID_REGISTRATION_FID_MATCH_MAX_ATTEMPTS; attempt++) {
+		const { responseFid } = await requestCreateRegistration(messaging.firebaseDependencies, subscriptionOptions);
+		if (responseFid === expectedFid) return;
+		if (attempt < 2) await installations.getToken(true);
 	}
-	destroy() {
-		for (const fn of this.cleanupFns) try {
-			fn();
+	throw ERROR_FACTORY.create("fid-registration-failed", { errorInfo: "CreateRegistration response FID does not match Firebase Installation ID" });
+}
+async function getPushSubscription(swRegistration, vapidKey) {
+	const subscription = await swRegistration.pushManager.getSubscription();
+	if (subscription) return subscription;
+	return swRegistration.pushManager.subscribe({
+		userVisibleOnly: true,
+		applicationServerKey: base64ToArray(vapidKey)
+	});
+}
+/**
+* @license
+* Copyright 2020 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+var FID_REGISTRATION_REFRESH_MS = 6048e5;
+/**
+* Registers the app instance with FCM using its Firebase Installation ID (FID). The FID is
+* delivered via the `onRegistered` callback. Call this to establish an FID-based identity.
+* Once `onRegistered` provides an FID, instruct your backend to remove any legacy token
+* previously associated with this instance. The backend send API supports FID as a target.
+*
+* When called multiple times, `onRegistered` is invoked on each call with the current FID.
+* Backend registration sync runs on first register, when the FID changes, or on weekly refresh.
+*
+* @param messaging - The MessagingService instance.
+* @param options - Optional. Same options as getToken (vapidKey, serviceWorkerRegistration).
+*/
+async function register$1(messaging, options) {
+	if (!navigator) throw ERROR_FACTORY.create("only-available-in-window");
+	if (Notification.permission === "default") await Notification.requestPermission();
+	if (Notification.permission !== "granted") throw ERROR_FACTORY.create("permission-blocked");
+	if (!messaging.onRegisteredHandler) throw ERROR_FACTORY.create("invalid-on-registered-handler");
+	await updateVapidKey(messaging, options?.vapidKey);
+	await updateSwReg(messaging, options?.serviceWorkerRegistration);
+	messaging._registerNotifyChain = messaging._registerNotifyChain.catch(() => {}).then(async () => {
+		const fid = await messaging.firebaseDependencies.installations.getId();
+		const stored = await dbGetFidRegistration(messaging.firebaseDependencies);
+		const now = Date.now();
+		if (!stored || stored.fid !== fid || now >= stored.lastRegisterTime + FID_REGISTRATION_REFRESH_MS) {
+			await registerFcmRegistrationWithFid(messaging, fid);
+			await dbSetFidRegistration(messaging.firebaseDependencies, {
+				fid,
+				lastRegisterTime: now,
+				vapidKey: messaging.vapidKey
+			});
+		}
+		if (!messaging.onRegisteredHandler) throw ERROR_FACTORY.create("invalid-on-registered-handler");
+		notifyOnRegistered(messaging, fid);
+	});
+	return messaging._registerNotifyChain;
+}
+/**
+* @license
+* Copyright 2026 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* When the Firebase Installation ID changes, re-run `register()` so FCM registration and
+* onRegistered run for the new FID. No-op if no onRegistered handler is set or the app
+* instance was never registered with FCM.
+*/
+function subscribeFidChangeRegistration(messaging, installations) {
+	return onIdChange(installations, () => {
+		(async () => {
+			if (!messaging.onRegisteredHandler) return;
+			if (!await dbGetFidRegistration(messaging.firebaseDependencies)) return;
+			await register$1(messaging).catch(() => {});
+		})();
+	});
+}
+/**
+* @license
+* Copyright 2020 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+function externalizePayload(internalPayload) {
+	const payload = {
+		from: internalPayload.from,
+		collapseKey: internalPayload.collapse_key,
+		messageId: internalPayload.fcmMessageId
+	};
+	propagateNotificationPayload(payload, internalPayload);
+	propagateDataPayload(payload, internalPayload);
+	propagateFcmOptions(payload, internalPayload);
+	return payload;
+}
+function propagateNotificationPayload(payload, messagePayloadInternal) {
+	if (!messagePayloadInternal.notification) return;
+	payload.notification = {};
+	const title = messagePayloadInternal.notification.title;
+	if (!!title) payload.notification.title = title;
+	const body = messagePayloadInternal.notification.body;
+	if (!!body) payload.notification.body = body;
+	const image = messagePayloadInternal.notification.image;
+	if (!!image) payload.notification.image = image;
+	const icon = messagePayloadInternal.notification.icon;
+	if (!!icon) payload.notification.icon = icon;
+}
+function propagateDataPayload(payload, messagePayloadInternal) {
+	if (!messagePayloadInternal.data) return;
+	payload.data = messagePayloadInternal.data;
+}
+function propagateFcmOptions(payload, messagePayloadInternal) {
+	if (!messagePayloadInternal.fcmOptions && !messagePayloadInternal.notification?.click_action) return;
+	payload.fcmOptions = {};
+	const link = messagePayloadInternal.fcmOptions?.link ?? messagePayloadInternal.notification?.click_action;
+	if (!!link) payload.fcmOptions.link = link;
+	const analyticsLabel = messagePayloadInternal.fcmOptions?.analytics_label;
+	if (!!analyticsLabel) payload.fcmOptions.analyticsLabel = analyticsLabel;
+}
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+function isConsoleMessage(data) {
+	return typeof data === "object" && !!data && CONSOLE_CAMPAIGN_ID in data;
+}
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+function extractAppConfig(app) {
+	if (!app || !app.options) throw getMissingValueError("App Configuration Object");
+	if (!app.name) throw getMissingValueError("App Name");
+	const configKeys = [
+		"projectId",
+		"apiKey",
+		"appId",
+		"messagingSenderId"
+	];
+	const { options } = app;
+	for (const keyName of configKeys) if (!options[keyName]) throw getMissingValueError(keyName);
+	return {
+		appName: app.name,
+		projectId: options.projectId,
+		apiKey: options.apiKey,
+		appId: options.appId,
+		senderId: options.messagingSenderId
+	};
+}
+function getMissingValueError(valueName) {
+	return ERROR_FACTORY.create("missing-app-config-values", { valueName });
+}
+/**
+* @license
+* Copyright 2020 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+var MessagingService = class {
+	constructor(app, installations, analyticsProvider) {
+		this.deliveryMetricsExportedToBigQueryEnabled = false;
+		this.onBackgroundMessageHandler = null;
+		this.onMessageHandler = null;
+		/** Observer for the event that the app instance is registered with FCM via Firebase Installation ID (FID). */
+		this.onRegisteredHandler = null;
+		/** Observer for the event that the app instance is unregistered from FCM (FID no longer active). */
+		this.onUnregisteredHandler = null;
+		/**
+		* Serializes the FID get + compare + notify step so concurrent register() calls
+		* do not race each other.
+		*/
+		this._registerNotifyChain = Promise.resolve();
+		/** Unsubscribe from Installations `onIdChange` when messaging is deleted. */
+		this._fidChangeUnsubscribe = null;
+		this.logEvents = [];
+		/**
+		* Single source of truth for the logging loop lifecycle.
+		*
+		* `scheduled` holds the active timer id; `flushing` indicates an async dispatch
+		* is in progress (prevents duplicate starts); `stopped` means idle.
+		*/
+		this.logQueue = { state: "stopped" };
+		const appConfig = extractAppConfig(app);
+		this.firebaseDependencies = {
+			app,
+			appConfig,
+			installations,
+			analyticsProvider
+		};
+	}
+	_delete() {
+		if (this._fidChangeUnsubscribe) {
+			this._fidChangeUnsubscribe();
+			this._fidChangeUnsubscribe = null;
+		}
+		if (this.logQueue.state === "scheduled") clearTimeout(this.logQueue.timerId);
+		this.logQueue = { state: "stopped" };
+		return Promise.resolve();
+	}
+};
+/**
+* @license
+* Copyright 2020 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+async function getToken$1(messaging, options) {
+	if (!navigator) throw ERROR_FACTORY.create("only-available-in-window");
+	if (Notification.permission === "default") await Notification.requestPermission();
+	if (Notification.permission !== "granted") throw ERROR_FACTORY.create("permission-blocked");
+	await updateVapidKey(messaging, options?.vapidKey);
+	await updateSwReg(messaging, options?.serviceWorkerRegistration);
+	return getTokenInternal(messaging);
+}
+/**
+* @license
+* Copyright 2019 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+async function logToScion(messaging, messageType, data) {
+	const eventType = getEventType(messageType);
+	(await messaging.firebaseDependencies.analyticsProvider.get()).logEvent(eventType, {
+		message_id: data[CONSOLE_CAMPAIGN_ID],
+		message_name: data[CONSOLE_CAMPAIGN_NAME],
+		message_time: data[CONSOLE_CAMPAIGN_TIME],
+		message_device_time: Math.floor(Date.now() / 1e3)
+	});
+}
+function getEventType(messageType) {
+	switch (messageType) {
+		case MessageType.NOTIFICATION_CLICKED: return "notification_open";
+		case MessageType.PUSH_RECEIVED: return "notification_foreground";
+		default: throw new Error();
+	}
+}
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+async function messageEventListener(messaging, event) {
+	const internalPayload = event.data;
+	if (!internalPayload.isFirebaseMessaging) return;
+	if (messaging.onMessageHandler && internalPayload.messageType === MessageType.PUSH_RECEIVED) {
+		if (typeof messaging.onMessageHandler === "function") messaging.onMessageHandler(externalizePayload(internalPayload));
+		else messaging.onMessageHandler.next(externalizePayload(internalPayload));
+	}
+	if (messaging.onRegisteredHandler && internalPayload.messageType === MessageType.FID_REGISTERED) {
+		const fid = internalPayload.fid;
+		if (typeof messaging.onRegisteredHandler === "function") messaging.onRegisteredHandler(fid);
+		else messaging.onRegisteredHandler.next(fid);
+	}
+	const dataPayload = internalPayload.data;
+	if (isConsoleMessage(dataPayload) && dataPayload[CONSOLE_CAMPAIGN_ANALYTICS_ENABLED] === "1") await logToScion(messaging, internalPayload.messageType, dataPayload);
+}
+/**
+* @license
+* Copyright 2020 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+var WindowMessagingFactory = (container) => {
+	const messaging = new MessagingService(container.getProvider("app").getImmediate(), container.getProvider("installations-internal").getImmediate(), container.getProvider("analytics-internal"));
+	navigator.serviceWorker.addEventListener("message", (e) => messageEventListener(messaging, e));
+	messaging._fidChangeUnsubscribe = subscribeFidChangeRegistration(messaging, container.getProvider("installations").getImmediate());
+	return messaging;
+};
+var WindowMessagingInternalFactory = (container) => {
+	const messaging = container.getProvider("messaging").getImmediate();
+	return {
+		getToken: (options) => getToken$1(messaging, options),
+		register: (options) => register$1(messaging, options)
+	};
+};
+function registerMessagingInWindow() {
+	_registerComponent(new Component$2("messaging", WindowMessagingFactory, "PUBLIC"));
+	_registerComponent(new Component$2("messaging-internal", WindowMessagingInternalFactory, "PRIVATE"));
+	registerVersion(name, version);
+	registerVersion(name, version, "esm2020");
+}
+/**
+* @license
+* Copyright 2020 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Checks if all required APIs exist in the browser.
+* @returns a Promise that resolves to a boolean.
+*
+* @public
+*/
+async function isWindowSupported() {
+	try {
+		await validateIndexedDBOpenable();
+	} catch (e) {
+		return false;
+	}
+	return typeof window !== "undefined" && isIndexedDBAvailable() && areCookiesEnabled() && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window && "fetch" in window && ServiceWorkerRegistration.prototype.hasOwnProperty("showNotification") && PushSubscription.prototype.hasOwnProperty("getKey");
+}
+/**
+* @license
+* Copyright 2020 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+async function deleteToken$1(messaging) {
+	if (!navigator) throw ERROR_FACTORY.create("only-available-in-window");
+	if (!messaging.swRegistration) await registerDefaultSw(messaging);
+	return revokeRegistrationInternal(messaging);
+}
+/**
+* @license
+* Copyright 2020 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+function onMessage$1(messaging, nextOrObserver) {
+	if (!navigator) throw ERROR_FACTORY.create("only-available-in-window");
+	messaging.onMessageHandler = nextOrObserver;
+	return () => {
+		messaging.onMessageHandler = null;
+	};
+}
+/**
+* @license
+* Copyright 2020 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* @license
+* Copyright 2026 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* @license
+* Copyright 2026 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Retrieves a Firebase Cloud Messaging instance.
+*
+* @returns The Firebase Cloud Messaging instance associated with the provided firebase app.
+*
+* @public
+*/
+function getMessagingInWindow(app = getApp()) {
+	isWindowSupported().then((isSupported) => {
+		if (!isSupported) throw ERROR_FACTORY.create("unsupported-browser");
+	}, (_) => {
+		throw ERROR_FACTORY.create("indexed-db-unsupported");
+	});
+	return _getProvider(getModularInstance(app), "messaging").getImmediate();
+}
+/**
+* Subscribes the {@link Messaging} instance to push notifications. Returns a Firebase Cloud
+* Messaging registration token that can be used to send push messages to that {@link Messaging}
+* instance.
+*
+* If notification permission isn't already granted, this method asks the user for permission. The
+* returned promise rejects if the user does not allow the app to show notifications.
+*
+* @param messaging - The {@link Messaging} instance.
+* @param options - Provides an optional vapid key and an optional service worker registration.
+*
+* @returns The promise resolves with an FCM registration token.
+*
+* @deprecated Use {@link register} together with {@link onRegistered} for Firebase
+* Installation ID-based messaging instead of retrieving an FCM registration token with this API.
+*
+* @public
+*/
+async function getToken(messaging, options) {
+	messaging = getModularInstance(messaging);
+	return getToken$1(messaging, options);
+}
+/**
+* Deletes the registration token associated with this {@link Messaging} instance and unsubscribes
+* the {@link Messaging} instance from the push subscription.
+*
+* If there is no legacy registration token but the client has FID-based registration metadata
+* (from {@link register}), this deletes that registration on the server, clears local metadata, and
+* invokes {@link onUnregistered} with the removed FID when successful.
+*
+* @param messaging - The {@link Messaging} instance.
+*
+* @returns The promise resolves when the token has been successfully deleted.
+*
+* @deprecated Use {@link onUnregistered} to observe when the client is no longer
+* registered and update your backend accordingly, instead of explicitly deleting the
+* registration token with this API.
+*
+* @public
+*/
+function deleteToken(messaging) {
+	messaging = getModularInstance(messaging);
+	return deleteToken$1(messaging);
+}
+/**
+* When a push message is received and the user is currently on a page for your origin, the
+* message is passed to the page and an `onMessage()` event is dispatched with the payload of
+* the push message.
+*
+*
+* @param messaging - The {@link Messaging} instance.
+* @param nextOrObserver - This function, or observer object with `next` defined,
+*     is called when a message is received and the user is currently viewing your page.
+* @returns To stop listening for messages execute this returned function.
+*
+* @public
+*/
+function onMessage(messaging, nextOrObserver) {
+	messaging = getModularInstance(messaging);
+	return onMessage$1(messaging, nextOrObserver);
+}
+/**
+* The Firebase Cloud Messaging Web SDK.
+* This SDK does not work in a Node.js environment.
+*
+* @packageDocumentation
+*/
+/**
+* @license
+* Copyright 2017 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+registerMessagingInWindow();
+// src/lib/pushNotifications.ts
+var LOCAL_TOKEN_STORAGE_KEY = "telltv_fcm_device_token_v1";
+var ANDROID_CHANNEL_ID = "telltv_upload_ready";
+var WEB_SW_PATH = "/firebase-messaging-sw.js";
+var cachedWebMessaging = null;
+var webForegroundUnsubscribe = null;
+var nativeTokenListener = null;
+var nativeErrorListener = null;
+var nativeForegroundListener = null;
+var channelEnsured = false;
+function readStoredToken() {
+	if (typeof window === "undefined") return null;
+	try {
+		const val = window.localStorage.getItem(LOCAL_TOKEN_STORAGE_KEY);
+		return val && val.trim().length >= 20 ? val.trim() : null;
+	} catch {
+		return null;
+	}
+}
+function saveStoredToken(token) {
+	if (typeof window === "undefined") return;
+	try {
+		if (token && token.trim().length >= 20) window.localStorage.setItem(LOCAL_TOKEN_STORAGE_KEY, token.trim());
+		else window.localStorage.removeItem(LOCAL_TOKEN_STORAGE_KEY);
+	} catch {}
+}
+function getNativePlatform() {
+	return Capacitor.getPlatform() === "ios" ? "ios" : "android";
+}
+function getConfiguredVapidKey() {
+	return String({
+		"BASE_URL": "/",
+		"DEV": false,
+		"MODE": "production",
+		"PROD": true,
+		"SSR": false,
+		"VITE_FIREBASE_VAPID_KEY": "BCwzDZFzcH5O2fr2m9BLSqdk8h3vo4Q7nhPGWTcNiIfbdUglHbhp1tyFkoazRUCdIOfIM2y0Efel2TYoepMgg4s"
+	}.VITE_FIREBASE_VAPID_KEY || "").trim();
+}
+function extractReservationIdFromNotificationData(data) {
+	if (!data || typeof data !== "object") return null;
+	if (typeof data.reservationId === "string" && data.reservationId.trim()) return data.reservationId.trim();
+	if (typeof data.url === "string" && data.url.trim()) try {
+		const uploadParam = new URL(data.url, window.location.origin).searchParams.get("upload");
+		if (uploadParam && uploadParam.trim()) return uploadParam.trim();
+	} catch {}
+	return null;
+}
+async function ensureAndroidNotificationChannel() {
+	if (!Capacitor.isNativePlatform() || Capacitor.getPlatform() !== "android" || channelEnsured) return;
+	try {
+		await PushNotifications.createChannel({
+			id: ANDROID_CHANNEL_ID,
+			name: "Turnos habilitados",
+			description: "Avisos cuando tu turno ya está listo para subir tu video a Tell TV.",
+			importance: 5,
+			visibility: 1,
+			vibration: true
+		});
+		channelEnsured = true;
+	} catch {}
+}
+async function getOrInitWebMessaging() {
+	if (typeof window === "undefined") return null;
+	try {
+		if (!await isWindowSupported()) return null;
+		if (!cachedWebMessaging) cachedWebMessaging = getMessagingInWindow(firebaseApp);
+		return cachedWebMessaging;
+	} catch {
+		return null;
+	}
+}
+async function ensureWebMessagingServiceWorker() {
+	if (typeof window === "undefined" || !("serviceWorker" in navigator)) return null;
+	try {
+		const existing = await navigator.serviceWorker.getRegistration(WEB_SW_PATH);
+		if (existing) return existing;
+		return await navigator.serviceWorker.register(WEB_SW_PATH, { scope: "/" });
+	} catch {
+		return null;
+	}
+}
+function attachWebForegroundHandler(messaging) {
+	if (webForegroundUnsubscribe) return;
+	webForegroundUnsubscribe = onMessage(messaging, (payload) => {
+		const reservationId = extractReservationIdFromNotificationData(payload.data);
+		window.dispatchEvent(new CustomEvent("telltv:push-received", { detail: {
+			reservationId,
+			title: payload.notification?.title || payload.data?.title || "Tell TV",
+			body: payload.notification?.body || payload.data?.body || ""
+		} }));
+	});
+}
+async function registerNativePush(requestPermission) {
+	const platform = getNativePlatform();
+	try {
+		await ensureAndroidNotificationChannel();
+		let perm = await PushNotifications.checkPermissions();
+		if (perm.receive === "prompt" || perm.receive === "prompt-with-rationale") {
+			if (!requestPermission) return {
+				status: "denied",
+				platform,
+				detail: "permission_prompt"
+			};
+			perm = await PushNotifications.requestPermissions();
+		}
+		if (perm.receive !== "granted") return {
+			status: "denied",
+			platform,
+			detail: perm.receive
+		};
+		if (!nativeTokenListener) nativeTokenListener = await PushNotifications.addListener("registration", async (tokenObj) => {
+			const nextToken = tokenObj?.value?.trim();
+			if (!nextToken || nextToken.length < 20) return;
+			const prevToken = readStoredToken();
+			try {
+				if (prevToken && prevToken !== nextToken) await unregisterFcmPushToken({ token: prevToken }).catch(() => {});
+				await registerFcmPushToken({
+					token: nextToken,
+					platform
+				});
+				saveStoredToken(nextToken);
+			} catch {}
+		});
+		if (!nativeErrorListener) nativeErrorListener = await PushNotifications.addListener("registrationError", () => {});
+		if (!nativeForegroundListener) nativeForegroundListener = await PushNotifications.addListener("pushNotificationReceived", (notification) => {
+			const reservationId = extractReservationIdFromNotificationData(notification.data);
+			window.dispatchEvent(new CustomEvent("telltv:push-received", { detail: {
+				reservationId,
+				title: notification.title || "Tell TV",
+				body: notification.body || ""
+			} }));
+		});
+		const tokenPromise = new Promise((resolve, reject) => {
+			let settled = false;
+			let tmpReg = null;
+			let tmpErr = null;
+			const timer = window.setTimeout(() => {
+				if (settled) return;
+				settled = true;
+				tmpReg?.remove();
+				tmpErr?.remove();
+				reject(/* @__PURE__ */ new Error("native_fcm_registration_timeout"));
+			}, 1e4);
+			PushNotifications.addListener("registration", (t) => {
+				if (settled) return;
+				settled = true;
+				window.clearTimeout(timer);
+				tmpReg?.remove();
+				tmpErr?.remove();
+				resolve(t.value);
+			}).then((h) => {
+				tmpReg = h;
+			});
+			PushNotifications.addListener("registrationError", (err) => {
+				if (settled) return;
+				settled = true;
+				window.clearTimeout(timer);
+				tmpReg?.remove();
+				tmpErr?.remove();
+				reject(new Error(typeof err?.error === "string" ? err.error : "registration_error"));
+			}).then((h) => {
+				tmpErr = h;
+			});
+		});
+		await PushNotifications.register();
+		const token = (await tokenPromise).trim();
+		const prevToken = readStoredToken();
+		if (prevToken && prevToken !== token) await unregisterFcmPushToken({ token: prevToken }).catch(() => {});
+		const serverRes = await registerFcmPushToken({
+			token,
+			platform
+		});
+		saveStoredToken(token);
+		return {
+			status: "registered",
+			platform,
+			token,
+			serverConfigured: serverRes.serverConfigured
+		};
+	} catch (err) {
+		return {
+			status: "error",
+			platform,
+			detail: err instanceof Error ? err.message : String(err)
+		};
+	}
+}
+async function registerWebPush(requestPermission) {
+	if (typeof window === "undefined" || !("Notification" in window) || !("serviceWorker" in navigator)) return {
+		status: "unsupported",
+		platform: "web"
+	};
+	let permission = Notification.permission;
+	if (permission === "default" && requestPermission) permission = await Notification.requestPermission();
+	if (permission !== "granted") return {
+		status: "denied",
+		platform: "web",
+		detail: permission
+	};
+	const vapidKey = getConfiguredVapidKey();
+	if (!vapidKey) return {
+		status: "missing_vapid",
+		platform: "web"
+	};
+	const messaging = await getOrInitWebMessaging();
+	if (!messaging) return {
+		status: "unsupported",
+		platform: "web"
+	};
+	try {
+		const swReg = await ensureWebMessagingServiceWorker();
+		if (!swReg) return {
+			status: "error",
+			platform: "web",
+			detail: "sw_register_failed"
+		};
+		const token = (await getToken(messaging, {
+			vapidKey,
+			serviceWorkerRegistration: swReg
+		}))?.trim();
+		if (!token) return {
+			status: "error",
+			platform: "web",
+			detail: "empty_fcm_token"
+		};
+		const prevToken = readStoredToken();
+		if (prevToken && prevToken !== token) await unregisterFcmPushToken({ token: prevToken }).catch(() => {});
+		const serverRes = await registerFcmPushToken({
+			token,
+			platform: "web"
+		});
+		saveStoredToken(token);
+		attachWebForegroundHandler(messaging);
+		return {
+			status: "registered",
+			platform: "web",
+			token,
+			serverConfigured: serverRes.serverConfigured
+		};
+	} catch (err) {
+		return {
+			status: "error",
+			platform: "web",
+			detail: err instanceof Error ? err.message : String(err)
+		};
+	}
+}
+async function enableAndRegisterFcmPush() {
+	if (Capacitor.isNativePlatform()) return registerNativePush(true);
+	return registerWebPush(true);
+}
+async function refreshFcmTokenIfEnabled() {
+	if (Capacitor.isNativePlatform()) return registerNativePush(false);
+	if (typeof window === "undefined" || !("Notification" in window) || Notification.permission !== "granted") return null;
+	return registerWebPush(false);
+}
+async function unregisterFcmPush() {
+	const storedToken = readStoredToken();
+	saveStoredToken(null);
+	if (storedToken) await unregisterFcmPushToken({ token: storedToken }).catch(() => {});
+	else await unregisterFcmPushToken({ all: true }).catch(() => {});
+	if (Capacitor.isNativePlatform()) {
+		try {
+			await PushNotifications.unregister();
 		} catch {}
-		this.cleanupFns = [];
-		this.batteryManager = null;
+		return;
 	}
-};
-// src/lib/p2p/p2pPreferences.ts
-var DEFAULT_P2P_PREFERENCES = {
-	enabled: true,
-	wifiOnly: false,
-	pauseOnLowBattery: true,
-	pauseInBackground: false,
-	maxCacheMb: 48,
-	maxSharedMbPerHour: 300
-};
-function getP2pPreferences() {
-	return { ...DEFAULT_P2P_PREFERENCES };
+	if (cachedWebMessaging) try {
+		await deleteToken(cachedWebMessaging);
+	} catch {}
+}
+function attachPushDeepLinkListeners(onOpenTurnosUpload) {
+	const cleanups = [];
+	if (typeof window !== "undefined" && "serviceWorker" in navigator) {
+		const onSwMessage = (event) => {
+			if (event.data?.type !== "TELLTV_NOTIFICATION_CLICKED") return;
+			onOpenTurnosUpload(extractReservationIdFromNotificationData(event.data));
+		};
+		navigator.serviceWorker.addEventListener("message", onSwMessage);
+		cleanups.push(() => navigator.serviceWorker.removeEventListener("message", onSwMessage));
+	}
+	if (Capacitor.isNativePlatform()) {
+		let active = true;
+		let handle = null;
+		PushNotifications.addListener("pushNotificationActionPerformed", (action) => {
+			if (!active) return;
+			onOpenTurnosUpload(extractReservationIdFromNotificationData(action.notification?.data));
+		}).then((h) => {
+			if (active) handle = h;
+			else h.remove();
+		}).catch(() => {});
+		cleanups.push(() => {
+			active = false;
+			handle?.remove();
+		});
+	}
+	return () => {
+		for (const cleanup of cleanups) cleanup();
+	};
 }
 // src/lib/p2p/p2pSeedStore.ts
 var SeedPersistenceError = class extends Error {
@@ -66754,15 +71378,23 @@ async function verifyStoredSeedIntegrity(seed, expectedManifest, deepVerifyChunk
 			reason: `Fragmento #${i} vacío o inexistente en semilla.`
 		};
 		accumulatedBytes += buf.byteLength;
-		const normHash = normalizeHexSha256(seed.chunkHashes[i]);
-		if (!normHash) return {
+		if (!normalizeHexSha256(seed.chunkHashes[i])) return {
 			valid: false,
 			reason: `Hash inválido en fragmento #${i}.`
 		};
-		if (deepVerifyChunkHashes) {
-			if (await sha256Hex$1(buf) !== normHash) return {
+	}
+	if (deepVerifyChunkHashes) {
+		const HASH_BATCH_SIZE = 12;
+		for (let startIdx = 0; startIdx < seed.chunks.length; startIdx += HASH_BATCH_SIZE) {
+			const endIdx = Math.min(seed.chunks.length, startIdx + HASH_BATCH_SIZE);
+			const badIdx = (await Promise.all(Array.from({ length: endIdx - startIdx }, async (_, offset) => {
+				const idx = startIdx + offset;
+				const normHash = normalizeHexSha256(seed.chunkHashes[idx]);
+				return await sha256Hex$1(seed.chunks[idx]) === normHash ? null : idx;
+			}))).find((v) => v !== null);
+			if (badIdx !== void 0 && badIdx !== null) return {
 				valid: false,
-				reason: `Hash SHA-256 corrupto en fragmento #${i}.`
+				reason: `Hash SHA-256 corrupto en fragmento #${badIdx}.`
 			};
 		}
 	}
@@ -66804,16 +71436,23 @@ async function verifyStoredSeedIntegrity(seed, expectedManifest, deepVerifyChunk
 		}
 		const expectedFileHash = normalizeHexSha256(expectedManifest.fileHash);
 		if (expectedFileHash && deepVerifyChunkHashes) {
-			const merged = new Uint8Array(seed.totalBytes);
-			let off = 0;
-			for (const buf of seed.chunks) {
-				merged.set(new Uint8Array(buf), off);
-				off += buf.byteLength;
-			}
-			if (await sha256Hex$1(merged) !== expectedFileHash) return {
+			const seedFileHash = normalizeHexSha256(seed.fileHash);
+			if (seedFileHash && seedFileHash !== expectedFileHash) return {
 				valid: false,
 				reason: "Hash SHA-256 completo del archivo no coincide."
 			};
+			if (!seedFileHash) {
+				const merged = new Uint8Array(seed.totalBytes);
+				let off = 0;
+				for (const buf of seed.chunks) {
+					merged.set(new Uint8Array(buf), off);
+					off += buf.byteLength;
+				}
+				if (await sha256Hex$1(merged) !== expectedFileHash) return {
+					valid: false,
+					reason: "Hash SHA-256 completo del archivo no coincide."
+				};
+			}
 		}
 	}
 	return { valid: true };
@@ -67137,3265 +71776,6 @@ async function syncUploadedVideoToSeedStore(params) {
 		endEpochMs
 	}), "owner_fallback", dispatchUpdateEvent, firstError);
 }
-// src/lib/p2p/p2pSwarmClient.ts
-var DC_LABEL = "telltv-p2p-chunks";
-var DC_SLICE_BYTES = 12288;
-var MAX_BUFFERED_AMOUNT_BYTES = 262144;
-var SIGNAL_PING_INTERVAL_MS = 2e4;
-var SESSION_SHARED_STORAGE_KEY = "telltv_p2p_shared_hour_v1";
-async function sha256Hex(buffer) {
-	if (typeof crypto === "undefined" || !crypto.subtle) throw new Error("WebCrypto SHA-256 no disponible en este dispositivo.");
-	let digestInput;
-	if (buffer instanceof ArrayBuffer) digestInput = buffer;
-	else if (buffer.buffer instanceof ArrayBuffer && buffer.byteOffset === 0 && buffer.byteLength === buffer.buffer.byteLength) digestInput = buffer.buffer;
-	else {
-		const copy = new Uint8Array(buffer.byteLength);
-		copy.set(buffer);
-		digestInput = copy;
-	}
-	const digest = await crypto.subtle.digest("SHA-256", digestInput);
-	return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
-}
-/**
-* Merges [start, end) into sorted disjoint intervals and returns the newly covered unique byte count.
-* Rejects overlapping/duplicate regions from inflating receivedBytes prematurely.
-*/
-function mergeReceivedInterval(intervals, start, end) {
-	if (end <= start) return 0;
-	let newBytes = end - start;
-	let mergedStart = start;
-	let mergedEnd = end;
-	const next = [];
-	let inserted = false;
-	for (const [s, e] of intervals) if (e < mergedStart) next.push([s, e]);
-	else if (s > mergedEnd) {
-		if (!inserted) {
-			next.push([mergedStart, mergedEnd]);
-			inserted = true;
-		}
-		next.push([s, e]);
-	} else {
-		const overlapStart = Math.max(s, start);
-		const overlapEnd = Math.min(e, end);
-		if (overlapEnd > overlapStart) newBytes -= overlapEnd - overlapStart;
-		mergedStart = Math.min(mergedStart, s);
-		mergedEnd = Math.max(mergedEnd, e);
-	}
-	if (!inserted) next.push([mergedStart, mergedEnd]);
-	intervals.length = 0;
-	for (const iv of next) intervals.push(iv);
-	return Math.max(0, newBytes);
-}
-function readHourlySharedBytes() {
-	if (typeof window === "undefined") return 0;
-	try {
-		const raw = window.localStorage.getItem(SESSION_SHARED_STORAGE_KEY);
-		if (!raw) return 0;
-		const parsed = JSON.parse(raw);
-		if (!parsed.resetAtMs || Date.now() >= parsed.resetAtMs) {
-			window.localStorage.removeItem(SESSION_SHARED_STORAGE_KEY);
-			return 0;
-		}
-		return Math.max(0, Number(parsed.bytes || 0) || 0);
-	} catch {
-		return 0;
-	}
-}
-function addHourlySharedBytes(delta) {
-	if (typeof window === "undefined" || delta <= 0) return readHourlySharedBytes();
-	try {
-		const now = Date.now();
-		const raw = window.localStorage.getItem(SESSION_SHARED_STORAGE_KEY);
-		let resetAtMs = now + 36e5;
-		let bytes = 0;
-		if (raw) {
-			const parsed = JSON.parse(raw);
-			if (parsed.resetAtMs && now < parsed.resetAtMs) {
-				resetAtMs = parsed.resetAtMs;
-				bytes = Math.max(0, Number(parsed.bytes || 0) || 0);
-			}
-		}
-		bytes += delta;
-		window.localStorage.setItem(SESSION_SHARED_STORAGE_KEY, JSON.stringify({
-			resetAtMs,
-			bytes
-		}));
-		return bytes;
-	} catch {
-		return 0;
-	}
-}
-var P2pSwarmClient = class {
-	constructor(options) {
-		this.options = options;
-		this.peers = /* @__PURE__ */ new Map();
-		this.bannedPeers = /* @__PURE__ */ new Set();
-		this.chunkCache = /* @__PURE__ */ new Map();
-		this.inFlightChunks = /* @__PURE__ */ new Map();
-		this.peerPendingRequests = /* @__PURE__ */ new Map();
-		this.ws = null;
-		this.signalPingTimer = null;
-		this.peerLivenessTimer = null;
-		this.reconnectGraceTimer = null;
-		this.destroyed = false;
-		this.selfPeerId = "";
-		this.roomSize = 0;
-		this.seedersCount = 0;
-		this.iceServers = [];
-		this.stage = "idle";
-		this.playbackStarted = false;
-		this.downloadComplete = false;
-		this.cacheBytes = 0;
-		this.p2pBytesReceived = 0;
-		this.p2pBytesUploaded = 0;
-		this.peerFailures = 0;
-		this.corruptChunksRejected = 0;
-		this.relayCandidatesBlocked = 0;
-		this.iceFailedCount = 0;
-		this.dcClosedCount = 0;
-		this.wsDisconnected = false;
-		this.neighborAttemptedCount = 0;
-		this.seedDiscoveryStartedAtMs = 0;
-		this.chunksRequested = 0;
-		this.chunksReceived = 0;
-		this.retriesCount = 0;
-		this.hashErrors = 0;
-		this.localSeedState = "none";
-		this.uploadWindowStartMs = Date.now();
-		this.uploadWindowBytes = 0;
-		this.lastManifestStatusSentAtMs = 0;
-		this.chunksSinceLastManifestStatus = 0;
-		this.readyWaiters = [];
-		this.videoId = options.videoId;
-		this.role = options.role;
-		this.manifest = options.manifest;
-		this.signalToken = options.signalToken;
-		this.limits = {
-			...DEFAULT_P2P_RESOURCE_LIMITS,
-			...options.limits || {}
-		};
-		this.prefs = getP2pPreferences();
-		this.iceServers = sanitizeStunOnlyIceServers(options.iceServers || []);
-		if (Array.isArray(options.initialChunks)) options.initialChunks.forEach((ab, idx) => {
-			if (ab && ab.byteLength > 0) {
-				this.chunkCache.set(idx, ab);
-				this.cacheBytes += ab.byteLength;
-			}
-		});
-		else if (options.initialChunks instanceof Map) {
-			for (const [idx, ab] of options.initialChunks.entries()) if (ab && ab.byteLength > 0) {
-				this.chunkCache.set(idx, ab);
-				this.cacheBytes += ab.byteLength;
-			}
-		}
-		this.constraintWatcher = new DeviceConstraintWatcher(() => {
-			this.emitTelemetry();
-		});
-	}
-	setStage(next) {
-		if (this.stage === next) return;
-		this.stage = next;
-		this.options.onStageChange?.(next);
-		this.emitTelemetry();
-	}
-	getVerifiedDirectPeerCount() {
-		let cnt = 0;
-		for (const peer of this.peers.values()) if (peer.iceDirectVerified && peer.pingVerified && peer.dc && peer.dc.readyState === "open") cnt += 1;
-		return cnt;
-	}
-	getTelemetry() {
-		const evalRes = this.getConstraintStatus();
-		const verifiedDirectPeers = this.getVerifiedDirectPeerCount();
-		let connectedPeers = 0;
-		for (const p of this.peers.values()) if (p.dc?.readyState === "open") connectedPeers += 1;
-		let sctpMaxMessageSize;
-		const iceStates = [];
-		for (const p of this.peers.values()) {
-			if (p.pc?.iceConnectionState) iceStates.push(p.pc.iceConnectionState);
-			const maxMsg = p.pc?.sctp?.maxMessageSize;
-			if (typeof maxMsg === "number" && Number.isFinite(maxMsg) && maxMsg > 0) sctpMaxMessageSize = sctpMaxMessageSize === void 0 ? maxMsg : Math.min(sctpMaxMessageSize, maxMsg);
-		}
-		const visibilityState = typeof document !== "undefined" ? document.visibilityState : void 0;
-		return {
-			mode: this.stage === "blocked" ? "p2p_blocked" : "p2p_direct",
-			stage: this.stage,
-			constraintReason: evalRes.reason,
-			connectedPeers,
-			verifiedDirectPeers,
-			roomSize: this.roomSize,
-			seedersCount: this.seedersCount,
-			p2pBytesReceived: this.p2pBytesReceived,
-			p2pBytesUploaded: this.p2pBytesUploaded,
-			chunksVerified: this.chunkCache.size,
-			chunksTotal: this.manifest.chunkCount,
-			cacheBytes: this.cacheBytes,
-			cacheCapBytes: this.limits.maxCacheBytes,
-			peerFailures: this.peerFailures,
-			corruptChunksRejected: this.corruptChunksRejected,
-			relayCandidatesBlocked: this.relayCandidatesBlocked,
-			...this.seedDiscoveryMs !== void 0 ? { seedDiscoveryMs: this.seedDiscoveryMs } : {},
-			...this.iceConnectMs !== void 0 ? { iceConnectMs: this.iceConnectMs } : {},
-			...this.downloadTotalMs !== void 0 ? { downloadTotalMs: this.downloadTotalMs } : {},
-			chunksRequested: this.chunksRequested,
-			chunksReceived: this.chunksReceived,
-			retriesCount: this.retriesCount,
-			hashErrors: this.hashErrors,
-			localSeedState: this.localSeedState,
-			...this.lastChunkError ? { lastChunkError: this.lastChunkError } : {},
-			...sctpMaxMessageSize !== void 0 ? { sctpMaxMessageSize } : {},
-			...iceStates.length > 0 ? { iceStates } : {},
-			...visibilityState ? { visibilityState } : {},
-			...this.lastFailureReason ? { failureReason: this.lastFailureReason } : {},
-			...this.stage === "blocked" && this.lastFailureReason ? { blockReason: this.lastFailureReason } : {},
-			...this.lastDiagnosticMessage ? { diagnosticMessage: this.lastDiagnosticMessage } : {}
-		};
-	}
-	recordFailure(reason, detail) {
-		const diag = detail || getP2pFailureDiagnostic(reason);
-		this.lastFailureReason = reason;
-		this.lastDiagnosticMessage = diag;
-		return new P2pConnectionError(reason, diag, P2P_UNAVAILABLE_BLOCK_MESSAGE);
-	}
-	diagnoseConnectFailure() {
-		if (this.wsDisconnected) return this.recordFailure("ws_disconnected");
-		if (this.relayCandidatesBlocked > 0 && this.getVerifiedDirectPeerCount() === 0) return this.recordFailure("relay_forbidden");
-		if (this.dcClosedCount > 0 && this.iceFailedCount === 0) return this.recordFailure("datachannel_closed");
-		if (this.iceFailedCount > 0) return this.recordFailure("ice_failed");
-		if (this.roomSize <= 1 && this.neighborAttemptedCount === 0) return this.recordFailure("no_peers");
-		if (this.seedersCount === 0) return this.recordFailure("no_seeders");
-		if (this.neighborAttemptedCount > 0) return this.recordFailure("ice_failed");
-		return this.recordFailure("no_seeders");
-	}
-	diagnoseTransferFailure() {
-		if (this.wsDisconnected) return this.recordFailure("ws_disconnected");
-		if (this.corruptChunksRejected > 0) return this.recordFailure("missing_or_corrupt_chunks");
-		if (this.relayCandidatesBlocked > 0 && this.getVerifiedDirectPeerCount() === 0) return this.recordFailure("relay_forbidden");
-		if (this.dcClosedCount > 0 && this.getVerifiedDirectPeerCount() === 0) return this.recordFailure("datachannel_closed");
-		if (this.seedersCount === 0 && this.getVerifiedDirectPeerCount() === 0) return this.recordFailure("no_seeders");
-		if (this.getVerifiedDirectPeerCount() === 0) return this.recordFailure(this.iceFailedCount > 0 ? "ice_failed" : "datachannel_closed");
-		const detailSuffix = this.lastChunkError ? ` (${this.lastChunkError})` : "";
-		return this.recordFailure("datachannel_closed", `Transferencia interrumpida o agotada por tiempo de espera sin errores de integridad SHA-256.${detailSuffix}`);
-	}
-	hasVerifiedChunkSource() {
-		for (const peer of this.peers.values()) {
-			if (this.bannedPeers.has(peer.peerId)) continue;
-			if (!peer.iceDirectVerified || !peer.pingVerified) continue;
-			if (!peer.dc || peer.dc.readyState !== "open") continue;
-			if (peer.haveChunks.size > 0 || peer.canSeed && peer.haveChunkCount > 0) return true;
-		}
-		return false;
-	}
-	emitTelemetry() {
-		if (this.destroyed) return;
-		this.options.onTelemetry?.(this.getTelemetry());
-	}
-	getConstraintStatus() {
-		const snapshot = this.constraintWatcher.getSnapshot();
-		const webrtcSupported = snapshot.webrtcSupported || typeof this.options.createPeerConnection === "function";
-		return evaluateP2pConstraints({
-			prefs: this.prefs,
-			runtime: {
-				...snapshot,
-				webrtcSupported
-			},
-			uploadedBytesThisHour: readHourlySharedBytes()
-		});
-	}
-	markPlaybackStarted() {
-		this.playbackStarted = true;
-	}
-	isDownloadComplete() {
-		return this.downloadComplete && this.hasAllChunks();
-	}
-	hasAllChunks() {
-		return this.chunkCache.size >= this.manifest.chunkCount;
-	}
-	getVerifiedChunk(idx) {
-		return this.chunkCache.get(idx);
-	}
-	async connectAndVerify() {
-		if (this.destroyed) throw this.recordFailure("ws_disconnected", "Cliente P2P detenido antes de conectar.");
-		if (!isValidP2pManifest(this.manifest)) {
-			this.setStage("blocked");
-			throw this.recordFailure("invalid_manifest");
-		}
-		if (!this.getConstraintStatus().canReceiveP2p) {
-			this.setStage("blocked");
-			throw this.recordFailure("webrtc_unsupported");
-		}
-		this.lastFailureReason = void 0;
-		this.lastDiagnosticMessage = void 0;
-		this.wsDisconnected = false;
-		this.iceFailedCount = 0;
-		this.dcClosedCount = 0;
-		this.neighborAttemptedCount = 0;
-		this.seedDiscoveryStartedAtMs = Date.now();
-		this.localSeedState = this.role === "seed" ? "VERIFIED" : "none";
-		this.setStage("signaling");
-		await this.openSignalingSocket();
-		if (this.role === "seed") {
-			if (this.chunkCache.size < this.manifest.chunkCount) {
-				this.localSeedState = "none";
-				this.setStage("blocked");
-				throw this.recordFailure("missing_or_corrupt_chunks", `Semilla incompleta (${this.chunkCache.size}/${this.manifest.chunkCount} fragmentos).`);
-			}
-			this.localSeedState = "AVAILABLE";
-			this.seedDiscoveryMs = Math.max(0, Date.now() - this.seedDiscoveryStartedAtMs);
-			this.setStage("ready");
-			this.startPeerLivenessLoop();
-			return;
-		}
-		if (this.hasVerifiedChunkSource()) {
-			this.seedDiscoveryMs = Math.max(0, Date.now() - this.seedDiscoveryStartedAtMs);
-			this.setStage("verifying_fragments");
-			this.startPeerLivenessLoop();
-			return;
-		}
-		this.setStage("discovering_peers");
-		if (!await new Promise((resolve, reject) => {
-			const timeout = setTimeout(() => {
-				resolve(this.hasVerifiedChunkSource());
-			}, this.limits.peerConnectTimeoutMs);
-			this.readyWaiters.push({
-				resolve: (val) => {
-					clearTimeout(timeout);
-					resolve(val);
-				},
-				reject: (err) => {
-					clearTimeout(timeout);
-					reject(err);
-				}
-			});
-		}) || this.destroyed || !this.hasVerifiedChunkSource()) {
-			this.setStage("blocked");
-			throw this.diagnoseConnectFailure();
-		}
-		this.seedDiscoveryMs = Math.max(0, Date.now() - this.seedDiscoveryStartedAtMs);
-		this.setStage("verifying_fragments");
-		this.startPeerLivenessLoop();
-	}
-	async fetchAllChunksDirect(onChunkVerified) {
-		const startedAtMs = Date.now();
-		const total = this.manifest.chunkCount;
-		const concurrency = Math.max(1, Math.min(this.limits.maxConcurrentChunkRequests, total));
-		let nextIdx = 0;
-		let firstError = null;
-		const worker = async () => {
-			while (!this.destroyed && firstError === null) {
-				const idx = nextIdx++;
-				if (idx >= total) return;
-				try {
-					await this.fetchChunkWithRetry(idx);
-					onChunkVerified?.(this.chunkCache.size, total);
-				} catch (err) {
-					if (firstError === null) firstError = err;
-					return;
-				}
-			}
-		};
-		await Promise.all(Array.from({ length: concurrency }, () => worker()));
-		if (firstError !== null) throw firstError;
-		if (this.destroyed || this.chunkCache.size < total) throw this.diagnoseTransferFailure();
-		const orderedBuffers = [];
-		let totalAccumulated = 0;
-		for (let i = 0; i < total; i += 1) {
-			const buf = this.chunkCache.get(i);
-			const expectedLen = getExpectedChunkByteLength(this.manifest, i);
-			if (!buf || buf.byteLength !== expectedLen) throw this.recordFailure("missing_or_corrupt_chunks");
-			orderedBuffers.push(buf);
-			totalAccumulated += buf.byteLength;
-		}
-		if (totalAccumulated !== this.manifest.totalBytes) throw this.recordFailure("missing_or_corrupt_chunks", `Tamaño reconstruido inválido (${totalAccumulated}/${this.manifest.totalBytes} B).`);
-		const expectedFileHash = normalizeHexSha256(this.manifest.fileHash);
-		if (expectedFileHash) {
-			const merged = new Uint8Array(totalAccumulated);
-			let off = 0;
-			for (const buf of orderedBuffers) {
-				merged.set(new Uint8Array(buf), off);
-				off += buf.byteLength;
-			}
-			if (await sha256Hex(merged) !== expectedFileHash) {
-				this.hashErrors += 1;
-				this.corruptChunksRejected += 1;
-				throw this.recordFailure("missing_or_corrupt_chunks", "El hash SHA-256 del archivo reconstruido no coincide con el manifiesto.");
-			}
-		}
-		this.clearReconnectGraceTimer();
-		this.downloadComplete = true;
-		this.localSeedState = "VERIFIED";
-		this.downloadTotalMs = Math.max(0, Date.now() - startedAtMs);
-		this.setStage("ready");
-		this.playbackStarted = true;
-		return new Blob(orderedBuffers, { type: this.manifest.mimeType || "video/mp4" });
-	}
-	async fetchChunkWithRetry(idx) {
-		const cached = this.chunkCache.get(idx);
-		if (cached) return cached;
-		const existing = this.inFlightChunks.get(idx);
-		if (existing) return existing;
-		const promise = (async () => {
-			const startedWaitAtMs = Date.now();
-			const maxGraceMs = Math.max(400, this.limits.reconnectGraceMs);
-			let attempts = 0;
-			const maxAttempts = 6;
-			let sawMissOrCorrupt = false;
-			let noSourceSinceMs = null;
-			while (attempts < maxAttempts && !this.destroyed) {
-				const candidatePeers = this.pickPeersForChunk(idx);
-				if (candidatePeers.length === 0) {
-					if (this.hasEligibleChunkPeer(idx)) {
-						noSourceSinceMs = null;
-						if (this.stage === "reconnecting" && !this.downloadComplete) this.setStage("verifying_fragments");
-						await new Promise((r) => setTimeout(r, 50));
-						continue;
-					}
-					if (noSourceSinceMs === null) {
-						noSourceSinceMs = Date.now();
-						if (this.stage !== "blocked" && !this.downloadComplete) this.setStage("reconnecting");
-					}
-					if (Date.now() - noSourceSinceMs >= maxGraceMs || Date.now() - startedWaitAtMs >= maxGraceMs + this.limits.fragmentTimeoutMs * 2) {
-						this.lastChunkError = `no_candidate_peer chunk#${idx}`;
-						break;
-					}
-					await new Promise((r) => setTimeout(r, 150));
-					continue;
-				}
-				noSourceSinceMs = null;
-				if (this.stage === "reconnecting" && !this.downloadComplete) this.setStage("verifying_fragments");
-				attempts += 1;
-				if (attempts > 1) {
-					this.retriesCount += 1;
-					if (candidatePeers[0].unresponsiveUntilMs > Date.now()) {
-						const backoffMs = Math.min(1e3, 200 * attempts);
-						await new Promise((r) => setTimeout(r, backoffMs));
-						if (this.destroyed) break;
-					}
-				}
-				const chosen = candidatePeers[0];
-				try {
-					this.chunksRequested += 1;
-					return await this.requestChunkFromPeer(chosen, idx);
-				} catch (err) {
-					const errMsg = err instanceof Error ? err.message : String(err || "unknown");
-					this.lastChunkError = `chunk#${idx}: ${errMsg.slice(0, 140)}`;
-					if (errMsg.includes("SHA-256")) {
-						sawMissOrCorrupt = true;
-						this.hashErrors += 1;
-					} else if (errMsg.includes("no tiene el fragmento")) {
-						sawMissOrCorrupt = true;
-						chosen.haveChunks.delete(idx);
-						chosen.haveChunkCount = chosen.haveChunks.size;
-					} else chosen.unresponsiveUntilMs = Date.now() + 1500;
-					this.peerFailures += 1;
-					this.emitTelemetry();
-				}
-			}
-			const typedErr = sawMissOrCorrupt ? this.recordFailure("missing_or_corrupt_chunks") : this.diagnoseTransferFailure();
-			if (!this.isDownloadComplete()) {
-				this.setStage("blocked");
-				this.options.onMidPlaybackLoss?.(P2P_UNAVAILABLE_BLOCK_MESSAGE, typedErr.reason, typedErr.diagnosticMessage);
-			}
-			throw typedErr;
-		})();
-		this.inFlightChunks.set(idx, promise);
-		try {
-			return await promise;
-		} finally {
-			this.inFlightChunks.delete(idx);
-		}
-	}
-	peerHasChunk(peer, idx) {
-		return peer.haveChunks.has(idx) || peer.role === "seed" && peer.canSeed && peer.haveChunkCount >= this.manifest.chunkCount;
-	}
-	hasEligibleChunkPeer(idx) {
-		for (const peer of this.peers.values()) {
-			if (this.bannedPeers.has(peer.peerId)) continue;
-			if (!peer.iceDirectVerified || !peer.pingVerified) continue;
-			if (!peer.dc || peer.dc.readyState !== "open") continue;
-			if (this.peerHasChunk(peer, idx)) return true;
-		}
-		return false;
-	}
-	pickPeersForChunk(idx) {
-		const now = Date.now();
-		const ready = [];
-		const coolingDown = [];
-		for (const peer of this.peers.values()) {
-			if (this.bannedPeers.has(peer.peerId)) continue;
-			if (!peer.iceDirectVerified || !peer.pingVerified) continue;
-			if (!peer.dc || peer.dc.readyState !== "open") continue;
-			if (peer.inFlightRequests >= this.limits.maxConcurrentRequestsPerPeer) continue;
-			if (!this.peerHasChunk(peer, idx)) continue;
-			if (peer.unresponsiveUntilMs > now) coolingDown.push(peer);
-			else ready.push(peer);
-		}
-		const pool = ready.length > 0 ? ready : coolingDown;
-		pool.sort((a, b) => {
-			if (a.inFlightRequests !== b.inFlightRequests) return a.inFlightRequests - b.inFlightRequests;
-			if (a.role !== b.role) return a.role === "seed" ? -1 : 1;
-			return a.rttMs - b.rttMs;
-		});
-		return pool;
-	}
-	resetPendingRequestTimer(peer, reqId) {
-		const pending = this.peerPendingRequests.get(reqId);
-		if (!pending || pending.peerId !== peer.peerId) return;
-		const remainingTotalMs = Math.max(this.limits.fragmentTimeoutMs * 4, 2e4) - (Date.now() - pending.startedAtMs);
-		if (remainingTotalMs <= 0) return;
-		const nextWaitMs = Math.min(this.limits.fragmentTimeoutMs, remainingTotalMs);
-		clearTimeout(pending.timer);
-		pending.timer = setTimeout(() => {
-			this.expirePendingRequest(peer, reqId, pending.idx);
-		}, nextWaitMs);
-	}
-	expirePendingRequest(peer, reqId, idx) {
-		const pending = this.peerPendingRequests.get(reqId);
-		if (!pending || pending.peerId !== peer.peerId) return;
-		this.peerPendingRequests.delete(reqId);
-		clearTimeout(pending.timer);
-		this.clearIncomingTransfer(peer, reqId);
-		try {
-			if (peer.dc && peer.dc.readyState === "open") peer.dc.send(JSON.stringify({
-				t: "cancel",
-				id: reqId,
-				videoId: this.videoId,
-				idx
-			}));
-		} catch {}
-		pending.reject(/* @__PURE__ */ new Error(`Timeout solicitando fragmento #${idx}`));
-	}
-	requestChunkFromPeer(peer, idx) {
-		return new Promise((resolve, reject) => {
-			if (!peer.dc || peer.dc.readyState !== "open") {
-				reject(/* @__PURE__ */ new Error("DataChannel cerrada"));
-				return;
-			}
-			const reqId = `req_${idx}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
-			peer.inFlightRequests += 1;
-			const entry = {
-				idx,
-				peerId: peer.peerId,
-				startedAtMs: Date.now(),
-				resolve: (buf) => {
-					clearTimeout(entry.timer);
-					peer.inFlightRequests = Math.max(0, peer.inFlightRequests - 1);
-					resolve(buf);
-				},
-				reject: (err) => {
-					clearTimeout(entry.timer);
-					peer.inFlightRequests = Math.max(0, peer.inFlightRequests - 1);
-					reject(err);
-				},
-				timer: setTimeout(() => {
-					this.expirePendingRequest(peer, reqId, idx);
-				}, this.limits.fragmentTimeoutMs)
-			};
-			this.peerPendingRequests.set(reqId, entry);
-			try {
-				peer.dc.send(JSON.stringify({
-					t: "req",
-					id: reqId,
-					videoId: this.videoId,
-					idx
-				}));
-			} catch (err) {
-				this.peerPendingRequests.delete(reqId);
-				clearTimeout(entry.timer);
-				peer.inFlightRequests = Math.max(0, peer.inFlightRequests - 1);
-				reject(err instanceof Error ? err : /* @__PURE__ */ new Error("Error enviando petición P2P"));
-			}
-		});
-	}
-	openSignalingSocket() {
-		return new Promise((resolve, reject) => {
-			let resolved = false;
-			const wsUrl = this.options.signalUrl || resolveWsSignalUrl("/api/p2p/signal");
-			const ws = this.options.createWebSocket ? this.options.createWebSocket(wsUrl) : new WebSocket(wsUrl);
-			this.ws = ws;
-			const connectTimeout = setTimeout(() => {
-				if (!resolved) {
-					resolved = true;
-					this.wsDisconnected = true;
-					reject(this.recordFailure("ws_disconnected", "Tiempo de espera agotado conectando al WebSocket de señalización."));
-				}
-			}, this.limits.peerConnectTimeoutMs);
-			ws.onopen = () => {
-				if (this.destroyed) return;
-				this.sendSignal({
-					type: "join",
-					videoId: this.videoId,
-					role: this.role,
-					signalToken: this.signalToken,
-					canSeed: this.role === "seed" || this.chunkCache.size > 0,
-					haveChunkCount: this.chunkCache.size,
-					manifestHash: this.manifest.manifestHash
-				});
-			};
-			ws.onmessage = (ev) => {
-				if (this.destroyed) return;
-				let msg;
-				try {
-					msg = JSON.parse(String(ev.data));
-				} catch {
-					return;
-				}
-				if (msg.type === "error") {
-					if (msg.code === "UNAUTHORIZED_PEER" || msg.code === "INVALID_VIDEO_ID") {
-						clearTimeout(connectTimeout);
-						const errObj = this.recordFailure("invalid_manifest", msg.message || void 0);
-						if (!resolved) {
-							resolved = true;
-							reject(errObj);
-						}
-						this.setStage("blocked");
-						return;
-					}
-					if (msg.code === "TURN_RELAY_FORBIDDEN") {
-						this.relayCandidatesBlocked += 1;
-						this.emitTelemetry();
-					}
-					return;
-				}
-				if (msg.type === "joined") {
-					clearTimeout(connectTimeout);
-					this.selfPeerId = msg.peerId;
-					this.roomSize = msg.roomSize;
-					this.seedersCount = Number(msg.seedersCount || 0);
-					if (Array.isArray(msg.iceServers) && msg.iceServers.length > 0) this.iceServers = sanitizeStunOnlyIceServers(msg.iceServers);
-					if (!this.signalPingTimer) this.signalPingTimer = setInterval(() => {
-						this.sendSignal({ type: "ping" });
-					}, SIGNAL_PING_INTERVAL_MS);
-					for (const neighbor of msg.peers || []) this.maybeConnectNeighbor(neighbor);
-					this.emitTelemetry();
-					if (!resolved) {
-						resolved = true;
-						resolve();
-					}
-					return;
-				}
-				if (msg.type === "peer_joined") {
-					this.roomSize = msg.roomSize;
-					if (typeof msg.seedersCount === "number") this.seedersCount = msg.seedersCount;
-					this.maybeConnectNeighbor({
-						peerId: msg.peerId,
-						role: msg.role,
-						canSeed: msg.canSeed,
-						haveChunkCount: msg.haveChunkCount,
-						manifestHash: msg.manifestHash
-					});
-					this.emitTelemetry();
-					return;
-				}
-				if (msg.type === "peer_caps") {
-					if (typeof msg.seedersCount === "number") this.seedersCount = msg.seedersCount;
-					const existing = this.peers.get(msg.peerId);
-					if (existing) {
-						if (msg.manifestHash && msg.manifestHash !== this.manifest.manifestHash) return;
-						if (msg.role) existing.role = msg.role;
-						if (typeof msg.canSeed === "boolean") existing.canSeed = msg.canSeed;
-						if (typeof msg.haveChunkCount === "number") {
-							existing.haveChunkCount = Math.max(0, msg.haveChunkCount);
-							if (existing.haveChunkCount === 0 || !existing.canSeed) existing.haveChunks.clear();
-							else if (existing.role === "seed" && existing.canSeed && existing.haveChunkCount >= this.manifest.chunkCount && existing.haveChunks.size === 0) for (let i = 0; i < this.manifest.chunkCount; i += 1) existing.haveChunks.add(i);
-						}
-						this.maybeCompletePeerVerification(existing);
-					}
-					this.emitTelemetry();
-					return;
-				}
-				if (msg.type === "peer_left") {
-					this.roomSize = msg.roomSize;
-					if (typeof msg.seedersCount === "number") this.seedersCount = msg.seedersCount;
-					this.teardownPeer(msg.peerId);
-					this.handlePeerCountChange();
-					return;
-				}
-				if (msg.type === "room_closed") {
-					if (this.role === "peer" && !this.isDownloadComplete()) {
-						const errObj = this.recordFailure("no_seeders", "La sala P2P se cerró porque el turno terminó o no hay fuente activa.");
-						this.setStage("blocked");
-						this.options.onMidPlaybackLoss?.(P2P_UNAVAILABLE_BLOCK_MESSAGE, errObj.reason, errObj.diagnosticMessage);
-					}
-					return;
-				}
-				if (msg.type === "signal" && msg.data) this.handleIncomingSignal(msg.fromPeerId, msg.data);
-			};
-			ws.onerror = () => {
-				clearTimeout(connectTimeout);
-				this.wsDisconnected = true;
-				const errObj = this.recordFailure("ws_disconnected", "Error de conexión en WebSocket de señalización P2P.");
-				if (!resolved) {
-					resolved = true;
-					reject(errObj);
-				}
-				const waiters = this.readyWaiters.splice(0, this.readyWaiters.length);
-				for (const w of waiters) w.reject(errObj);
-			};
-			ws.onclose = () => {
-				clearTimeout(connectTimeout);
-				this.wsDisconnected = true;
-				if (this.signalPingTimer) {
-					clearInterval(this.signalPingTimer);
-					this.signalPingTimer = null;
-				}
-				const errObj = this.recordFailure("ws_disconnected", "WebSocket de señalización P2P cerrado inesperadamente.");
-				if (!resolved) {
-					resolved = true;
-					reject(errObj);
-				}
-				const waiters = this.readyWaiters.splice(0, this.readyWaiters.length);
-				for (const w of waiters) w.reject(errObj);
-			};
-		});
-	}
-	sendSignal(payload) {
-		if (!this.ws || this.ws.readyState !== 1) return;
-		try {
-			this.ws.send(JSON.stringify(payload));
-		} catch {}
-	}
-	maybeConnectNeighbor(neighbor) {
-		if (!neighbor.peerId || neighbor.peerId === this.selfPeerId) return;
-		if (this.bannedPeers.has(neighbor.peerId)) return;
-		if (neighbor.manifestHash && neighbor.manifestHash !== this.manifest.manifestHash) return;
-		const existing = this.peers.get(neighbor.peerId);
-		if (existing) {
-			if (neighbor.role === "seed") existing.role = "seed";
-			if (typeof neighbor.canSeed === "boolean") existing.canSeed = neighbor.canSeed;
-			if (typeof neighbor.haveChunkCount === "number") existing.haveChunkCount = Math.max(existing.haveChunkCount, neighbor.haveChunkCount);
-			if (existing.role === "seed" && existing.canSeed && existing.haveChunkCount >= this.manifest.chunkCount && existing.haveChunks.size === 0) for (let i = 0; i < this.manifest.chunkCount; i += 1) existing.haveChunks.add(i);
-			this.maybeCompletePeerVerification(existing);
-			return;
-		}
-		if (this.peers.size >= this.limits.maxPeerConnections) return;
-		const initiator = this.selfPeerId < neighbor.peerId;
-		this.neighborAttemptedCount += 1;
-		const session = this.createPeerSession(neighbor, !initiator);
-		if (initiator) this.initiateOffer(session);
-	}
-	createPeerSession(neighbor, polite) {
-		const config = {
-			iceServers: this.iceServers,
-			iceTransportPolicy: "all"
-		};
-		const pc = this.options.createPeerConnection ? this.options.createPeerConnection(config) : new RTCPeerConnection(config);
-		const session = {
-			peerId: neighbor.peerId,
-			role: neighbor.role === "seed" ? "seed" : "peer",
-			canSeed: Boolean(neighbor.canSeed),
-			haveChunkCount: Number(neighbor.haveChunkCount || 0),
-			haveChunks: /* @__PURE__ */ new Set(),
-			pc,
-			dc: null,
-			polite,
-			makingOffer: false,
-			ignoreOffer: false,
-			iceDirectVerified: false,
-			pingVerified: false,
-			remoteDescriptionSet: false,
-			pendingIceCandidates: [],
-			rttMs: 999,
-			inFlightRequests: 0,
-			unresponsiveUntilMs: 0,
-			iceStartedAtMs: Date.now(),
-			pendingPing: null,
-			incomingTransfers: /* @__PURE__ */ new Map(),
-			incomingMsgChain: Promise.resolve(),
-			pendingBlobDecodes: 0,
-			sendChain: Promise.resolve(),
-			cancelledRequestIds: /* @__PURE__ */ new Set(),
-			badStrikeCount: 0,
-			lastDataReceivedAtMs: Date.now()
-		};
-		if (session.role === "seed" && session.canSeed && session.haveChunkCount >= this.manifest.chunkCount) for (let i = 0; i < this.manifest.chunkCount; i += 1) session.haveChunks.add(i);
-		pc.onicecandidate = (ev) => {
-			if (!ev.candidate || this.destroyed) return;
-			if (containsRelayIceCandidate(String(ev.candidate.candidate || ""))) {
-				this.relayCandidatesBlocked += 1;
-				this.emitTelemetry();
-				return;
-			}
-			this.sendSignal({
-				type: "signal",
-				targetPeerId: session.peerId,
-				data: { candidate: ev.candidate }
-			});
-		};
-		pc.oniceconnectionstatechange = () => {
-			const st = pc.iceConnectionState;
-			if (st === "connected" || st === "completed") this.verifyPeerDirectIce(session);
-			else if (st === "failed" || st === "closed") {
-				if (st === "failed" && !session.closingExpected && !this.destroyed) this.iceFailedCount += 1;
-				this.teardownPeer(session.peerId);
-				this.handlePeerCountChange();
-			}
-		};
-		pc.ondatachannel = (ev) => {
-			this.bindDataChannel(session, ev.channel);
-		};
-		this.peers.set(session.peerId, session);
-		return session;
-	}
-	async initiateOffer(session) {
-		try {
-			this.setStage("negotiating_webrtc");
-			const dc = session.pc.createDataChannel(DC_LABEL, { ordered: true });
-			this.bindDataChannel(session, dc);
-			session.makingOffer = true;
-			const offer = await session.pc.createOffer();
-			if (offer.sdp && containsRelayIceCandidate(offer.sdp)) {
-				this.relayCandidatesBlocked += 1;
-				this.banPeer(session.peerId, "SDP contiene candidato relay/TURN");
-				return;
-			}
-			await session.pc.setLocalDescription(offer);
-			this.sendSignal({
-				type: "signal",
-				targetPeerId: session.peerId,
-				data: { sdp: offer }
-			});
-		} catch {
-			this.teardownPeer(session.peerId);
-		} finally {
-			session.makingOffer = false;
-		}
-	}
-	async handleIncomingSignal(fromPeerId, data) {
-		if (this.bannedPeers.has(fromPeerId)) return;
-		let session = this.peers.get(fromPeerId);
-		if (!session) {
-			if (this.peers.size >= this.limits.maxPeerConnections) return;
-			const polite = this.selfPeerId >= fromPeerId;
-			session = this.createPeerSession({ peerId: fromPeerId }, polite);
-		}
-		try {
-			if (data.sdp) {
-				if (data.sdp.sdp && containsRelayIceCandidate(data.sdp.sdp)) {
-					this.relayCandidatesBlocked += 1;
-					this.banPeer(fromPeerId, "SDP remoto contiene candidato relay/TURN");
-					return;
-				}
-				const offerCollision = Boolean(data.sdp.type === "offer" && (session.makingOffer || session.pc.signalingState === "have-local-offer"));
-				session.ignoreOffer = !session.polite && offerCollision;
-				if (session.ignoreOffer) return;
-				await session.pc.setRemoteDescription(data.sdp);
-				session.remoteDescriptionSet = true;
-				if (session.pendingIceCandidates.length > 0) {
-					const queued = session.pendingIceCandidates.splice(0, session.pendingIceCandidates.length);
-					for (const queuedCand of queued) try {
-						await session.pc.addIceCandidate(queuedCand);
-					} catch {}
-				}
-				if (data.sdp.type === "offer") {
-					this.setStage("negotiating_webrtc");
-					const answer = await session.pc.createAnswer();
-					if (answer.sdp && containsRelayIceCandidate(answer.sdp)) {
-						this.relayCandidatesBlocked += 1;
-						this.banPeer(fromPeerId, "Respuesta local contiene relay/TURN");
-						return;
-					}
-					await session.pc.setLocalDescription(answer);
-					this.sendSignal({
-						type: "signal",
-						targetPeerId: fromPeerId,
-						data: { sdp: answer }
-					});
-				}
-			} else if (data.candidate) {
-				if (containsRelayIceCandidate(data.candidate.candidate)) {
-					this.relayCandidatesBlocked += 1;
-					this.banPeer(fromPeerId, "Candidato ICE relay/TURN bloqueado");
-					return;
-				}
-				if (!session.ignoreOffer) {
-					if (!session.remoteDescriptionSet) {
-						if (session.pendingIceCandidates.length < 64) session.pendingIceCandidates.push(data.candidate);
-					} else await session.pc.addIceCandidate(data.candidate);
-				}
-			}
-		} catch {
-			this.peerFailures += 1;
-			this.emitTelemetry();
-		}
-	}
-	async verifyPeerDirectIce(session) {
-		if (this.destroyed || !this.peers.has(session.peerId)) return false;
-		this.setStage("verifying_ice_direct");
-		try {
-			const stats = await session.pc.getStats();
-			const entries = /* @__PURE__ */ new Map();
-			for (const [id, report] of stats) entries.set(id, report);
-			let selectedPair = null;
-			for (const report of entries.values()) if (report.type === "transport" && typeof report.selectedCandidatePairId === "string") {
-				const foundPair = entries.get(report.selectedCandidatePairId);
-				if (foundPair && foundPair.type === "candidate-pair") {
-					selectedPair = foundPair;
-					break;
-				}
-			}
-			if (!selectedPair) {
-				for (const report of entries.values()) if (report.type === "candidate-pair" && (report.nominated === true && report.state === "succeeded" || report.selected === true || report.state === "succeeded")) {
-					selectedPair = report;
-					if (report.nominated === true && report.state === "succeeded" || report.selected === true) break;
-				}
-			}
-			if (!selectedPair) return false;
-			const localCand = entries.get(String(selectedPair.localCandidateId || ""));
-			const remoteCand = entries.get(String(selectedPair.remoteCandidateId || ""));
-			const localType = String(localCand?.candidateType || "").toLowerCase();
-			const remoteType = String(remoteCand?.candidateType || "").toLowerCase();
-			const allowedDirect = /* @__PURE__ */ new Set([
-				"host",
-				"srflx",
-				"prflx"
-			]);
-			if (localType === "relay" || remoteType === "relay") {
-				this.relayCandidatesBlocked += 1;
-				this.banPeer(session.peerId, "Ruta ICE relay detectada");
-				return false;
-			}
-			if (!allowedDirect.has(localType) || !allowedDirect.has(remoteType)) return false;
-			session.iceDirectVerified = true;
-			if (this.iceConnectMs === void 0 && session.iceStartedAtMs > 0) this.iceConnectMs = Math.max(0, Date.now() - session.iceStartedAtMs);
-			await this.maybeCompletePeerVerification(session);
-			return true;
-		} catch {
-			return false;
-		}
-	}
-	bindDataChannel(session, dc) {
-		session.dc = dc;
-		dc.binaryType = "arraybuffer";
-		const onOpen = () => {
-			this.setStage("opening_datachannel");
-			this.sendHaveMap(session);
-			this.verifyPeerDirectAndPing(session);
-			this.emitTelemetry();
-		};
-		if (dc.readyState === "open") onOpen();
-		else dc.onopen = onOpen;
-		dc.onclose = () => {
-			if (!session.closingExpected && !this.destroyed) this.dcClosedCount += 1;
-			this.teardownPeer(session.peerId);
-			this.handlePeerCountChange();
-		};
-		dc.onerror = () => {
-			if (!session.closingExpected && !this.destroyed) {
-				this.dcClosedCount += 1;
-				this.peerFailures += 1;
-			}
-			this.teardownPeer(session.peerId);
-			this.handlePeerCountChange();
-		};
-		dc.onmessage = (ev) => {
-			this.handleDataChannelMessage(session, ev.data);
-		};
-	}
-	async verifyPeerDirectAndPing(session) {
-		if (!session.iceDirectVerified) {
-			const deadline = Date.now() + this.limits.iceVerifyTimeoutMs;
-			while (!session.iceDirectVerified && Date.now() < deadline && !this.destroyed && this.peers.has(session.peerId)) {
-				if (await this.verifyPeerDirectIce(session)) break;
-				await new Promise((r) => setTimeout(r, 120));
-			}
-		}
-		if (!session.iceDirectVerified || this.destroyed || !this.peers.has(session.peerId)) {
-			this.teardownPeer(session.peerId);
-			return;
-		}
-		this.setStage("pinging_peer");
-		if (!await this.sendPingToPeer(session) || this.destroyed || !this.peers.has(session.peerId)) {
-			this.teardownPeer(session.peerId);
-			return;
-		}
-		session.pingVerified = true;
-		await this.maybeCompletePeerVerification(session);
-	}
-	async maybeCompletePeerVerification(session) {
-		if (session.iceDirectVerified && session.pingVerified && session.dc?.readyState === "open") {
-			this.clearReconnectGraceTimer();
-			if (this.stage === "reconnecting" && !this.downloadComplete) this.setStage("verifying_fragments");
-			this.emitTelemetry();
-			if (this.hasVerifiedChunkSource() && this.readyWaiters.length > 0) {
-				const waiters = this.readyWaiters.splice(0, this.readyWaiters.length);
-				for (const w of waiters) w.resolve(true);
-			}
-		}
-	}
-	sendPingToPeer(session) {
-		return new Promise((resolve) => {
-			if (!session.dc || session.dc.readyState !== "open") {
-				resolve(false);
-				return;
-			}
-			if (session.pendingPing) {
-				resolve(true);
-				return;
-			}
-			const id = `p_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
-			const sentAtMs = Date.now();
-			const timer = setTimeout(() => {
-				if (session.pendingPing?.id === id) {
-					session.pendingPing = null;
-					if (session.lastDataReceivedAtMs > sentAtMs) {
-						resolve(true);
-						return;
-					}
-					resolve(false);
-				}
-			}, this.limits.pingTimeoutMs);
-			session.pendingPing = {
-				id,
-				sentAtMs,
-				resolve,
-				timer
-			};
-			try {
-				session.dc.send(JSON.stringify({
-					t: "ping",
-					id,
-					videoId: this.videoId
-				}));
-			} catch {
-				clearTimeout(timer);
-				session.pendingPing = null;
-				resolve(false);
-			}
-		});
-	}
-	startPeerLivenessLoop() {
-		if (this.peerLivenessTimer) return;
-		this.peerLivenessTimer = setInterval(() => {
-			if (this.destroyed || this.role === "seed") return;
-			const nowMs = Date.now();
-			for (const peer of Array.from(this.peers.values())) {
-				if (!peer.dc || peer.dc.readyState !== "open") continue;
-				if (peer.pendingPing) continue;
-				if (peer.incomingTransfers.size > 0 && nowMs - peer.lastDataReceivedAtMs < this.limits.fragmentTimeoutMs) continue;
-				if (nowMs - peer.lastDataReceivedAtMs < this.limits.pingIntervalMs) continue;
-				this.sendPingToPeer(peer).then((alive) => {
-					if (!alive && !this.destroyed) {
-						this.peerFailures += 1;
-						this.teardownPeer(peer.peerId);
-						this.handlePeerCountChange();
-					}
-				});
-			}
-		}, this.limits.pingIntervalMs);
-	}
-	clearReconnectGraceTimer() {
-		if (this.reconnectGraceTimer) {
-			clearTimeout(this.reconnectGraceTimer);
-			this.reconnectGraceTimer = null;
-		}
-	}
-	handlePeerCountChange() {
-		this.emitTelemetry();
-		if (this.role !== "peer" || this.destroyed) return;
-		if (this.isDownloadComplete()) {
-			this.clearReconnectGraceTimer();
-			return;
-		}
-		if (this.hasVerifiedChunkSource()) {
-			this.clearReconnectGraceTimer();
-			if (this.stage === "reconnecting") this.setStage("verifying_fragments");
-			return;
-		}
-		if (this.playbackStarted || this.stage === "verifying_fragments" || this.stage === "reconnecting") {
-			if (this.stage !== "blocked") this.setStage("reconnecting");
-			if (!this.reconnectGraceTimer) this.reconnectGraceTimer = setTimeout(() => {
-				this.reconnectGraceTimer = null;
-				if (this.destroyed || this.isDownloadComplete() || this.hasVerifiedChunkSource()) return;
-				const errObj = this.diagnoseTransferFailure();
-				this.setStage("blocked");
-				this.options.onMidPlaybackLoss?.(P2P_UNAVAILABLE_BLOCK_MESSAGE, errObj.reason, errObj.diagnosticMessage);
-			}, this.limits.reconnectGraceMs);
-		}
-	}
-	sendHaveMap(session) {
-		if (!session.dc || session.dc.readyState !== "open") return;
-		if (this.chunkCache.size === 0) return;
-		const keys = Array.from(this.chunkCache.keys());
-		const batchSize = 512;
-		try {
-			for (let i = 0; i < keys.length; i += batchSize) session.dc.send(JSON.stringify({
-				t: "have_map",
-				videoId: this.videoId,
-				manifestHash: this.manifest.manifestHash,
-				have: keys.slice(i, i + batchSize),
-				...i > 0 ? { append: true } : {}
-			}));
-		} catch {}
-	}
-	broadcastHaveChunk(idx) {
-		const payload = JSON.stringify({
-			t: "have_one",
-			videoId: this.videoId,
-			manifestHash: this.manifest.manifestHash,
-			idx
-		});
-		for (const peer of this.peers.values()) if (peer.dc?.readyState === "open") try {
-			peer.dc.send(payload);
-		} catch {}
-		this.chunksSinceLastManifestStatus += 1;
-		const nowMs = Date.now();
-		if (this.chunkCache.size >= this.manifest.chunkCount || this.chunksSinceLastManifestStatus >= 5 || nowMs - this.lastManifestStatusSentAtMs >= 2e3) {
-			this.chunksSinceLastManifestStatus = 0;
-			this.lastManifestStatusSentAtMs = nowMs;
-			this.sendSignal({
-				type: "manifest_status",
-				canSeed: true,
-				haveChunkCount: this.chunkCache.size,
-				manifestHash: this.manifest.manifestHash
-			});
-		}
-	}
-	clearIncomingTransfer(session, reqId) {
-		const tr = session.incomingTransfers.get(reqId);
-		if (!tr) return;
-		clearTimeout(tr.timer);
-		session.incomingTransfers.delete(reqId);
-	}
-	handleDataChannelMessage(session, rawData) {
-		if (this.destroyed) return;
-		session.lastDataReceivedAtMs = Date.now();
-		const isBlob = typeof Blob !== "undefined" && rawData instanceof Blob;
-		if (isBlob || session.pendingBlobDecodes > 0) {
-			if (isBlob) session.pendingBlobDecodes += 1;
-			session.incomingMsgChain = session.incomingMsgChain.then(async () => {
-				if (this.destroyed || !this.peers.has(session.peerId)) return;
-				if (isBlob) try {
-					const ab = await rawData.arrayBuffer();
-					if (!this.destroyed && this.peers.has(session.peerId)) this.processDataChannelMessage(session, ab);
-				} finally {
-					session.pendingBlobDecodes = Math.max(0, session.pendingBlobDecodes - 1);
-				}
-				else this.processDataChannelMessage(session, rawData);
-			}).catch(() => {
-				if (isBlob) session.pendingBlobDecodes = Math.max(0, session.pendingBlobDecodes - 1);
-			});
-			return;
-		}
-		this.processDataChannelMessage(session, rawData);
-	}
-	processDataChannelMessage(session, rawData) {
-		if (this.destroyed) return;
-		session.lastDataReceivedAtMs = Date.now();
-		if (typeof rawData === "string") {
-			let msg;
-			try {
-				msg = JSON.parse(rawData);
-			} catch {
-				return;
-			}
-			if (msg.t === "ping") {
-				try {
-					session.dc?.send(JSON.stringify({
-						t: "pong",
-						id: msg.id,
-						videoId: this.videoId
-					}));
-				} catch {}
-				return;
-			}
-			if (msg.t === "pong") {
-				if (session.pendingPing && session.pendingPing.id === msg.id) {
-					clearTimeout(session.pendingPing.timer);
-					session.rttMs = Math.max(1, Date.now() - session.pendingPing.sentAtMs);
-					const fn = session.pendingPing.resolve;
-					session.pendingPing = null;
-					fn(true);
-				}
-				return;
-			}
-			if (msg.t === "have_map") {
-				if (msg.videoId !== this.videoId || msg.manifestHash !== this.manifest.manifestHash) return;
-				if (Array.isArray(msg.have)) {
-					if (msg.append !== true) session.haveChunks.clear();
-					for (const rawIdx of msg.have) {
-						const idx = Number(rawIdx);
-						if (Number.isInteger(idx) && idx >= 0 && idx < this.manifest.chunkCount) session.haveChunks.add(idx);
-					}
-					session.haveChunkCount = session.haveChunks.size;
-					this.maybeCompletePeerVerification(session);
-				}
-				return;
-			}
-			if (msg.t === "have_one") {
-				if (msg.videoId !== this.videoId || msg.manifestHash !== this.manifest.manifestHash) return;
-				const idx = Number(msg.idx);
-				if (Number.isInteger(idx) && idx >= 0 && idx < this.manifest.chunkCount) {
-					session.haveChunks.add(idx);
-					session.haveChunkCount = session.haveChunks.size;
-					this.maybeCompletePeerVerification(session);
-				}
-				return;
-			}
-			if (msg.t === "have_lost") {
-				if (msg.videoId !== this.videoId || msg.manifestHash !== this.manifest.manifestHash) return;
-				const idx = Number(msg.idx);
-				if (Number.isInteger(idx) && idx >= 0 && idx < this.manifest.chunkCount) {
-					session.haveChunks.delete(idx);
-					session.haveChunkCount = session.haveChunks.size;
-					this.handlePeerCountChange();
-				}
-				return;
-			}
-			if (msg.t === "req") {
-				const reqId = String(msg.id || "");
-				if (reqId) session.cancelledRequestIds.delete(reqId);
-				session.sendChain = session.sendChain.then(() => this.handleIncomingChunkRequest(session, msg)).catch(() => {});
-				return;
-			}
-			if (msg.t === "cancel") {
-				const reqId = String(msg.id || "");
-				if (reqId) {
-					session.cancelledRequestIds.add(reqId);
-					if (session.cancelledRequestIds.size > 256) {
-						const oldest = session.cancelledRequestIds.values().next().value;
-						if (oldest) session.cancelledRequestIds.delete(oldest);
-					}
-				}
-				return;
-			}
-			if (msg.t === "chunk_meta") {
-				const reqId = String(msg.id || "");
-				const idx = Number(msg.idx);
-				const size = Number(msg.size || 0);
-				if (msg.videoId !== this.videoId || !reqId || !Number.isInteger(idx) || idx < 0 || idx >= this.manifest.chunkCount) {
-					this.banPeer(session.peerId, "Metadatos de fragmento inválidos o de otro video");
-					return;
-				}
-				const pending = this.peerPendingRequests.get(reqId);
-				if (!pending || pending.peerId !== session.peerId || pending.idx !== idx) return;
-				if (session.incomingTransfers.has(reqId) || this.chunkCache.has(idx)) return;
-				const expectedSize = getExpectedChunkByteLength(this.manifest, idx);
-				if (expectedSize <= 0 || size !== expectedSize) {
-					this.peerPendingRequests.delete(reqId);
-					pending.reject(/* @__PURE__ */ new Error(`Tamaño inesperado en fragmento #${idx} (${size}/${expectedSize} B)`));
-					return;
-				}
-				this.resetPendingRequestTimer(session, reqId);
-				const timer = setTimeout(() => {
-					this.clearIncomingTransfer(session, reqId);
-				}, this.limits.fragmentTimeoutMs);
-				session.incomingTransfers.set(reqId, {
-					requestId: reqId,
-					videoId: this.videoId,
-					idx,
-					expectedSize,
-					receivedBytes: 0,
-					buffer: new Uint8Array(expectedSize),
-					receivedIntervals: [],
-					startedAtMs: Date.now(),
-					timer,
-					completed: false
-				});
-				return;
-			}
-			if (msg.t === "miss") {
-				const reqId = String(msg.id || "");
-				const pending = this.peerPendingRequests.get(reqId);
-				if (pending && pending.peerId === session.peerId) {
-					this.peerPendingRequests.delete(reqId);
-					this.clearIncomingTransfer(session, reqId);
-					session.haveChunks.delete(pending.idx);
-					session.haveChunkCount = session.haveChunks.size;
-					pending.reject(/* @__PURE__ */ new Error("Par no tiene el fragmento"));
-				}
-				return;
-			}
-			if (msg.t === "busy") {
-				const reqId = String(msg.id || "");
-				const pending = this.peerPendingRequests.get(reqId);
-				if (pending && pending.peerId === session.peerId) {
-					this.peerPendingRequests.delete(reqId);
-					this.clearIncomingTransfer(session, reqId);
-					pending.reject(/* @__PURE__ */ new Error("Par ocupado temporalmente"));
-				}
-				return;
-			}
-			return;
-		}
-		let bytes;
-		if (rawData instanceof ArrayBuffer) bytes = new Uint8Array(rawData);
-		else if (ArrayBuffer.isView(rawData)) bytes = new Uint8Array(rawData.buffer, rawData.byteOffset, rawData.byteLength);
-		else return;
-		if (isChunkSliceFrame(bytes)) {
-			const frame = decodeChunkSliceFrame(bytes);
-			if (!frame) return;
-			const transfer = session.incomingTransfers.get(frame.requestId);
-			if (!transfer || transfer.completed) return;
-			if (frame.idx !== transfer.idx || frame.expectedSize !== transfer.expectedSize) {
-				this.clearIncomingTransfer(session, transfer.requestId);
-				const pending = this.peerPendingRequests.get(transfer.requestId);
-				if (pending && pending.peerId === session.peerId) {
-					this.peerPendingRequests.delete(transfer.requestId);
-					pending.reject(/* @__PURE__ */ new Error(`Encabezado inconsistente en fragmento #${transfer.idx}`));
-				}
-				return;
-			}
-			const sliceLen = frame.payload.byteLength;
-			if (sliceLen <= 0 || frame.offset + sliceLen > transfer.expectedSize) {
-				this.clearIncomingTransfer(session, transfer.requestId);
-				const pending = this.peerPendingRequests.get(transfer.requestId);
-				if (pending && pending.peerId === session.peerId) {
-					this.peerPendingRequests.delete(transfer.requestId);
-					pending.reject(/* @__PURE__ */ new Error(`Desbordamiento de tamaño en fragmento #${transfer.idx}`));
-				}
-				return;
-			}
-			const addedBytes = mergeReceivedInterval(transfer.receivedIntervals, frame.offset, frame.offset + sliceLen);
-			if (addedBytes <= 0) return;
-			transfer.buffer.set(frame.payload, frame.offset);
-			transfer.receivedBytes += addedBytes;
-			clearTimeout(transfer.timer);
-			transfer.timer = setTimeout(() => {
-				this.clearIncomingTransfer(session, transfer.requestId);
-			}, this.limits.fragmentTimeoutMs);
-			this.resetPendingRequestTimer(session, transfer.requestId);
-			if (transfer.receivedBytes === transfer.expectedSize) {
-				transfer.completed = true;
-				this.clearIncomingTransfer(session, transfer.requestId);
-				this.finalizeIncomingChunk(session, transfer);
-			}
-			return;
-		}
-		if (session.incomingTransfers.size !== 1) return;
-		const onlyTransfer = session.incomingTransfers.values().next().value;
-		if (!onlyTransfer || onlyTransfer.completed) return;
-		const writeOffset = onlyTransfer.receivedBytes;
-		if (bytes.byteLength <= 0 || writeOffset + bytes.byteLength > onlyTransfer.expectedSize) {
-			this.clearIncomingTransfer(session, onlyTransfer.requestId);
-			const pending = this.peerPendingRequests.get(onlyTransfer.requestId);
-			if (pending && pending.peerId === session.peerId) {
-				this.peerPendingRequests.delete(onlyTransfer.requestId);
-				pending.reject(/* @__PURE__ */ new Error(`Tamaño inesperado en fragmento #${onlyTransfer.idx}`));
-			}
-			return;
-		}
-		const addedBytes = mergeReceivedInterval(onlyTransfer.receivedIntervals, writeOffset, writeOffset + bytes.byteLength);
-		if (addedBytes <= 0) return;
-		onlyTransfer.buffer.set(bytes, writeOffset);
-		onlyTransfer.receivedBytes += addedBytes;
-		clearTimeout(onlyTransfer.timer);
-		onlyTransfer.timer = setTimeout(() => {
-			this.clearIncomingTransfer(session, onlyTransfer.requestId);
-		}, this.limits.fragmentTimeoutMs);
-		this.resetPendingRequestTimer(session, onlyTransfer.requestId);
-		if (onlyTransfer.receivedBytes === onlyTransfer.expectedSize) {
-			onlyTransfer.completed = true;
-			this.clearIncomingTransfer(session, onlyTransfer.requestId);
-			this.finalizeIncomingChunk(session, onlyTransfer);
-		}
-	}
-	async finalizeIncomingChunk(session, transfer) {
-		const pending = this.peerPendingRequests.get(transfer.requestId);
-		if (!pending || pending.peerId !== session.peerId) return;
-		const merged = transfer.buffer;
-		try {
-			const expectedHash = normalizeHexSha256(this.manifest.chunkHashes[transfer.idx]);
-			const actualHash = await sha256Hex(merged);
-			if (!expectedHash || actualHash !== expectedHash) {
-				this.corruptChunksRejected += 1;
-				this.hashErrors += 1;
-				this.banPeer(session.peerId, `Hash SHA-256 inválido en fragmento #${transfer.idx}`);
-				if (this.peerPendingRequests.get(transfer.requestId)?.peerId === session.peerId) {
-					this.peerPendingRequests.delete(transfer.requestId);
-					pending.reject(/* @__PURE__ */ new Error("Integridad SHA-256 fallida"));
-				}
-				return;
-			}
-			const buf = merged.buffer.slice(merged.byteOffset, merged.byteOffset + merged.byteLength);
-			if (!this.chunkCache.has(transfer.idx)) {
-				this.chunkCache.set(transfer.idx, buf);
-				this.cacheBytes += buf.byteLength;
-				this.p2pBytesReceived += buf.byteLength;
-				this.chunksReceived += 1;
-				this.broadcastHaveChunk(transfer.idx);
-			}
-			this.emitTelemetry();
-			if (this.peerPendingRequests.get(transfer.requestId)?.peerId === session.peerId) {
-				this.peerPendingRequests.delete(transfer.requestId);
-				pending.resolve(buf);
-			}
-		} catch (err) {
-			if (this.peerPendingRequests.get(transfer.requestId)?.peerId === session.peerId) {
-				this.peerPendingRequests.delete(transfer.requestId);
-				pending.reject(err instanceof Error ? err : /* @__PURE__ */ new Error("Error verificando fragmento"));
-			}
-		}
-	}
-	async handleIncomingChunkRequest(session, msg) {
-		if (!session.dc || session.dc.readyState !== "open") return;
-		const reqId = String(msg.id || "");
-		const idx = Number(msg.idx);
-		if (!reqId || msg.videoId !== this.videoId || !Number.isInteger(idx) || idx < 0 || idx >= this.manifest.chunkCount) return;
-		const evalRes = this.getConstraintStatus();
-		const cached = this.chunkCache.get(idx);
-		if (!cached || this.role !== "seed" && !evalRes.canSeedP2p) {
-			if (!cached) {
-				const lostPayload = JSON.stringify({
-					t: "have_lost",
-					videoId: this.videoId,
-					manifestHash: this.manifest.manifestHash,
-					idx
-				});
-				try {
-					session.dc.send(lostPayload);
-				} catch {}
-			}
-			try {
-				session.dc.send(JSON.stringify({
-					t: "miss",
-					id: reqId,
-					videoId: this.videoId,
-					idx
-				}));
-			} catch {}
-			return;
-		}
-		const now = Date.now();
-		const elapsedMs = now - this.uploadWindowStartMs;
-		if (elapsedMs >= 1e3) {
-			this.uploadWindowStartMs = now;
-			this.uploadWindowBytes = 0;
-		} else if (this.uploadWindowBytes + cached.byteLength > this.limits.maxUploadBytesPerSecond) {
-			const waitMs = Math.min(150, Math.max(25, 1e3 - elapsedMs));
-			await new Promise((r) => setTimeout(r, waitMs));
-			const afterMs = Date.now();
-			if (afterMs - this.uploadWindowStartMs >= 1e3) {
-				this.uploadWindowStartMs = afterMs;
-				this.uploadWindowBytes = 0;
-			}
-		}
-		if (this.destroyed || !session.dc || session.dc.readyState !== "open") return;
-		if (session.cancelledRequestIds.delete(reqId)) return;
-		try {
-			session.dc.send(JSON.stringify({
-				t: "chunk_meta",
-				id: reqId,
-				videoId: this.videoId,
-				idx,
-				size: cached.byteLength
-			}));
-			const view = new Uint8Array(cached);
-			const negotiatedMaxMsg = Number(session.pc.sctp?.maxMessageSize || 0);
-			const sliceBytes = Number.isFinite(negotiatedMaxMsg) && negotiatedMaxMsg >= 2048 ? Math.max(1024, Math.min(DC_SLICE_BYTES, Math.floor(negotiatedMaxMsg - 256))) : DC_SLICE_BYTES;
-			const maxBufferWaitMs = 1e4;
-			for (let off = 0; off < view.byteLength; off += sliceBytes) {
-				if (this.destroyed || !session.dc || session.dc.readyState !== "open") return;
-				if (session.cancelledRequestIds.delete(reqId)) return;
-				const waitStartMs = Date.now();
-				while (session.dc.bufferedAmount > MAX_BUFFERED_AMOUNT_BYTES) {
-					if (session.cancelledRequestIds.delete(reqId)) return;
-					if (Date.now() - waitStartMs >= maxBufferWaitMs) throw new Error(`Backpressure excedido enviando fragmento #${idx}`);
-					await new Promise((r) => setTimeout(r, 25));
-					if (this.destroyed || !session.dc || session.dc.readyState !== "open") return;
-				}
-				const slice = view.subarray(off, Math.min(view.byteLength, off + sliceBytes));
-				const frame = encodeChunkSliceFrame({
-					requestId: reqId,
-					idx,
-					offset: off,
-					expectedSize: cached.byteLength,
-					payload: slice
-				});
-				session.dc.send(frame);
-			}
-			this.uploadWindowBytes += cached.byteLength;
-			this.p2pBytesUploaded += cached.byteLength;
-			addHourlySharedBytes(cached.byteLength);
-			this.emitTelemetry();
-		} catch (err) {
-			console.warn("[TELLTV-P2P-SEND]", {
-				videoId: this.videoId,
-				idx,
-				reqId,
-				dcReadyState: session.dc?.readyState,
-				bufferedAmount: session.dc?.bufferedAmount,
-				sctpMaxMessageSize: session.pc?.sctp?.maxMessageSize,
-				error: err instanceof Error ? err.message : String(err || "send_failed")
-			});
-			try {
-				if (!this.destroyed && session.dc && session.dc.readyState === "open") session.dc.send(JSON.stringify({
-					t: "busy",
-					id: reqId,
-					videoId: this.videoId,
-					idx
-				}));
-			} catch {}
-		}
-	}
-	banPeer(peerId, _reason) {
-		this.bannedPeers.add(peerId);
-		this.peerFailures += 1;
-		this.teardownPeer(peerId);
-		this.handlePeerCountChange();
-	}
-	teardownPeer(peerId) {
-		const peer = this.peers.get(peerId);
-		if (!peer) return;
-		peer.closingExpected = true;
-		this.peers.delete(peerId);
-		for (const tr of peer.incomingTransfers.values()) clearTimeout(tr.timer);
-		peer.incomingTransfers.clear();
-		peer.cancelledRequestIds.clear();
-		if (peer.pendingPing) {
-			clearTimeout(peer.pendingPing.timer);
-			peer.pendingPing.resolve(false);
-			peer.pendingPing = null;
-		}
-		for (const [reqId, pending] of this.peerPendingRequests.entries()) if (pending.peerId === peerId) {
-			this.peerPendingRequests.delete(reqId);
-			clearTimeout(pending.timer);
-			pending.reject(/* @__PURE__ */ new Error("Par desconectado"));
-		}
-		try {
-			peer.dc?.close();
-		} catch {}
-		try {
-			peer.pc.close();
-		} catch {}
-	}
-	destroy() {
-		if (this.destroyed) return;
-		this.destroyed = true;
-		if (this.signalPingTimer) {
-			clearInterval(this.signalPingTimer);
-			this.signalPingTimer = null;
-		}
-		if (this.peerLivenessTimer) {
-			clearInterval(this.peerLivenessTimer);
-			this.peerLivenessTimer = null;
-		}
-		this.clearReconnectGraceTimer();
-		const waiters = this.readyWaiters.splice(0, this.readyWaiters.length);
-		for (const w of waiters) w.resolve(false);
-		for (const peerId of Array.from(this.peers.keys())) this.teardownPeer(peerId);
-		this.sendSignal({
-			type: "leave",
-			videoId: this.videoId
-		});
-		try {
-			this.ws?.close();
-		} catch {}
-		this.ws = null;
-		this.chunkCache.clear();
-		this.cacheBytes = 0;
-		this.constraintWatcher.destroy();
-	}
-};
-var P2pBackgroundSeeder = class {
-	constructor(getIsAuthenticated) {
-		this.getIsAuthenticated = getIsAuthenticated;
-		this.activeSeeds = /* @__PURE__ */ new Map();
-		this.pollTimer = null;
-		this.syncing = false;
-		this.stopped = false;
-	}
-	start() {
-		if (this.stopped) return;
-		this.syncNow();
-		if (!this.pollTimer) this.pollTimer = setInterval(() => {
-			this.syncNow();
-		}, 2e4);
-	}
-	async syncNow() {
-		if (this.stopped || this.syncing || !this.getIsAuthenticated()) return;
-		if (typeof WebSocket === "undefined" || typeof RTCPeerConnection === "undefined") return;
-		this.syncing = true;
-		try {
-			const nowMs = Date.now();
-			await purgeExpiredSeeds(nowMs);
-			for (const [vidId, entry] of this.activeSeeds.entries()) if (entry.endEpochMs > 0 && entry.endEpochMs + 5e3 <= nowMs) {
-				entry.client.destroy();
-				this.activeSeeds.delete(vidId);
-			}
-			const res = await fetchP2pSeedSessions().catch(() => null);
-			if (!res?.sessions) return;
-			const wantedIds = new Set(res.sessions.map((s) => s.videoId));
-			for (const [vidId, entry] of this.activeSeeds.entries()) if (!wantedIds.has(vidId)) {
-				entry.client.destroy();
-				this.activeSeeds.delete(vidId);
-			}
-			for (const session of res.sessions) {
-				if (this.stopped || this.activeSeeds.has(session.videoId)) continue;
-				if (!isValidP2pManifest(session.p2pManifest)) continue;
-				const stored = await getSeedVideo(session.videoId);
-				if (!(await verifyStoredSeedIntegrity(stored, session.p2pManifest, true)).valid || !stored) continue;
-				const client = new P2pSwarmClient({
-					videoId: session.videoId,
-					role: "seed",
-					manifest: session.p2pManifest,
-					signalToken: session.p2pSignalToken,
-					iceServers: res.iceServers,
-					initialChunks: stored.chunks
-				});
-				this.activeSeeds.set(session.videoId, {
-					endEpochMs: session.endEpochMs,
-					client
-				});
-				client.connectAndVerify().then(() => {
-					if (this.activeSeeds.get(session.videoId)?.client === client) markSeedLifecycleState(session.videoId, "AVAILABLE");
-				}).catch(() => {
-					if (this.activeSeeds.get(session.videoId)?.client === client) {
-						client.destroy();
-						this.activeSeeds.delete(session.videoId);
-						markSeedLifecycleState(session.videoId, "EXPIRED");
-					}
-				});
-			}
-		} finally {
-			this.syncing = false;
-		}
-	}
-	getActiveSeedVideoIds() {
-		return Array.from(this.activeSeeds.keys());
-	}
-	stop() {
-		this.stopped = true;
-		if (this.pollTimer) {
-			clearInterval(this.pollTimer);
-			this.pollTimer = null;
-		}
-		for (const entry of this.activeSeeds.values()) entry.client.destroy();
-		this.activeSeeds.clear();
-	}
-};
-// src/lib/p2p/hlsP2pPlayer.ts
-function attachTellTvDirectP2pPlayer(params) {
-	const { videoEl, videoId, manifest, signalToken, iceServers, initialStartOffsetSeconds = 0, fallbackPlaybackUrl, p2pAttemptTimeoutMs = 4500, onDeliveryModeChange, onTelemetry, onStageChange, onReadyToPlay, onBlocked } = params;
-	let destroyed = false;
-	let activeObjectUrl = null;
-	let swarm = null;
-	let fallbackActive = false;
-	let p2pCompleted = false;
-	let p2pTimeoutTimer = null;
-	let httpRetryCount = 0;
-	let pendingSeekListener = null;
-	const clearPendingSeekListener = () => {
-		if (pendingSeekListener) {
-			videoEl.removeEventListener("loadedmetadata", pendingSeekListener);
-			pendingSeekListener = null;
-		}
-	};
-	const attachPendingSeekListener = (offset) => {
-		clearPendingSeekListener();
-		pendingSeekListener = () => {
-			pendingSeekListener = null;
-			seekAndPlay(offset);
-		};
-		videoEl.addEventListener("loadedmetadata", pendingSeekListener, { once: true });
-	};
-	const clearP2pTimer = () => {
-		if (p2pTimeoutTimer) {
-			clearTimeout(p2pTimeoutTimer);
-			p2pTimeoutTimer = null;
-		}
-	};
-	const revokeMediaImmediately = () => {
-		try {
-			videoEl.pause();
-		} catch {}
-		try {
-			videoEl.removeAttribute("src");
-			videoEl.load();
-		} catch {}
-		if (activeObjectUrl) {
-			try {
-				URL.revokeObjectURL(activeObjectUrl);
-			} catch {}
-			activeObjectUrl = null;
-		}
-	};
-	const seekAndPlay = (overrideOffset) => {
-		if (destroyed) return;
-		const desired = typeof overrideOffset === "number" && Number.isFinite(overrideOffset) ? overrideOffset : initialStartOffsetSeconds;
-		if (desired > .35 && Number.isFinite(videoEl.duration)) {
-			const target = Math.min(Math.max(0, desired), Math.max(0, videoEl.duration - .5));
-			if (target > .25) try {
-				videoEl.currentTime = target;
-			} catch {}
-		}
-		videoEl.play().catch(() => {});
-	};
-	const onLoadedMetadata = () => {
-		seekAndPlay();
-	};
-	videoEl.addEventListener("loadedmetadata", onLoadedMetadata, { once: true });
-	const onVideoError = () => {
-		if (destroyed || !fallbackActive || !fallbackPlaybackUrl) return;
-		if (httpRetryCount < 1) {
-			httpRetryCount += 1;
-			const resumeOffset = Number.isFinite(videoEl.currentTime) ? videoEl.currentTime : initialStartOffsetSeconds;
-			const retryUrl = `${fallbackPlaybackUrl}${fallbackPlaybackUrl.includes("?") ? "&" : "?"}r=${httpRetryCount}`;
-			try {
-				videoEl.src = retryUrl;
-				attachPendingSeekListener(resumeOffset);
-				videoEl.play().catch(() => {});
-				return;
-			} catch {}
-		}
-		failAndBlock(P2P_UNAVAILABLE_BLOCK_MESSAGE);
-	};
-	videoEl.addEventListener("error", onVideoError);
-	const activateHttpFallback = (reason) => {
-		if (destroyed || fallbackActive || !fallbackPlaybackUrl) return false;
-		fallbackActive = true;
-		clearP2pTimer();
-		const resumeOffset = Number.isFinite(videoEl.currentTime) && videoEl.currentTime > .5 ? videoEl.currentTime : initialStartOffsetSeconds;
-		swarm?.destroy();
-		swarm = null;
-		if (activeObjectUrl) {
-			try {
-				URL.revokeObjectURL(activeObjectUrl);
-			} catch {}
-			activeObjectUrl = null;
-		}
-		onDeliveryModeChange?.("http_fallback");
-		attachPendingSeekListener(resumeOffset);
-		videoEl.src = fallbackPlaybackUrl;
-		onStageChange?.("ready");
-		onReadyToPlay?.();
-		if (videoEl.readyState >= 1) seekAndPlay(resumeOffset);
-		if (reason && onTelemetry) onTelemetry({
-			mode: "p2p_blocked",
-			stage: "ready",
-			constraintReason: "ok",
-			connectedPeers: 0,
-			verifiedDirectPeers: 0,
-			roomSize: 0,
-			seedersCount: 0,
-			p2pBytesReceived: 0,
-			p2pBytesUploaded: 0,
-			chunksVerified: 0,
-			chunksTotal: manifest?.chunkCount || 0,
-			cacheBytes: 0,
-			cacheCapBytes: 0,
-			peerFailures: 0,
-			corruptChunksRejected: 0,
-			relayCandidatesBlocked: 0,
-			chunksRequested: 0,
-			chunksReceived: 0,
-			retriesCount: 0,
-			hashErrors: 0,
-			localSeedState: "none",
-			failureReason: reason,
-			diagnosticMessage: getP2pFailureDiagnostic(reason)
-		});
-		return true;
-	};
-	const failAndBlock = (msg = P2P_UNAVAILABLE_BLOCK_MESSAGE, reason, diagnosticMessage) => {
-		if (destroyed) return;
-		if (!fallbackActive && fallbackPlaybackUrl && activateHttpFallback(reason)) return;
-		destroyed = true;
-		clearP2pTimer();
-		clearPendingSeekListener();
-		videoEl.removeEventListener("loadedmetadata", onLoadedMetadata);
-		videoEl.removeEventListener("error", onVideoError);
-		revokeMediaImmediately();
-		swarm?.destroy();
-		swarm = null;
-		onDeliveryModeChange?.("blocked");
-		onStageChange?.("blocked");
-		onBlocked(msg, reason, diagnosticMessage || (reason ? getP2pFailureDiagnostic(reason) : void 0));
-	};
-	if (!manifest || !isValidP2pManifest(manifest) || !signalToken) {
-		queueMicrotask(() => {
-			if (destroyed) return;
-			if (fallbackPlaybackUrl) {
-				activateHttpFallback("invalid_manifest");
-				return;
-			}
-			failAndBlock(P2P_UNAVAILABLE_BLOCK_MESSAGE, "invalid_manifest", getP2pFailureDiagnostic("invalid_manifest"));
-		});
-		return {
-			getTelemetry: () => ({
-				mode: "p2p_blocked",
-				stage: fallbackActive ? "ready" : "blocked",
-				constraintReason: "ok",
-				connectedPeers: 0,
-				verifiedDirectPeers: 0,
-				roomSize: 0,
-				seedersCount: 0,
-				p2pBytesReceived: 0,
-				p2pBytesUploaded: 0,
-				chunksVerified: 0,
-				chunksTotal: 0,
-				cacheBytes: 0,
-				cacheCapBytes: 0,
-				peerFailures: 0,
-				corruptChunksRejected: 0,
-				relayCandidatesBlocked: 0,
-				chunksRequested: 0,
-				chunksReceived: 0,
-				retriesCount: 0,
-				hashErrors: 0,
-				localSeedState: "none",
-				failureReason: "invalid_manifest",
-				diagnosticMessage: getP2pFailureDiagnostic("invalid_manifest")
-			}),
-			destroy: () => {
-				destroyed = true;
-				clearP2pTimer();
-				clearPendingSeekListener();
-				videoEl.removeEventListener("loadedmetadata", onLoadedMetadata);
-				videoEl.removeEventListener("error", onVideoError);
-				revokeMediaImmediately();
-			}
-		};
-	}
-	swarm = new P2pSwarmClient({
-		videoId,
-		role: "peer",
-		manifest,
-		signalToken,
-		iceServers,
-		onTelemetry,
-		onStageChange: (nextStage) => {
-			if (!fallbackActive) onStageChange?.(nextStage);
-		},
-		onMidPlaybackLoss: (reasonMsg, failureReason, diagnosticMessage) => {
-			if (p2pCompleted || swarm?.isDownloadComplete()) return;
-			if (fallbackPlaybackUrl) {
-				activateHttpFallback(failureReason);
-				return;
-			}
-			failAndBlock(reasonMsg, failureReason, diagnosticMessage);
-		}
-	});
-	if (fallbackPlaybackUrl && p2pAttemptTimeoutMs > 0) p2pTimeoutTimer = setTimeout(() => {
-		if (!destroyed && !p2pCompleted && !fallbackActive) activateHttpFallback("no_seeders");
-	}, p2pAttemptTimeoutMs);
-	(async () => {
-		try {
-			await swarm.connectAndVerify();
-			if (destroyed || fallbackActive) return;
-			const blob = await swarm.fetchAllChunksDirect();
-			if (destroyed || fallbackActive) return;
-			p2pCompleted = true;
-			clearP2pTimer();
-			activeObjectUrl = URL.createObjectURL(blob);
-			videoEl.src = activeObjectUrl;
-			swarm.markPlaybackStarted();
-			onDeliveryModeChange?.("p2p_direct");
-			onReadyToPlay?.();
-			if (videoEl.readyState >= 1) seekAndPlay();
-		} catch (err) {
-			if (destroyed || fallbackActive) return;
-			if (err instanceof P2pConnectionError) failAndBlock(err.message, err.reason, err.diagnosticMessage);
-			else failAndBlock(P2P_UNAVAILABLE_BLOCK_MESSAGE);
-		}
-	})();
-	return {
-		getTelemetry: () => swarm ? swarm.getTelemetry() : {
-			mode: "p2p_blocked",
-			stage: fallbackActive ? "ready" : "blocked",
-			constraintReason: "ok",
-			connectedPeers: 0,
-			verifiedDirectPeers: 0,
-			roomSize: 0,
-			seedersCount: 0,
-			p2pBytesReceived: 0,
-			p2pBytesUploaded: 0,
-			chunksVerified: 0,
-			chunksTotal: manifest.chunkCount,
-			cacheBytes: 0,
-			cacheCapBytes: 0,
-			peerFailures: 0,
-			corruptChunksRejected: 0,
-			relayCandidatesBlocked: 0,
-			chunksRequested: 0,
-			chunksReceived: 0,
-			retriesCount: 0,
-			hashErrors: 0,
-			localSeedState: "none"
-		},
-		destroy: () => {
-			if (destroyed) return;
-			destroyed = true;
-			clearP2pTimer();
-			clearPendingSeekListener();
-			videoEl.removeEventListener("loadedmetadata", onLoadedMetadata);
-			videoEl.removeEventListener("error", onVideoError);
-			revokeMediaImmediately();
-			swarm?.destroy();
-			swarm = null;
-		}
-	};
-}
-var TOTAL_DAILY_SEGMENTS = 1437;
-// src/components/broadcast/BroadcastCommentsPanel.tsx
-function toEpochMs(ts) {
-	if (!ts) return 0;
-	if (typeof ts === "string" || typeof ts === "number") {
-		const t = new Date(ts).getTime();
-		return Number.isFinite(t) ? t : 0;
-	}
-	if (typeof ts === "object" && ts !== null) {
-		const maybe = ts;
-		if (typeof maybe.toMillis === "function") return maybe.toMillis();
-		if (typeof maybe.seconds === "number") return maybe.seconds * 1e3;
-	}
-	return 0;
-}
-function mergeAndSortComments(existing, incoming, targetVideoId) {
-	const map = /* @__PURE__ */ new Map();
-	for (const c of existing) if (c && c.commentId && c.videoId === targetVideoId && c.status === "active") map.set(c.commentId, c);
-	for (const c of incoming) {
-		if (!c || !c.commentId || c.videoId !== targetVideoId) continue;
-		if (c.status === "active") map.set(c.commentId, c);
-		else map.delete(c.commentId);
-	}
-	return Array.from(map.values()).sort((a, b) => toEpochMs(b.createdAt) - toEpochMs(a.createdAt)).slice(0, 60);
-}
-function useBroadcastComments(params) {
-	const { t } = useLanguage();
-	const { authReady, commentTargetId, cycleId, segmentNumber, firebaseUser, publicProfile } = params;
-	const [comments, setComments] = (0, import_react.useState)([]);
-	const [loading, setLoading] = (0, import_react.useState)(false);
-	const [commentText, setCommentText] = (0, import_react.useState)("");
-	const [sendingComment, setSendingComment] = (0, import_react.useState)(false);
-	const [reportingId, setReportingId] = (0, import_react.useState)(null);
-	const [reportReason, setReportReason] = (0, import_react.useState)("");
-	const [commentFeedback, setCommentFeedback] = (0, import_react.useState)(null);
-	const activeTargetRef = (0, import_react.useRef)(commentTargetId);
-	activeTargetRef.current = commentTargetId;
-	(0, import_react.useEffect)(() => {
-		setComments([]);
-		setReportingId(null);
-		setReportReason("");
-		setCommentFeedback(null);
-		if (!commentTargetId) {
-			setLoading(false);
-			return;
-		}
-		let cancelled = false;
-		setLoading(true);
-		apiRequest(`/api/comments/${encodeURIComponent(commentTargetId)}`).then((res) => {
-			if (cancelled || activeTargetRef.current !== commentTargetId) return;
-			const list = Array.isArray(res?.comments) ? res.comments : [];
-			setComments((prev) => mergeAndSortComments(prev, list, commentTargetId));
-		}).catch(() => {}).finally(() => {
-			if (!cancelled && activeTargetRef.current === commentTargetId) setLoading(false);
-		});
-		if (!authReady) return () => {
-			cancelled = true;
-		};
-		const unsub = onSnapshot(query(collection(db, "comments"), where("videoId", "==", commentTargetId), where("status", "==", "active"), limit(50)), (snap) => {
-			if (cancelled || activeTargetRef.current !== commentTargetId) return;
-			const fsItems = snap.docs.map((d) => d.data());
-			setComments((prev) => mergeAndSortComments(prev, fsItems, commentTargetId));
-			setLoading(false);
-		}, () => {});
-		return () => {
-			cancelled = true;
-			unsub();
-		};
-	}, [authReady, commentTargetId]);
-	return {
-		comments,
-		loading,
-		commentText,
-		setCommentText,
-		sendingComment,
-		reportingId,
-		setReportingId,
-		reportReason,
-		setReportReason,
-		commentFeedback,
-		submitComment: (0, import_react.useCallback)(async (e) => {
-			e.preventDefault();
-			e.stopPropagation();
-			const trimmed = commentText.trim().slice(0, 500);
-			if (!trimmed || !commentTargetId || sendingComment) return;
-			if (!firebaseUser || !firebaseUser.emailVerified || !publicProfile) {
-				setCommentFeedback({
-					type: "err",
-					text: t.comments.signInToComment
-				});
-				return;
-			}
-			const targetAtSubmit = commentTargetId;
-			const clientCommentId = `cmt_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-			setSendingComment(true);
-			setCommentFeedback(null);
-			try {
-				const created = (await apiRequest("/api/comments", {
-					method: "POST",
-					requireAuth: true,
-					body: JSON.stringify({
-						commentId: clientCommentId,
-						videoId: targetAtSubmit,
-						cycleId,
-						segmentNumber,
-						text: trimmed
-					})
-				}))?.comment || {
-					commentId: clientCommentId,
-					videoId: targetAtSubmit,
-					cycleId,
-					segmentNumber,
-					authorId: firebaseUser.uid,
-					authorUsername: publicProfile.username,
-					authorPhotoUrl: publicProfile.photoUrl || "",
-					text: trimmed,
-					status: "active",
-					reportCount: 0,
-					createdAt: (/* @__PURE__ */ new Date()).toISOString(),
-					updatedAt: (/* @__PURE__ */ new Date()).toISOString()
-				};
-				if (activeTargetRef.current === targetAtSubmit) setComments((prev) => mergeAndSortComments([created, ...prev], [], targetAtSubmit));
-				setCommentText("");
-				try {
-					await setDoc(doc(db, "comments", created.commentId), {
-						commentId: created.commentId,
-						videoId: targetAtSubmit,
-						cycleId: cycleId || "",
-						segmentNumber: segmentNumber || 1,
-						authorId: firebaseUser.uid,
-						authorUsername: publicProfile.username,
-						authorPhotoUrl: publicProfile.photoUrl || "",
-						text: trimmed,
-						status: "active",
-						reportCount: 0,
-						createdAt: serverTimestamp(),
-						updatedAt: serverTimestamp()
-					});
-				} catch {}
-			} catch (err) {
-				setCommentFeedback({
-					type: "err",
-					text: err instanceof Error ? err.message : t.comments.publishError
-				});
-			} finally {
-				setSendingComment(false);
-			}
-		}, [
-			commentTargetId,
-			commentText,
-			cycleId,
-			firebaseUser,
-			publicProfile,
-			segmentNumber,
-			sendingComment,
-			t.comments.publishError,
-			t.comments.signInToComment
-		]),
-		deleteComment: (0, import_react.useCallback)(async (commentId) => {
-			setCommentFeedback(null);
-			try {
-				await apiRequest(`/api/comments/${encodeURIComponent(commentId)}`, {
-					method: "DELETE",
-					requireAuth: true
-				});
-				setComments((prev) => prev.filter((c) => c.commentId !== commentId));
-				try {
-					await deleteDoc(doc(db, "comments", commentId));
-				} catch {}
-			} catch (err) {
-				setCommentFeedback({
-					type: "err",
-					text: err instanceof Error ? err.message : t.comments.deleteError
-				});
-			}
-		}, [t.comments.deleteError]),
-		reportComment: (0, import_react.useCallback)(async (comment) => {
-			if (!firebaseUser || !firebaseUser.emailVerified) {
-				setCommentFeedback({
-					type: "err",
-					text: t.comments.signInToReport
-				});
-				return;
-			}
-			const cleanReason = reportReason.trim().slice(0, 300);
-			if (cleanReason.length < 3) {
-				setCommentFeedback({
-					type: "err",
-					text: t.comments.reportMinLength
-				});
-				return;
-			}
-			setCommentFeedback(null);
-			try {
-				const res = await apiRequest(`/api/comments/${encodeURIComponent(comment.commentId)}/report`, {
-					method: "POST",
-					requireAuth: true,
-					body: JSON.stringify({ reason: cleanReason })
-				});
-				try {
-					const batch = writeBatch(db);
-					const repId = res?.report?.reportId || `rep_${Date.now()}`;
-					batch.set(doc(db, "comment_reports", repId), {
-						reportId: repId,
-						commentId: comment.commentId,
-						videoId: comment.videoId,
-						reporterId: firebaseUser.uid,
-						reason: cleanReason,
-						status: "pending",
-						createdAt: serverTimestamp(),
-						updatedAt: serverTimestamp()
-					});
-					batch.update(doc(db, "comments", comment.commentId), {
-						reportCount: increment(1),
-						updatedAt: serverTimestamp()
-					});
-					await batch.commit();
-				} catch {}
-				setReportingId(null);
-				setReportReason("");
-				setCommentFeedback({
-					type: "ok",
-					text: t.comments.reportedSuccess
-				});
-			} catch (err) {
-				setCommentFeedback({
-					type: "err",
-					text: err instanceof Error ? err.message : t.comments.reportError
-				});
-			}
-		}, [
-			firebaseUser,
-			reportReason,
-			t.comments.reportError,
-			t.comments.reportMinLength,
-			t.comments.reportedSuccess,
-			t.comments.signInToReport
-		])
-	};
-}
-function BroadcastCommentsPanel({ controller, compactMobile, firebaseUser, publicProfile, onOpenPublicProfile }) {
-	const { t } = useLanguage();
-	const { comments, loading, commentText, setCommentText, sendingComment, reportingId, setReportingId, reportReason, setReportReason, commentFeedback, submitComment, deleteComment, reportComment } = controller;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "space-y-2.5",
-		onClick: (e) => e.stopPropagation(),
-		onTouchStart: (e) => e.stopPropagation(),
-		onPointerDown: (e) => e.stopPropagation(),
-		children: [
-			commentFeedback && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: `text-[11px] ${commentFeedback.type === "err" ? "text-red-300" : "text-emerald-300"}`,
-				children: commentFeedback.text
-			}),
-			firebaseUser && firebaseUser.emailVerified && publicProfile ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
-				onSubmit: (e) => void submitComment(e),
-				className: "flex items-center gap-2",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-					type: "text",
-					autoComplete: "off",
-					enterKeyHint: "send",
-					maxLength: 500,
-					value: commentText,
-					onChange: (e) => setCommentText(e.target.value),
-					onKeyDown: (e) => e.stopPropagation(),
-					onFocus: (e) => e.stopPropagation(),
-					placeholder: t.comments.placeholder,
-					className: `flex-1 rounded-xl px-3 text-white focus:outline-none focus:border-red-400 ${compactMobile ? "min-h-[38px] text-xs bg-black/20 border border-white/25 placeholder:text-white/75 focus:bg-black/30 [text-shadow:0_1px_2px_rgba(0,0,0,0.95)]" : "min-h-[42px] text-sm bg-zinc-950/90 border border-zinc-700/80 placeholder:text-zinc-500"}`
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-					type: "submit",
-					disabled: sendingComment || !commentText.trim(),
-					"aria-label": t.comments.sendAria,
-					className: `rounded-xl text-white flex items-center justify-center disabled:opacity-40 shrink-0 ${compactMobile ? "min-h-[38px] min-w-[38px] bg-red-600/85 hover:bg-red-500 border border-white/20" : "min-h-[42px] min-w-[42px] bg-red-600 hover:bg-red-500"}`,
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Send, { className: "w-4 h-4" })
-				})]
-			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: `text-[11px] ${compactMobile ? "text-white/85" : "text-zinc-400"}`,
-				children: t.comments.signInToComment
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: `space-y-2 overflow-y-auto pr-1 ${compactMobile ? "max-h-[min(8.5rem,24dvh)]" : "max-h-60"}`,
-				children: loading && comments.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: `text-xs py-1.5 ${compactMobile ? "text-white/80" : "text-zinc-500"}`,
-					children: t.comments.loading
-				}) : comments.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: `text-xs py-1.5 ${compactMobile ? "text-white/80" : "text-zinc-500"}`,
-					children: t.comments.empty
-				}) : comments.map((c) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: `pb-2 last:border-0 space-y-1 ${compactMobile ? "border-b border-white/15" : "border-b border-zinc-800/70"}`,
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center justify-between gap-2",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-								type: "button",
-								onClick: () => onOpenPublicProfile(c.authorId),
-								className: "text-xs font-semibold text-white hover:underline",
-								children: ["@", c.authorUsername]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center gap-1",
-								children: [firebaseUser?.uid === c.authorId && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									onClick: () => void deleteComment(c.commentId),
-									"aria-label": t.comments.deleteAria,
-									className: `min-h-[28px] min-w-[28px] flex items-center justify-center hover:text-red-400 ${compactMobile ? "text-white/80" : "text-zinc-400"}`,
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-3.5 h-3.5" })
-								}), firebaseUser && firebaseUser.uid !== c.authorId && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									onClick: () => setReportingId(reportingId === c.commentId ? null : c.commentId),
-									"aria-label": t.comments.reportAria,
-									className: `min-h-[28px] min-w-[28px] flex items-center justify-center hover:text-amber-300 ${compactMobile ? "text-white/80" : "text-zinc-400"}`,
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Flag, { className: "w-3.5 h-3.5" })
-								})]
-							})]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: `text-xs break-words ${compactMobile ? "text-white/95" : "text-zinc-200"}`,
-							children: c.text
-						}),
-						reportingId === c.commentId && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-2 pt-1",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-								type: "text",
-								value: reportReason,
-								onChange: (e) => setReportReason(e.target.value),
-								onKeyDown: (e) => e.stopPropagation(),
-								onFocus: (e) => e.stopPropagation(),
-								placeholder: t.comments.reportReasonPlaceholder,
-								className: `flex-1 min-h-[32px] rounded-lg px-2 text-xs text-white ${compactMobile ? "bg-black/30 border border-white/25 placeholder:text-white/70" : "bg-zinc-950 border border-zinc-700"}`
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: () => void reportComment(c),
-								className: "min-h-[32px] px-2.5 rounded-lg bg-amber-600 text-xs font-semibold text-white",
-								children: t.comments.reportBtn
-							})]
-						})
-					]
-				}, c.commentId))
-			})
-		]
-	});
-}
-// src/components/broadcast/LiveBroadcastView.tsx
-function formatMMSS(totalSeconds) {
-	const s = Math.max(0, Math.ceil(totalSeconds));
-	const m = Math.floor(s / 60);
-	const rem = s % 60;
-	return `${String(m).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
-}
-function getVerifyStageText(stage, tr) {
-	switch (stage) {
-		case "discovering_peers": return tr.p2pStageDiscovering;
-		case "negotiating_webrtc": return tr.p2pStageNegotiating;
-		case "verifying_ice_direct": return tr.p2pStageIceDirect;
-		case "opening_datachannel": return tr.p2pStageOpeningChannel;
-		case "pinging_peer": return tr.p2pStagePinging;
-		case "verifying_fragments": return tr.p2pStageDownloading;
-		default: return tr.p2pStageSignaling;
-	}
-}
-function getOrCreateViewerSessionId() {
-	if (typeof window === "undefined") return "srv_session";
-	const storageKey = "telltv_viewer_session_id";
-	try {
-		const existing = window.sessionStorage.getItem(storageKey);
-		if (existing && /^[a-zA-Z0-9_-]{8,128}$/.test(existing)) return existing;
-		const created = typeof crypto !== "undefined" && typeof crypto.randomUUID === "function" ? `vs_${crypto.randomUUID().replace(/-/g, "")}` : `vs_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
-		window.sessionStorage.setItem(storageKey, created);
-		return created;
-	} catch {
-		return `vs_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
-	}
-}
-function LiveBroadcastView({ onOpenPublicProfile, onNavigateToTurnos }) {
-	const { lang, t } = useLanguage();
-	const { authReady, firebaseUser, publicProfile, isAdmin } = useAuth();
-	const [liveData, setLiveData] = (0, import_react.useState)(null);
-	const [clockOffsetMs, setClockOffsetMs] = (0, import_react.useState)(0);
-	const [nowMs, setNowMs] = (0, import_react.useState)(() => Date.now());
-	const [fetchError, setFetchError] = (0, import_react.useState)(null);
-	const [activeViewers, setActiveViewers] = (0, import_react.useState)(0);
-	const viewerSessionId = (0, import_react.useMemo)(() => getOrCreateViewerSessionId(), []);
-	const playerContainerRef = (0, import_react.useRef)(null);
-	const videoRef = (0, import_react.useRef)(null);
-	const [muted, setMuted] = (0, import_react.useState)(true);
-	const [videoBuffering, setVideoBuffering] = (0, import_react.useState)(false);
-	const [videoError, setVideoError] = (0, import_react.useState)(null);
-	const [videoEndedEarly, setVideoEndedEarly] = (0, import_react.useState)(false);
-	const [retryNonce, setRetryNonce] = (0, import_react.useState)(0);
-	const [retryingSignal, setRetryingSignal] = (0, import_react.useState)(false);
-	const [isFullscreen, setIsFullscreen] = (0, import_react.useState)(false);
-	const [failedAvatarUrl, setFailedAvatarUrl] = (0, import_react.useState)(null);
-	const lastSegmentKeyRef = (0, import_react.useRef)("");
-	const [showComments, setShowComments] = (0, import_react.useState)(true);
-	const [likeSummary, setLikeSummary] = (0, import_react.useState)(null);
-	const [likeBusy, setLikeBusy] = (0, import_react.useState)(false);
-	const [likeNotice, setLikeNotice] = (0, import_react.useState)(null);
-	const [followState, setFollowState] = (0, import_react.useState)(null);
-	const [followBusy, setFollowBusy] = (0, import_react.useState)(false);
-	const [followNotice, setFollowNotice] = (0, import_react.useState)(null);
-	const [transitionRanking, setTransitionRanking] = (0, import_react.useState)(null);
-	const activeVideoIdRef = (0, import_react.useRef)("");
-	const initialSeekVideoIdRef = (0, import_react.useRef)("");
-	const lastSyncSeekAtRef = (0, import_react.useRef)(0);
-	const lastAutoResumeAtRef = (0, import_react.useRef)(0);
-	const currentOffsetRef = (0, import_react.useRef)(0);
-	const autoRetryCountRef = (0, import_react.useRef)(0);
-	const retryTimerRef = (0, import_react.useRef)(null);
-	const playerControllerRef = (0, import_react.useRef)(null);
-	const [p2pStage, setP2pStage] = (0, import_react.useState)("idle");
-	const [p2pBlockedMessage, setP2pBlockedMessage] = (0, import_react.useState)(null);
-	const [p2pBlockedReason, setP2pBlockedReason] = (0, import_react.useState)(null);
-	const canSendPresenceRef = (0, import_react.useRef)(false);
-	const syncWithServer = (0, import_react.useCallback)(async () => {
-		try {
-			const t0 = Date.now();
-			const data = await apiRequest("/api/schedule/now", { requireAuth: Boolean(firebaseUser) });
-			const t1 = Date.now();
-			const roundTripHalf = (t1 - t0) / 2;
-			setClockOffsetMs(data.clock.serverTimeMs - (t1 - roundTripHalf));
-			setLiveData(data);
-			if (typeof data.activeViewers === "number" && Number.isFinite(data.activeViewers)) setActiveViewers(Math.max(0, data.activeViewers));
-			if (data.likes && data.currentVideo && data.likes.videoId === data.currentVideo.videoId) setLikeSummary(data.likes);
-			else if (!data.currentVideo) setLikeSummary(null);
-			if (data.dailyPodium) setTransitionRanking(data.dailyPodium);
-			setFetchError(null);
-		} catch (err) {
-			setFetchError(err instanceof Error ? err.message : t.broadcast.syncErrorFallback);
-		}
-	}, [firebaseUser, t.broadcast.syncErrorFallback]);
-	(0, import_react.useEffect)(() => {
-		syncWithServer();
-		const interval = window.setInterval(() => {
-			syncWithServer();
-		}, 3e4);
-		const onOnline = () => void syncWithServer();
-		window.addEventListener("online", onOnline);
-		return () => {
-			window.clearInterval(interval);
-			window.removeEventListener("online", onOnline);
-		};
-	}, [syncWithServer]);
-	(0, import_react.useEffect)(() => {
-		if (!authReady) return;
-		let active = true;
-		let leftSent = false;
-		const sendHeartbeat = async () => {
-			if (!canSendPresenceRef.current) return;
-			try {
-				const res = await apiRequest("/api/channel/presence/heartbeat", {
-					method: "POST",
-					body: JSON.stringify({ sessionId: viewerSessionId })
-				});
-				if (active && typeof res?.activeViewers === "number" && Number.isFinite(res.activeViewers)) setActiveViewers(Math.max(0, res.activeViewers));
-			} catch {}
-		};
-		const sendLeave = () => {
-			if (leftSent) return;
-			leftSent = true;
-			const bodyStr = JSON.stringify({ sessionId: viewerSessionId });
-			try {
-				if (typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
-					const blob = new Blob([bodyStr], { type: "text/plain;charset=UTF-8" });
-					navigator.sendBeacon(resolveApiUrl("/api/channel/presence/leave"), blob);
-					return;
-				}
-			} catch {}
-			fetch(resolveApiUrl("/api/channel/presence/leave"), {
-				method: "POST",
-				keepalive: true,
-				credentials: "same-origin",
-				headers: { "Content-Type": "application/json" },
-				body: bodyStr
-			}).catch(() => {});
-		};
-		sendHeartbeat();
-		const hbInterval = window.setInterval(() => {
-			sendHeartbeat();
-		}, 45e3);
-		let eventSource = null;
-		if (typeof EventSource !== "undefined") try {
-			eventSource = new EventSource(resolveApiUrl("/api/channel/viewers/stream"));
-			eventSource.onmessage = (evt) => {
-				if (!active) return;
-				try {
-					const parsed = JSON.parse(evt.data);
-					if (typeof parsed.activeViewers === "number" && Number.isFinite(parsed.activeViewers)) setActiveViewers(Math.max(0, parsed.activeViewers));
-					if (parsed.type === "video_like_update" && parsed.videoId && parsed.videoId === activeVideoIdRef.current && typeof parsed.totalLikes === "number") {
-						const nextTotal = Math.max(0, parsed.totalLikes);
-						setLikeSummary((prev) => ({
-							videoId: parsed.videoId,
-							totalLikes: nextTotal,
-							viewerHasLiked: prev && prev.videoId === parsed.videoId ? prev.viewerHasLiked : false
-						}));
-					}
-					if (parsed.type === "daily_podium_finalized" && parsed.ranking) setTransitionRanking(parsed.ranking);
-				} catch {}
-			};
-		} catch {
-			eventSource = null;
-		}
-		const onVisibilityChange = () => {
-			if (document.visibilityState === "visible") {
-				leftSent = false;
-				sendHeartbeat();
-			}
-		};
-		const onOnline = () => {
-			leftSent = false;
-			sendHeartbeat();
-		};
-		const onPageHide = () => {
-			sendLeave();
-		};
-		document.addEventListener("visibilitychange", onVisibilityChange);
-		window.addEventListener("online", onOnline);
-		window.addEventListener("pagehide", onPageHide);
-		return () => {
-			active = false;
-			window.clearInterval(hbInterval);
-			document.removeEventListener("visibilitychange", onVisibilityChange);
-			window.removeEventListener("online", onOnline);
-			window.removeEventListener("pagehide", onPageHide);
-			eventSource?.close();
-			sendLeave();
-		};
-	}, [
-		authReady,
-		firebaseUser?.uid,
-		viewerSessionId
-	]);
-	(0, import_react.useEffect)(() => {
-		const tick = window.setInterval(() => {
-			setNowMs(Date.now() + clockOffsetMs);
-		}, 250);
-		return () => window.clearInterval(tick);
-	}, [clockOffsetMs]);
-	const liveClock = liveData?.clock || null;
-	const isTransition = liveClock?.phase === "transition";
-	const remainingSeconds = (0, import_react.useMemo)(() => {
-		if (!liveClock) return 0;
-		if (liveClock.phase === "transition") {
-			const elapsedSinceFetch = (nowMs - liveClock.serverTimeMs) / 1e3;
-			return Math.max(0, liveClock.transitionRemainingSeconds - elapsedSinceFetch);
-		}
-		if (!liveClock.currentSlot) return 0;
-		return Math.max(0, (liveClock.currentSlot.endEpochMs - nowMs) / 1e3);
-	}, [liveClock, nowMs]);
-	const currentOffsetSeconds = (0, import_react.useMemo)(() => {
-		if (!liveClock || !liveClock.currentSlot) return 0;
-		return Math.max(0, (nowMs - liveClock.currentSlot.startEpochMs) / 1e3);
-	}, [liveClock, nowMs]);
-	const activeVideo = liveData?.currentVideo || null;
-	const activeVideoId = activeVideo?.videoId || "";
-	activeVideoIdRef.current = activeVideoId;
-	const activeVideoDuration = activeVideo?.durationSeconds || 0;
-	const activeManifest = activeVideo?.p2pManifest;
-	const activeManifestHash = activeManifest?.manifestHash || "";
-	const activeSignalToken = activeVideo?.p2pSignalToken;
-	const activePlaybackUrl = activeVideo?.playbackUrl || "";
-	const activePlaybackUrlRef = (0, import_react.useRef)(activePlaybackUrl);
-	activePlaybackUrlRef.current = activePlaybackUrl;
-	const activeIceServers = liveData?.p2pIceServers;
-	const activeIceServersKey = (0, import_react.useMemo)(() => activeIceServers ? JSON.stringify(activeIceServers) : "", [activeIceServers]);
-	const activeManifestRef = (0, import_react.useRef)(activeManifest);
-	activeManifestRef.current = activeManifest;
-	const activeIceServersRef = (0, import_react.useRef)(activeIceServers);
-	activeIceServersRef.current = activeIceServers;
-	const lastBoundarySyncKeyRef = (0, import_react.useRef)("");
-	const boundarySyncTimerRef = (0, import_react.useRef)(null);
-	const activeSegmentKey = liveClock ? `${liveClock.cycleId}_${liveClock.currentSegmentNumber}_${activeVideoId || "none"}` : "";
-	(0, import_react.useEffect)(() => {
-		return () => {
-			if (boundarySyncTimerRef.current !== null) {
-				window.clearTimeout(boundarySyncTimerRef.current);
-				boundarySyncTimerRef.current = null;
-			}
-		};
-	}, []);
-	(0, import_react.useEffect)(() => {
-		if (!liveClock || remainingSeconds > .15) return;
-		if (lastBoundarySyncKeyRef.current === activeSegmentKey) return;
-		lastBoundarySyncKeyRef.current = activeSegmentKey;
-		const jitterMs = Math.floor(Math.random() * 1500);
-		if (boundarySyncTimerRef.current !== null) window.clearTimeout(boundarySyncTimerRef.current);
-		boundarySyncTimerRef.current = window.setTimeout(() => {
-			boundarySyncTimerRef.current = null;
-			syncWithServer();
-		}, jitterMs);
-	}, [
-		activeSegmentKey,
-		liveClock,
-		remainingSeconds,
-		syncWithServer
-	]);
-	currentOffsetRef.current = currentOffsetSeconds;
-	const allowPresenceHeartbeat = Boolean(liveClock && (isTransition || !activeVideoId || p2pStage === "ready" && !p2pBlockedMessage));
-	canSendPresenceRef.current = allowPresenceHeartbeat;
-	(0, import_react.useEffect)(() => {
-		if (!authReady || !allowPresenceHeartbeat) return;
-		apiRequest("/api/channel/presence/heartbeat", {
-			method: "POST",
-			body: JSON.stringify({ sessionId: viewerSessionId })
-		}).then((res) => {
-			if (typeof res?.activeViewers === "number" && Number.isFinite(res.activeViewers)) setActiveViewers(Math.max(0, res.activeViewers));
-		}).catch(() => {});
-	}, [
-		allowPresenceHeartbeat,
-		authReady,
-		viewerSessionId
-	]);
-	(0, import_react.useEffect)(() => {
-		const el = videoRef.current;
-		if (!el || !activeVideoId || videoEndedEarly || isTransition) {
-			setP2pStage("idle");
-			setP2pBlockedMessage(null);
-			setP2pBlockedReason(null);
-			return;
-		}
-		setP2pBlockedMessage(null);
-		setP2pBlockedReason(null);
-		setP2pStage("signaling");
-		setVideoBuffering(true);
-		const controller = attachTellTvDirectP2pPlayer({
-			videoEl: el,
-			videoId: activeVideoId,
-			manifest: activeManifestRef.current ?? void 0,
-			signalToken: activeSignalToken,
-			iceServers: activeIceServersRef.current,
-			initialStartOffsetSeconds: currentOffsetRef.current,
-			fallbackPlaybackUrl: activePlaybackUrlRef.current || void 0,
-			p2pAttemptTimeoutMs: 4500,
-			onStageChange: (nextStage) => {
-				setP2pStage(nextStage);
-			},
-			onReadyToPlay: () => {
-				setP2pBlockedMessage(null);
-				setP2pBlockedReason(null);
-				setVideoError(null);
-				setVideoBuffering(false);
-				el.play().catch(() => {});
-			},
-			onBlocked: (msg, reason, diagnosticMessage) => {
-				setVideoBuffering(false);
-				setP2pStage("blocked");
-				setP2pBlockedMessage(msg || "No se pudo reproducir este video. Estamos intentando solucionar el problema.");
-				setP2pBlockedReason(reason || null);
-				if (reason || diagnosticMessage) console.error("[TELLTV-PLAYBACK]", {
-					reason,
-					detail: diagnosticMessage,
-					telemetry: controller.getTelemetry()
-				});
-			}
-		});
-		playerControllerRef.current = controller;
-		return () => {
-			if (playerControllerRef.current === controller) playerControllerRef.current = null;
-			controller.destroy();
-		};
-	}, [
-		activeIceServersKey,
-		activeManifestHash,
-		activeSignalToken,
-		activeVideoId,
-		isTransition,
-		retryNonce,
-		videoEndedEarly
-	]);
-	(0, import_react.useEffect)(() => {
-		setLikeNotice(null);
-		if (!activeVideoId) {
-			setLikeSummary(null);
-			return;
-		}
-		let cancelled = false;
-		fetchVideoLikes(activeVideoId).then((res) => {
-			if (!cancelled && res && res.videoId) setLikeSummary({
-				videoId: res.videoId,
-				totalLikes: res.totalLikes,
-				viewerHasLiked: res.viewerHasLiked
-			});
-		}).catch(() => {});
-		return () => {
-			cancelled = true;
-		};
-	}, [activeVideoId, firebaseUser]);
-	(0, import_react.useEffect)(() => {
-		if (liveClock?.phase !== "transition" || !liveClock.previousCycleId) return;
-		if (transitionRanking && transitionRanking.cycleId === liveClock.previousCycleId) return;
-		let cancelled = false;
-		fetchDailyRankings(liveClock.previousCycleId).then((res) => {
-			if (!cancelled && res.ranking) setTransitionRanking(res.ranking);
-		}).catch(() => {});
-		return () => {
-			cancelled = true;
-		};
-	}, [
-		liveClock?.phase,
-		liveClock?.previousCycleId,
-		transitionRanking
-	]);
-	const handleToggleLike = (0, import_react.useCallback)(async () => {
-		if (!activeVideoId || likeBusy) return;
-		if (!firebaseUser || !publicProfile) {
-			setLikeNotice(t.broadcast.signInToLike);
-			window.setTimeout(() => setLikeNotice(null), 4e3);
-			return;
-		}
-		setLikeBusy(true);
-		setLikeNotice(null);
-		try {
-			const res = await toggleVideoLike(activeVideoId);
-			setLikeSummary({
-				videoId: res.videoId,
-				totalLikes: res.totalLikes,
-				viewerHasLiked: res.liked
-			});
-		} catch (err) {
-			setLikeNotice(err instanceof Error ? err.message : t.broadcast.signInToLike);
-			window.setTimeout(() => setLikeNotice(null), 4e3);
-		} finally {
-			setLikeBusy(false);
-		}
-	}, [
-		activeVideoId,
-		firebaseUser,
-		likeBusy,
-		publicProfile,
-		t.broadcast.signInToLike
-	]);
-	const activeOwnerId = liveData?.currentReservation?.ownerId || "";
-	const activeOwnerFollowingHint = Boolean(liveData?.currentReservation?.viewerIsFollowingOwner);
-	const activeOwnerFollowersHint = Number(liveData?.currentReservation?.ownerFollowersCount ?? 0);
-	(0, import_react.useEffect)(() => {
-		setFollowNotice(null);
-		if (!activeOwnerId) {
-			setFollowState(null);
-			return;
-		}
-		setFollowState((prev) => prev && prev.ownerId === activeOwnerId ? prev : {
-			ownerId: activeOwnerId,
-			isFollowing: activeOwnerFollowingHint,
-			followersCount: activeOwnerFollowersHint
-		});
-	}, [
-		activeOwnerId,
-		activeOwnerFollowersHint,
-		activeOwnerFollowingHint
-	]);
-	const handleToggleFollowActiveTurn = (0, import_react.useCallback)(async () => {
-		const ownerUid = liveData?.currentReservation?.ownerId || "";
-		if (!ownerUid || followBusy) return;
-		if (firebaseUser && ownerUid === firebaseUser.uid) return;
-		const isVerified = Boolean(firebaseUser && (firebaseUser.emailVerified || firebaseUser.phoneNumber || firebaseUser.providerData?.some((p) => p.providerId === "phone")));
-		if (!firebaseUser || !isVerified) {
-			setFollowNotice(t.profile.followLoginRequired);
-			window.setTimeout(() => setFollowNotice(null), 4e3);
-			return;
-		}
-		const nextAction = (followState && followState.ownerId === ownerUid ? followState.isFollowing : Boolean(liveData?.currentReservation?.viewerIsFollowingOwner)) ? "unfollow" : "follow";
-		setFollowBusy(true);
-		setFollowNotice(null);
-		try {
-			const res = await apiRequest("/api/social/follow-active-turn", {
-				method: "POST",
-				requireAuth: true,
-				body: JSON.stringify({
-					action: nextAction,
-					expectedOwnerId: ownerUid
-				})
-			});
-			if (res?.ok && res.targetUid) {
-				setFollowState({
-					ownerId: res.targetUid,
-					isFollowing: Boolean(res.isFollowing),
-					followersCount: Number(res.followersCount || 0)
-				});
-				setLiveData((prev) => prev && prev.currentReservation && prev.currentReservation.ownerId === res.targetUid ? {
-					...prev,
-					currentReservation: {
-						...prev.currentReservation,
-						viewerIsFollowingOwner: Boolean(res.isFollowing),
-						ownerFollowersCount: Number(res.followersCount || 0)
-					}
-				} : prev);
-			}
-		} catch (err) {
-			const e = err;
-			if (e?.code === "TURN_CHANGED" || e?.status === 409) {
-				setFollowNotice(t.profile.followTurnChanged);
-				syncWithServer();
-			} else setFollowNotice(err instanceof Error ? err.message : t.profile.followError);
-			window.setTimeout(() => setFollowNotice(null), 4e3);
-		} finally {
-			setFollowBusy(false);
-		}
-	}, [
-		firebaseUser,
-		followBusy,
-		followState,
-		liveData?.currentReservation,
-		syncWithServer,
-		t.profile.followError,
-		t.profile.followLoginRequired,
-		t.profile.followTurnChanged
-	]);
-	(0, import_react.useEffect)(() => {
-		return () => {
-			if (retryTimerRef.current !== null) {
-				window.clearTimeout(retryTimerRef.current);
-				retryTimerRef.current = null;
-			}
-		};
-	}, []);
-	(0, import_react.useEffect)(() => {
-		if (activeSegmentKey !== lastSegmentKeyRef.current) {
-			lastSegmentKeyRef.current = activeSegmentKey;
-			initialSeekVideoIdRef.current = "";
-			lastSyncSeekAtRef.current = 0;
-			lastAutoResumeAtRef.current = 0;
-			autoRetryCountRef.current = 0;
-			if (retryTimerRef.current !== null) {
-				window.clearTimeout(retryTimerRef.current);
-				retryTimerRef.current = null;
-			}
-			setRetryNonce(0);
-			setRetryingSignal(false);
-			setVideoEndedEarly(false);
-			setVideoError(null);
-			setP2pBlockedMessage(null);
-			setP2pStage(activeVideoId ? "signaling" : "idle");
-			setVideoBuffering(Boolean(activeVideoId));
-		}
-	}, [activeSegmentKey, activeVideoId]);
-	const triggerSignalRetry = (0, import_react.useCallback)(async (isManual) => {
-		if (retryTimerRef.current !== null) {
-			window.clearTimeout(retryTimerRef.current);
-			retryTimerRef.current = null;
-		}
-		if (isManual) autoRetryCountRef.current = 0;
-		initialSeekVideoIdRef.current = "";
-		setVideoError(null);
-		setP2pBlockedMessage(null);
-		setVideoBuffering(true);
-		setRetryingSignal(true);
-		try {
-			await syncWithServer();
-		} finally {
-			setRetryNonce((n) => n + 1);
-			setRetryingSignal(false);
-		}
-	}, [syncWithServer]);
-	(0, import_react.useEffect)(() => {
-		const el = videoRef.current;
-		if (!el || !activeVideoId || activeVideoDuration <= 0) return;
-		if (currentOffsetSeconds >= activeVideoDuration) {
-			setVideoEndedEarly(true);
-			el.pause();
-			return;
-		}
-		if (initialSeekVideoIdRef.current !== activeVideoId || el.seeking || el.readyState < 2) return;
-		const now = Date.now();
-		if (now - lastSyncSeekAtRef.current < 1e4) return;
-		if (Math.abs(el.currentTime - currentOffsetSeconds) > 6 && Number.isFinite(currentOffsetSeconds)) {
-			lastSyncSeekAtRef.current = now;
-			try {
-				el.currentTime = Math.max(0, Math.min(activeVideoDuration - .2, currentOffsetSeconds));
-			} catch {}
-		}
-	}, [
-		activeVideoId,
-		activeVideoDuration,
-		currentOffsetSeconds
-	]);
-	(0, import_react.useEffect)(() => {
-		const onFsChange = () => {
-			setIsFullscreen(Boolean(document.fullscreenElement));
-		};
-		document.addEventListener("fullscreenchange", onFsChange);
-		return () => document.removeEventListener("fullscreenchange", onFsChange);
-	}, []);
-	const toggleFullscreen = async () => {
-		const target = playerContainerRef.current;
-		if (!target) return;
-		try {
-			if (!document.fullscreenElement) await target.requestFullscreen();
-			else await document.exitFullscreen();
-		} catch {}
-	};
-	const commentsController = useBroadcastComments({
-		authReady,
-		commentTargetId: activeVideo?.videoId || (liveClock ? `slot_${liveClock.cycleId}_${liveClock.currentSegmentNumber}` : ""),
-		cycleId: liveClock?.cycleId || "",
-		segmentNumber: liveClock?.currentSegmentNumber || 1,
-		firebaseUser,
-		publicProfile
-	});
-	const renderCommentsContent = (compactMobile) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BroadcastCommentsPanel, {
-		controller: commentsController,
-		compactMobile,
-		firebaseUser,
-		publicProfile,
-		onOpenPublicProfile
-	});
-	const currentResv = liveData?.currentReservation || null;
-	const activeBlockMessage = p2pBlockedMessage || videoError;
-	const showBlackFiller = !isTransition && (!activeVideo || videoEndedEarly || Boolean(activeBlockMessage));
-	const formattedViewers = (0, import_react.useMemo)(() => formatViewerCount(activeViewers, lang), [activeViewers, lang]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "w-full max-w-6xl mx-auto lg:px-6 lg:py-4 grid grid-cols-1 lg:grid-cols-12 gap-0 lg:gap-6 items-start",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-			className: "lg:col-span-5 xl:col-span-5 flex flex-col items-center w-full",
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				ref: playerContainerRef,
-				className: "relative w-full max-w-[430px] h-[calc(100dvh-64px)] lg:h-[calc(100dvh-104px)] lg:max-h-[820px] bg-black lg:rounded-3xl overflow-hidden border-0 lg:border lg:border-zinc-800 flex items-center justify-center",
-				children: [
-					activeVideo && !videoEndedEarly && !isTransition && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("video", {
-						ref: videoRef,
-						preload: "auto",
-						autoPlay: true,
-						playsInline: true,
-						muted,
-						controlsList: "nodownload noplaybackrate",
-						disablePictureInPicture: true,
-						disableRemotePlayback: true,
-						onContextMenu: (e) => e.preventDefault(),
-						className: `w-full h-full object-contain bg-black select-none ${activeBlockMessage ? "opacity-0 pointer-events-none" : ""}`,
-						onLoadedMetadata: () => {
-							const el = videoRef.current;
-							if (!el) return;
-							const targetOffset = currentOffsetRef.current;
-							if (targetOffset >= activeVideo.durationSeconds) {
-								setVideoEndedEarly(true);
-								return;
-							}
-							if (initialSeekVideoIdRef.current !== activeVideo.videoId) {
-								initialSeekVideoIdRef.current = activeVideo.videoId;
-								lastSyncSeekAtRef.current = Date.now();
-								if (targetOffset > 1.5 && Number.isFinite(targetOffset) && Math.abs(el.currentTime - targetOffset) > 2.5) try {
-									el.currentTime = Math.max(0, Math.min(activeVideo.durationSeconds - .2, targetOffset));
-								} catch {}
-								el.play().catch(() => {});
-							}
-						},
-						onWaiting: () => setVideoBuffering(true),
-						onPlaying: () => {
-							autoRetryCountRef.current = 0;
-							setVideoBuffering(false);
-							setVideoError(null);
-						},
-						onCanPlay: () => {
-							setVideoBuffering(false);
-							const el = videoRef.current;
-							if (!el || currentOffsetRef.current >= activeVideo.durationSeconds) return;
-							if (el.paused && p2pStage === "ready" && !activeBlockMessage) el.play().catch(() => {});
-						},
-						onCanPlayThrough: () => {
-							autoRetryCountRef.current = 0;
-							setVideoBuffering(false);
-						},
-						onPause: () => {
-							const el = videoRef.current;
-							if (!el || el.ended || videoEndedEarly || isTransition || p2pStage !== "ready" || activeBlockMessage) return;
-							if (currentOffsetRef.current >= activeVideo.durationSeconds) return;
-							const now = Date.now();
-							if (now - lastAutoResumeAtRef.current < 1500) return;
-							lastAutoResumeAtRef.current = now;
-							if (el.readyState >= 2) el.play().catch(() => {});
-						},
-						onEnded: () => setVideoEndedEarly(true),
-						onError: (e) => {
-							if (p2pStage !== "ready") return;
-							if (activePlaybackUrlRef.current) return;
-							const el = e.currentTarget;
-							console.error("[TELLTV-PLAYBACK-DECODE]", {
-								videoId: activeVideo?.videoId,
-								mimeType: activeVideo?.mimeType,
-								mediaErrorCode: el.error?.code,
-								mediaErrorMessage: el.error?.message,
-								readyState: el.readyState,
-								networkState: el.networkState
-							});
-							setVideoBuffering(false);
-							setP2pBlockedMessage("No se pudo reproducir este video. Estamos intentando solucionar el problema.");
-						}
-					}, `${activeVideo.videoId}_${retryNonce}`),
-					(isTransition || showBlackFiller) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "absolute inset-0 bg-black flex flex-col items-center justify-center p-5 sm:p-8 text-center overflow-y-auto",
-						children: isTransition ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "w-full max-w-sm space-y-4 py-8",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "space-y-1.5",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "text-[11px] font-mono text-red-400 tracking-wider",
-										children: t.broadcast.cycleTransitionBadge
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-										className: "text-lg sm:text-xl font-display font-bold text-white",
-										children: t.broadcast.dailyCloseTitle
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "text-xs text-zinc-400",
-										children: t.broadcast.dailyCloseDesc
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "text-2xl sm:text-3xl font-mono font-bold text-white tabular-nums pt-1",
-										children: formatMMSS(remainingSeconds)
-									})
-								]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "rounded-2xl border border-zinc-800 bg-zinc-950/90 p-3.5 text-left space-y-2.5",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex items-center justify-between gap-2 border-b border-zinc-800 pb-2",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "flex items-center gap-2",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trophy, { className: "w-4 h-4 text-amber-400 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-											className: "text-xs font-display font-bold text-white",
-											children: t.broadcast.podiumTitle
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-											className: "text-[10px] text-zinc-400",
-											children: t.broadcast.podiumSubtitle
-										})] })]
-									}), transitionRanking?.cycleId && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "text-[10px] font-mono text-zinc-500 shrink-0",
-										children: transitionRanking.cycleId
-									})]
-								}), transitionRanking && transitionRanking.podium.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "space-y-2",
-									children: transitionRanking.podium.map((entry) => {
-										const medalStyle = entry.medal === "gold" ? "border-amber-400/50 bg-amber-500/15 text-amber-300" : entry.medal === "silver" ? "border-zinc-300/40 bg-zinc-400/15 text-zinc-200" : "border-orange-500/40 bg-orange-500/15 text-orange-300";
-										const rankLabel = entry.rank === 1 ? t.broadcast.rank1Label : entry.rank === 2 ? t.broadcast.rank2Label : t.broadcast.rank3Label;
-										return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-											type: "button",
-											onClick: () => onOpenPublicProfile(entry.ownerId),
-											className: `w-full rounded-xl border p-2.5 flex items-center justify-between gap-2.5 text-left transition-colors hover:brightness-110 ${medalStyle}`,
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-												className: "flex items-center gap-2.5 min-w-0",
-												children: [
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-														className: "w-6 h-6 rounded-full bg-black/50 border border-current flex items-center justify-center text-xs font-mono font-bold shrink-0",
-														children: entry.rank
-													}),
-													entry.photoUrl ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-														src: entry.photoUrl,
-														alt: entry.username,
-														referrerPolicy: "no-referrer",
-														className: "w-8 h-8 rounded-full object-cover border border-white/25 shrink-0"
-													}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-														className: "w-8 h-8 rounded-full bg-zinc-900 border border-white/20 flex items-center justify-center text-[10px] font-bold text-white shrink-0",
-														children: entry.username.slice(0, 2).toUpperCase()
-													}),
-													/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-														className: "min-w-0",
-														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-															className: "text-[10px] font-mono uppercase tracking-wider opacity-90",
-															children: rankLabel
-														}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-															className: "text-xs font-semibold text-white truncate",
-															children: ["@", entry.username]
-														})]
-													})
-												]
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-												className: "text-right shrink-0",
-												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-													className: "text-sm font-mono font-bold text-white tabular-nums inline-flex items-center gap-1",
-													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heart, { className: "w-3.5 h-3.5 fill-red-500 text-red-500" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: entry.totalLikes })]
-												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-													className: "text-[10px] text-zinc-400",
-													children: t.broadcast.podiumLikesLabel
-												})]
-											})]
-										}, entry.ownerId);
-									})
-								}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "text-xs text-zinc-400 text-center py-3",
-									children: t.broadcast.podiumEmpty
-								})]
-							})]
-						}) : activeBlockMessage ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							"data-p2p-failure-reason": p2pBlockedReason || void 0,
-							className: "space-y-3.5 max-w-xs px-2",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "w-8 h-8 text-amber-400 mx-auto" }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "text-sm text-zinc-100 leading-relaxed font-medium",
-									children: activeBlockMessage
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-									type: "button",
-									disabled: retryingSignal,
-									onClick: () => void triggerSignalRetry(true),
-									className: "min-h-[44px] px-5 rounded-xl bg-red-600 hover:bg-red-500 disabled:opacity-60 text-white text-xs font-semibold inline-flex items-center justify-center gap-2",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, { className: `w-4 h-4 ${retryingSignal ? "animate-spin" : ""}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.common.retry })]
-								})
-							]
-						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "space-y-2.5 max-w-xs",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "text-xs font-mono text-zinc-500",
-									children: activeVideo ? t.broadcast.contentCompletedWaiting : t.broadcast.availableBroadcastSlot
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "text-base font-display font-semibold text-white",
-									children: liveClock ? `${t.broadcast.slotLabel} #${String(liveClock.currentSegmentNumber).padStart(3, "0")} / 1437` : t.broadcast.syncingSignal
-								}),
-								!activeVideo && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									onClick: onNavigateToTurnos,
-									className: "mt-2 min-h-[44px] px-4 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-semibold transition-colors",
-									children: t.broadcast.reserveASlot
-								})
-							]
-						})
-					}),
-					activeVideo && !videoEndedEarly && !isTransition && !activeBlockMessage && (videoBuffering || p2pStage !== "ready") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "absolute inset-0 bg-black/75 flex items-center justify-center pointer-events-none px-6 text-center",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex flex-col items-center gap-2.5",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "w-8 h-8 rounded-full border-2 border-zinc-700 border-t-red-500 animate-spin" }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "text-xs font-semibold text-zinc-100",
-									children: p2pStage !== "ready" ? t.broadcast.p2pVerifyingTitle : t.broadcast.loadingStream
-								}),
-								p2pStage !== "ready" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "text-[11px] font-mono text-zinc-400",
-									children: getVerifyStageText(p2pStage, t.broadcast)
-								})
-							]
-						})
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "absolute top-0 inset-x-0 bg-gradient-to-b from-black/35 via-black/10 to-transparent p-3.5 pt-safe flex items-start justify-between gap-2 pointer-events-none z-20 [text-shadow:0_1px_3px_rgba(0,0,0,0.95)]",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "flex items-center gap-2 min-w-0 pointer-events-auto",
-							children: currentResv ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-								type: "button",
-								onClick: () => onOpenPublicProfile(currentResv.ownerId),
-								className: "flex items-center gap-2 min-h-[40px] text-left group min-w-0",
-								children: [currentResv.photoUrl && failedAvatarUrl !== currentResv.photoUrl ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-									src: currentResv.photoUrl,
-									alt: currentResv.username,
-									referrerPolicy: "no-referrer",
-									onError: () => setFailedAvatarUrl(currentResv.photoUrl || null),
-									className: "w-9 h-9 rounded-full object-cover border border-white/40 shrink-0"
-								}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "w-9 h-9 rounded-full bg-black/35 border border-white/35 flex items-center justify-center text-xs font-bold text-white shrink-0",
-									children: currentResv.username.slice(0, 2).toUpperCase()
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "min-w-0",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-										className: "text-sm font-semibold text-white truncate group-hover:underline",
-										children: ["@", currentResv.username]
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-										className: "text-[11px] text-white/85 truncate",
-										children: [
-											t.broadcast.slotLabel,
-											" · ",
-											t.common.minutes1Short
-										]
-									})]
-								})]
-							}), !isTransition && currentResv.ownerId !== firebaseUser?.uid && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "relative shrink-0",
-								children: [followNotice && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "absolute top-11 left-0 z-30 whitespace-nowrap rounded-lg bg-black/90 border border-white/20 px-2.5 py-1.5 text-[11px] text-amber-200 shadow-lg",
-									children: followNotice
-								}), (() => {
-									const isFollowingActiveOwner = followState && followState.ownerId === currentResv.ownerId ? followState.isFollowing : Boolean(currentResv.viewerIsFollowingOwner);
-									return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-										type: "button",
-										disabled: followBusy,
-										"aria-pressed": isFollowingActiveOwner,
-										onClick: () => void handleToggleFollowActiveTurn(),
-										className: `min-h-[34px] px-2.5 rounded-lg text-[11px] font-semibold inline-flex items-center gap-1 transition-colors whitespace-nowrap disabled:opacity-65 ${isFollowingActiveOwner ? "bg-black/55 hover:bg-black/75 border border-white/30 text-white" : "bg-red-600 hover:bg-red-500 text-white border border-red-400/40"}`,
-										children: [isFollowingActiveOwner ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserCheck, { className: "w-3.5 h-3.5 shrink-0" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserPlus, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: followBusy ? t.profile.followBusy : isFollowingActiveOwner ? t.profile.followingBtn : t.profile.followBtn })]
-									});
-								})()]
-							})] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "min-h-[40px] flex flex-col justify-center",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-									className: "text-xs font-semibold text-white",
-									children: [
-										t.broadcast.slotLabel,
-										" · ",
-										t.common.minutes1Short
-									]
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "text-[11px] text-white/85",
-									children: t.broadcast.globalSignalSubtitle
-								})]
-							})
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-1.5 shrink-0 pointer-events-auto",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									"aria-label": `${t.broadcast.activeViewersAria}: ${formattedViewers}`,
-									title: t.broadcast.activeViewersTooltip,
-									className: "lg:hidden min-h-[34px] min-w-[60px] px-2.5 rounded-lg bg-black/45 border border-white/25 text-xs font-mono font-semibold text-white inline-flex items-center justify-center gap-1.5 tabular-nums whitespace-nowrap",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Eye, { className: "w-3.5 h-3.5 text-zinc-200 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: formattedViewers })]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-									type: "button",
-									onClick: () => setShowComments((v) => !v),
-									"aria-label": showComments ? t.broadcast.hideComments : t.broadcast.showComments,
-									className: "lg:hidden min-h-[34px] px-2.5 rounded-lg bg-black/25 hover:bg-black/45 border border-white/25 text-[11px] font-semibold text-white inline-flex items-center gap-1.5 whitespace-nowrap",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MessageSquare, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: showComments ? t.broadcast.hideComments : `${t.broadcast.showComments} (${commentsController.comments.length})` })]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "text-right shrink-0 pl-0.5",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "text-xs font-mono font-semibold text-white tabular-nums",
-										children: liveClock?.phase === "live" ? `${t.broadcast.slotLabel} #${String(liveClock.currentSegmentNumber).padStart(3, "0")}` : t.broadcast.closingLabel
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "text-sm font-mono font-bold text-red-400 tabular-nums",
-										children: formatMMSS(remainingSeconds)
-									})]
-								})
-							]
-						})]
-					}),
-					showComments && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "lg:hidden absolute top-16 inset-x-3 z-20 rounded-2xl bg-black/25 border border-white/15 p-3 space-y-2 pointer-events-auto [text-shadow:0_1px_3px_rgba(0,0,0,0.95)]",
-						onClick: (e) => e.stopPropagation(),
-						onTouchStart: (e) => e.stopPropagation(),
-						onPointerDown: (e) => e.stopPropagation(),
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center justify-between gap-2",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-								className: "text-xs font-semibold text-white inline-flex items-center gap-1.5",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MessageSquare, { className: "w-3.5 h-3.5 text-red-400" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
-									t.broadcast.commentsLabel,
-									" (",
-									commentsController.comments.length,
-									")"
-								] })]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: () => setShowComments(false),
-								className: "text-[11px] text-white/90 hover:text-white underline",
-								children: t.broadcast.hideComments
-							})]
-						}), renderCommentsContent(true)]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						"aria-hidden": "true",
-						className: "absolute bottom-16 right-3 z-10 pointer-events-none select-none",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-							src: "/assets/aistudio/file_00000000df38821293e0bc26c516de92_7e169ac4.png",
-							alt: "",
-							draggable: false,
-							className: "h-5 sm:h-6 w-auto opacity-30 mix-blend-screen object-contain"
-						})
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-4 flex items-end justify-between gap-3 z-10",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "min-w-0 flex-1",
-							children: [isAdmin && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "text-xs text-zinc-300 truncate",
-								children: liveClock ? `${t.broadcast.slotLabel} ${liveClock.currentSegmentNumber}/1437 · ${liveClock.currentSlot?.startTimeGtLabel || "12:03:00"}` : t.broadcast.syncingSignal
-							}), activeVideo && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "text-sm font-semibold text-white truncate mt-0.5",
-								children: activeVideo.title
-							})]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-1.5 shrink-0",
-							children: [
-								activeVideo && !isTransition && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "relative",
-									children: [likeNotice && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: "absolute bottom-12 right-0 whitespace-nowrap rounded-lg bg-black/90 border border-white/20 px-2.5 py-1.5 text-[11px] text-amber-200 shadow-lg",
-										children: likeNotice
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-										type: "button",
-										disabled: likeBusy,
-										"aria-label": likeSummary?.viewerHasLiked ? t.broadcast.likedBtn : t.broadcast.likeBtn,
-										onClick: () => void handleToggleLike(),
-										className: `min-h-[44px] px-3 rounded-full flex items-center justify-center gap-1.5 backdrop-blur-sm text-xs font-mono font-semibold transition-colors ${likeSummary?.viewerHasLiked ? "bg-red-600/85 hover:bg-red-600 text-white" : "bg-black/50 hover:bg-black/75 text-white"}`,
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heart, { className: `w-4 h-4 ${likeSummary?.viewerHasLiked ? "fill-white text-white" : "text-white"}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: "tabular-nums",
-											children: likeSummary?.totalLikes ?? 0
-										})]
-									})]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									"aria-label": muted ? t.broadcast.unmuteAudio : t.broadcast.muteAudio,
-									onClick: () => setMuted((m) => !m),
-									className: "min-h-[44px] min-w-[44px] rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center backdrop-blur-sm",
-									children: muted ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VolumeX, { className: "w-4 h-4" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: "w-4 h-4" })
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									"aria-label": isFullscreen ? t.broadcast.exitFullscreen : t.broadcast.enterFullscreen,
-									onClick: toggleFullscreen,
-									className: "min-h-[44px] min-w-[44px] rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center backdrop-blur-sm",
-									children: isFullscreen ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Minimize2, { className: "w-4 h-4" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Maximize2, { className: "w-4 h-4" })
-								})
-							]
-						})]
-					})
-				]
-			})
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "lg:col-span-7 xl:col-span-7 px-4 py-5 lg:p-0 space-y-5 pb-24 lg:pb-8",
-			children: [
-				fetchError && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "rounded-xl border border-amber-500/40 bg-amber-950/30 p-3 text-xs text-amber-200 flex items-center justify-between gap-3",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: fetchError }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-						type: "button",
-						onClick: () => void syncWithServer(),
-						className: "underline shrink-0",
-						children: t.common.retry
-					})]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-					className: "hidden lg:block rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4 space-y-3",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center justify-between gap-3",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-3 min-w-0",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h2", {
-								className: "text-base font-display font-bold text-white flex items-center gap-2 truncate",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MessageSquare, { className: "w-4 h-4 text-red-500 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
-									t.broadcast.broadcastCommentsTitle,
-									" (",
-									commentsController.comments.length,
-									")"
-								] })]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								"aria-label": `${t.broadcast.activeViewersAria}: ${formattedViewers}`,
-								title: t.broadcast.activeViewersTooltip,
-								className: "min-h-[34px] min-w-[64px] px-2.5 rounded-lg bg-zinc-950 border border-zinc-700/90 text-xs font-mono font-semibold text-zinc-100 inline-flex items-center justify-center gap-1.5 tabular-nums whitespace-nowrap shrink-0",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Eye, { className: "w-3.5 h-3.5 text-zinc-300 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: formattedViewers })]
-							})]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							onClick: () => setShowComments((v) => !v),
-							className: "min-h-[34px] px-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-200 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MessageSquare, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: showComments ? t.broadcast.hideComments : t.broadcast.showComments })]
-						})]
-					}), showComments && renderCommentsContent(false)]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-					className: "rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4 flex flex-wrap items-center justify-between gap-4",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "space-y-1",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-							className: "text-base font-display font-bold text-white",
-							children: t.broadcast.synchronizedSignalTitle
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-							className: "text-xs text-zinc-400",
-							children: [
-								TOTAL_DAILY_SEGMENTS,
-								" ",
-								t.broadcast.synchronizedSignalDesc
-							]
-						})]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-						type: "button",
-						onClick: onNavigateToTurnos,
-						className: "min-h-[44px] px-4 rounded-xl bg-red-600 hover:bg-red-500 text-xs font-semibold text-white whitespace-nowrap shrink-0",
-						children: t.broadcast.viewAvailableSlots
-					})]
-				})
-			]
-		})]
-	});
-}
 // src/components/turnos/VideoUploadModal.tsx
 var ALLOWED_VIDEO_EXT_RE = /\.(mp4|mov|qt|m4v|webm|3gp|3gpp|3g2|mkv|avi|mpeg|mpg|ogv|ts|mts)$/i;
 var MAX_UPLOAD_VIDEO_BYTES = 41943040;
@@ -70411,14 +71791,18 @@ async function hasMagicVideoSignature(file) {
 		if (bytes[0] === 0 && bytes[1] === 0 && bytes[2] === 1 && bytes[3] === 186) return true;
 		if (bytes[0] === 71) return true;
 		return false;
-	} catch {
+	} catch (err) {
+		if (isFileNotReadableError(err)) throw err;
 		return false;
 	}
 }
-async function isCompatibleVideo(file) {
+function hasHintedVideoType(file) {
 	const mime = String(file.type || "").toLowerCase().trim();
 	if (mime.startsWith("video/") || mime === "application/mp4" || mime === "application/x-matroska") return true;
-	if (ALLOWED_VIDEO_EXT_RE.test(file.name || "")) return true;
+	return ALLOWED_VIDEO_EXT_RE.test(file.name || "");
+}
+async function isCompatibleVideo(file) {
+	if (hasHintedVideoType(file)) return true;
 	return hasMagicVideoSignature(file);
 }
 async function inspectVideoMetadata(file, fallbackDurationSeconds) {
@@ -70486,6 +71870,7 @@ function VideoUploadModal({ reservation, initialQueueItem, onClose, onCompleted 
 	const [resumedNotice, setResumedNotice] = (0, import_react.useState)(null);
 	const [statusText, setStatusText] = (0, import_react.useState)("");
 	const [errorMsg, setErrorMsg] = (0, import_react.useState)(null);
+	const [fileReferenceExpired, setFileReferenceExpired] = (0, import_react.useState)(false);
 	const [resultVideo, setResultVideo] = (0, import_react.useState)(null);
 	const [pendingSeedRetry, setPendingSeedRetry] = (0, import_react.useState)(null);
 	(0, import_react.useEffect)(() => {
@@ -70513,7 +71898,7 @@ function VideoUploadModal({ reservation, initialQueueItem, onClose, onCompleted 
 	}, [lang, reservation.reservationId]);
 	const isWaitingInQueue = queueItem?.status === "WAITING";
 	const isBusy = modalStage === "uploading" || modalStage === "processing";
-	const handleFileChange = async (e) => {
+	const handleFileChange = async (e, options) => {
 		if (isBusy || isWaitingInQueue) return;
 		setErrorMsg(null);
 		const inputEl = e.currentTarget;
@@ -70527,39 +71912,86 @@ function VideoUploadModal({ reservation, initialQueueItem, onClose, onCompleted 
 		if (chosen.size > MAX_UPLOAD_VIDEO_BYTES) {
 			setSelectedFile(null);
 			setSelectedMeta(null);
+			setFileReferenceExpired(false);
 			setErrorMsg(t.turnos.recommendationNotice);
 			return;
 		}
+		const previousFile = selectedFile;
+		const isSameFile = Boolean(previousFile && previousFile.name === chosen.name && previousFile.size === chosen.size && previousFile.lastModified === chosen.lastModified);
 		setInspectingFile(true);
 		try {
-			if (!await isCompatibleVideo(chosen)) {
+			let compatible = false;
+			try {
+				compatible = await isCompatibleVideo(chosen);
+			} catch (compatErr) {
+				if (isFileNotReadableError(compatErr)) {
+					setSelectedFile(null);
+					setSelectedMeta(null);
+					setFileReferenceExpired(false);
+					setErrorMsg(t.upload.fileReferenceExpiredErr);
+					return;
+				}
+				compatible = false;
+			}
+			if (!compatible) {
 				setSelectedFile(null);
 				setSelectedMeta(null);
+				setFileReferenceExpired(false);
 				setErrorMsg(t.upload.incompatibleFormatErr);
 				return;
 			}
-			const inspected = await inspectVideoMetadata(chosen, maxDuration);
+			let stableFile = chosen;
+			try {
+				const bytes = await chosen.arrayBuffer();
+				stableFile = new File([bytes], chosen.name, {
+					type: chosen.type,
+					lastModified: chosen.lastModified
+				});
+			} catch (readErr) {
+				if (isFileNotReadableError(readErr)) {
+					setSelectedFile(null);
+					setSelectedMeta(null);
+					setFileReferenceExpired(false);
+					setErrorMsg(t.upload.fileReferenceExpiredErr);
+					return;
+				}
+				stableFile = chosen;
+			}
+			const inspected = await inspectVideoMetadata(stableFile, maxDuration);
 			if (inspected.previewAvailable && inspected.durationSeconds > 61.5) {
 				setSelectedFile(null);
 				setSelectedMeta(null);
+				setFileReferenceExpired(false);
 				setErrorMsg(`${t.upload.durationExceededErrPrefix} ${Math.ceil(inspected.durationSeconds)}s ${t.upload.durationExceededErrSuffix}`);
 				return;
 			}
-			setSelectedFile(chosen);
+			setSelectedFile(stableFile);
 			setSelectedMeta(inspected);
-			if (!title) setTitle((chosen.name || "").replace(/\.[^/.]+$/, "").slice(0, 100) || `${t.broadcast.slotLabel} ${reservation.segmentNumber}`);
+			setFileReferenceExpired(false);
+			if (!title) setTitle((stableFile.name || "").replace(/\.[^/.]+$/, "").slice(0, 100) || `${t.broadcast.slotLabel} ${reservation.segmentNumber}`);
+			if (options?.resumeIfSame && isSameFile && title.trim().length > 0) startUploadAndSchedule(void 0, {
+				file: stableFile,
+				meta: inspected,
+				preserveProgress: true
+			});
+			else if (options?.resumeIfSame) {
+				setUploadPercent(0);
+				setModalStage("workflow");
+			}
 		} finally {
 			setInspectingFile(false);
 		}
 	};
-	const startUploadAndSchedule = async (e) => {
+	const startUploadAndSchedule = async (e, override) => {
 		e?.preventDefault();
-		if (!selectedFile || !selectedMeta || !auth.currentUser || !publicProfile) return;
+		const activeFile = override?.file ?? selectedFile;
+		const activeMeta = override?.meta ?? selectedMeta;
+		if (!activeFile || !activeMeta || !auth.currentUser || !publicProfile) return;
 		if (isWaitingInQueue) {
 			setErrorMsg(t.upload.queueLockedWarning);
 			return;
 		}
-		if (selectedFile.size > MAX_UPLOAD_VIDEO_BYTES) {
+		if (activeFile.size > MAX_UPLOAD_VIDEO_BYTES) {
 			setErrorMsg(t.turnos.recommendationNotice);
 			return;
 		}
@@ -70568,8 +72000,9 @@ function VideoUploadModal({ reservation, initialQueueItem, onClose, onCompleted 
 			return;
 		}
 		setErrorMsg(null);
+		setFileReferenceExpired(false);
 		setResumedNotice(null);
-		setUploadPercent(0);
+		if (!override?.preserveProgress) setUploadPercent(0);
 		setStoragePercent(null);
 		setModalStage("uploading");
 		setStatusText(t.upload.uploadingStatus);
@@ -70577,12 +72010,12 @@ function VideoUploadModal({ reservation, initialQueueItem, onClose, onCompleted 
 		try {
 			const videoId = `vid_${Date.now()}_${reservation.segmentNumber}`;
 			const uploadRes = await uploadTempVideoToStorageOrServer({
-				file: selectedFile,
+				file: activeFile,
 				videoId,
 				reservationId: reservation.reservationId,
 				cycleId: reservation.cycleId,
 				segmentType: "free",
-				durationSeconds: selectedMeta.durationSeconds,
+				durationSeconds: activeMeta.durationSeconds,
 				uploadTraceId: traceId,
 				onProgress: (pct, resumedFromOffset) => {
 					setUploadPercent(pct);
@@ -70592,6 +72025,7 @@ function VideoUploadModal({ reservation, initialQueueItem, onClose, onCompleted 
 					setUploadPercent(info.uploadPercent);
 					if (info.stage === "uploading") {
 						setModalStage("uploading");
+						setStoragePercent(null);
 						setStatusText(t.upload.uploadingStatus);
 					} else if (info.stage === "verifying" || info.stage === "compressing") {
 						setModalStage("processing");
@@ -70599,20 +72033,22 @@ function VideoUploadModal({ reservation, initialQueueItem, onClose, onCompleted 
 						setStatusText(t.upload.optimizingStatus);
 					} else if (info.stage === "preparing_p2p") {
 						setModalStage("processing");
-						setStoragePercent(100);
-						setStatusText(lang === "es" ? "Preparando reproducción..." : "Preparing playback...");
+						setStoragePercent(null);
+						setStatusText(t.upload.preparingP2pStatus);
 					} else {
 						setModalStage("processing");
-						if (typeof info.storagePercent === "number") setStoragePercent(info.storagePercent);
+						if (typeof info.storagePercent === "number" && info.storagePercent < 100) setStoragePercent(info.storagePercent);
+						else setStoragePercent(null);
 						setStatusText(t.upload.uploadingStorageStatus);
 					}
 				}
 			});
 			setModalStage("processing");
+			setStoragePercent(null);
 			setStatusText(t.upload.publishingTurnStatus);
-			const finalWidth = uploadRes.aspectWidth || selectedMeta.width;
-			const finalHeight = uploadRes.aspectHeight || selectedMeta.height;
-			const finalDuration = Math.min(uploadRes.durationSeconds || selectedMeta.durationSeconds, maxDuration);
+			const finalWidth = uploadRes.aspectWidth || activeMeta.width;
+			const finalHeight = uploadRes.aspectHeight || activeMeta.height;
+			const finalDuration = Math.min(uploadRes.durationSeconds || activeMeta.durationSeconds, maxDuration);
 			const orientation = finalHeight > finalWidth ? "vertical" : finalWidth > finalHeight ? "horizontal" : "square";
 			const submitRes = await apiRequest("/api/videos/submit", {
 				method: "POST",
@@ -70660,12 +72096,13 @@ function VideoUploadModal({ reservation, initialQueueItem, onClose, onCompleted 
 				setModalStage("done");
 				return;
 			}
+			setStoragePercent(null);
 			setStatusText(t.upload.preparingP2pStatus);
 			try {
 				const idToken = await currentUser.getIdToken();
 				await syncUploadedVideoToSeedStore({
 					videoId: submitRes.video.videoId,
-					localFile: selectedFile,
+					localFile: activeFile,
 					serverChangedBytes,
 					seedSyncId: uploadRes.seedSyncId,
 					idToken,
@@ -70676,6 +72113,7 @@ function VideoUploadModal({ reservation, initialQueueItem, onClose, onCompleted 
 					endEpochMs: submitRes.video.endEpochMs
 				});
 				setPendingSeedRetry(null);
+				setSelectedFile(null);
 			} catch (seedErr) {
 				const detail = seedErr instanceof Error ? seedErr.message : String(seedErr);
 				console.error("[TELLTV-P2P-SEED]", {
@@ -70692,8 +72130,18 @@ function VideoUploadModal({ reservation, initialQueueItem, onClose, onCompleted 
 			setModalStage("done");
 		} catch (err) {
 			const errObj = err;
-			const rawMsg = errObj?.code === "UPLOAD_QUEUE_WAITING" || errObj?.status === 423 ? t.upload.queueLockedWarning : errObj?.code === "VIDEO_EXCEEDS_40MB_LIMIT" || errObj?.status === 413 ? t.turnos.recommendationNotice : err instanceof Error ? err.message : t.upload.uploadErrorFallback;
-			setErrorMsg(rawMsg);
+			const technicalDetail = err instanceof Error ? err.message : String(err || "upload_error");
+			const expired = errObj?.code === "FILE_REFERENCE_EXPIRED" || isFileNotReadableError(err);
+			console.error("[TELLTV-UPLOAD]", {
+				traceId,
+				code: expired ? "FILE_REFERENCE_EXPIRED" : errObj?.code,
+				status: errObj?.status,
+				detail: technicalDetail
+			});
+			const containsTechJargon = /\b(p2p|webrtc|ice|sha-256|sha256|seed|seeder|peer|datachannel|manifest|manifiesto|chunk|fragmento|hash|signaling|señalización|supabase|sqlite|mp4|ffprobe|ffmpeg|tus|xhr|xmlhttprequest|domexception|notreadableerror|file_reference_expired|http\s+\d{3})\b|could not be read|permission problems/i.test(technicalDetail);
+			setFileReferenceExpired(expired);
+			const safeMsg = expired ? t.upload.fileReferenceExpiredErr : errObj?.code === "UPLOAD_QUEUE_WAITING" || errObj?.status === 423 ? t.upload.queueLockedWarning : errObj?.code === "VIDEO_EXCEEDS_40MB_LIMIT" || errObj?.status === 413 ? t.turnos.recommendationNotice : containsTechJargon ? t.upload.uploadErrorFallback : technicalDetail || t.upload.uploadErrorFallback;
+			setErrorMsg(safeMsg);
 			setModalStage("error");
 		}
 	};
@@ -70861,7 +72309,7 @@ function VideoUploadModal({ reservation, initialQueueItem, onClose, onCompleted 
 								children: modalStage === "uploading" ? t.upload.uploadingTitle : t.upload.schedulingTitle
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "text-sm text-zinc-400 max-w-xs mx-auto",
-								children: modalStage === "uploading" ? t.upload.keepWindowOpen : statusText
+								children: modalStage === "uploading" ? t.upload.keepWindowOpen : t.common.processing
 							})]
 						}),
 						modalStage === "uploading" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -70890,8 +72338,8 @@ function VideoUploadModal({ reservation, initialQueueItem, onClose, onCompleted 
 							]
 						}),
 						modalStage === "processing" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "space-y-2 max-w-xs mx-auto",
-							children: [storagePercent !== null && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "space-y-2.5 max-w-xs mx-auto",
+							children: [storagePercent !== null && storagePercent < 100 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "w-full h-2 bg-zinc-800 rounded-full overflow-hidden",
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 									className: "h-full bg-emerald-500 transition-all duration-200",
@@ -70905,9 +72353,12 @@ function VideoUploadModal({ reservation, initialQueueItem, onClose, onCompleted 
 									storagePercent,
 									"%"
 								]
-							})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "inline-flex items-center gap-2 text-xs text-zinc-300",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, { className: "w-4 h-4 text-red-500" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: statusText })]
+							})] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "w-full h-2 bg-zinc-800 rounded-full overflow-hidden",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-full w-2/5 bg-red-500/80 rounded-full animate-pulse" })
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "inline-flex items-center justify-center gap-2 text-xs text-zinc-200",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, { className: "w-4 h-4 text-red-500 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: statusText })]
 							})]
 						})
 					]
@@ -70919,7 +72370,19 @@ function VideoUploadModal({ reservation, initialQueueItem, onClose, onCompleted 
 						children: uploadPercent > 0 && uploadPercent < 100 ? `${t.upload.interruptedAtPrefix} ${uploadPercent}%.` : t.upload.couldNotCompleteUpload
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex flex-col gap-2",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						children: [fileReferenceExpired && !pendingSeedRetry ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+							className: "w-full min-h-[46px] rounded-xl bg-red-600 hover:bg-red-500 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "w-4 h-4" }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.upload.reselectSameVideoBtn }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+									type: "file",
+									accept: "video/*,.mp4,.mov,.qt,.m4v,.webm,.3gp,.3gpp,.3g2,.mkv,.avi,.mpeg,.mpg,.ogv,.ts,.mts",
+									onChange: (e) => void handleFileChange(e, { resumeIfSame: true }),
+									className: "sr-only"
+								})
+							]
+						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
 							disabled: !pendingSeedRetry && isWaitingInQueue,
 							onClick: () => void (pendingSeedRetry ? handleRetrySeedPreparation() : startUploadAndSchedule()),
@@ -70930,6 +72393,8 @@ function VideoUploadModal({ reservation, initialQueueItem, onClose, onCompleted 
 							onClick: () => {
 								setModalStage("workflow");
 								setUploadPercent(0);
+								setFileReferenceExpired(false);
+								setErrorMsg(null);
 								setPendingSeedRetry(null);
 							},
 							className: "w-full min-h-[42px] rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold",
@@ -71063,7 +72528,7 @@ async function showTurnReadySystemNotification(params) {
 			body: params.body,
 			tag,
 			reservationId: params.reservationId,
-			url: "/"
+			url: `/?tab=turnos&upload=${encodeURIComponent(params.reservationId)}`
 		});
 		return;
 	}
@@ -71083,7 +72548,7 @@ async function showTurnReadySystemNotification(params) {
 		}).catch(() => {});
 	}
 }
-function TurnosView({ onRequireLogin }) {
+function TurnosView({ onRequireLogin, uploadTargetReservationId, onConsumeUploadTarget }) {
 	const { firebaseUser, publicProfile, isAdmin } = useAuth();
 	const { lang, t } = useLanguage();
 	const [clock, setClock] = (0, import_react.useState)(null);
@@ -71093,6 +72558,7 @@ function TurnosView({ onRequireLogin }) {
 	const [myVideos, setMyVideos] = (0, import_react.useState)([]);
 	const [uploadQueue, setUploadQueue] = (0, import_react.useState)(null);
 	const [notifUpdating, setNotifUpdating] = (0, import_react.useState)(false);
+	const [pushStatus, setPushStatus] = (0, import_react.useState)(null);
 	const [browserNotifPermission, setBrowserNotifPermission] = (0, import_react.useState)(() => typeof window !== "undefined" && "Notification" in window ? Notification.permission : "unsupported");
 	const [loading, setLoading] = (0, import_react.useState)(true);
 	const [reservingSlot, setReservingSlot] = (0, import_react.useState)(null);
@@ -71104,6 +72570,8 @@ function TurnosView({ onRequireLogin }) {
 	const [previewError, setPreviewError] = (0, import_react.useState)(false);
 	const prevStatusByResvRef = (0, import_react.useRef)(/* @__PURE__ */ new Map());
 	const swRegisteredRef = (0, import_react.useRef)(false);
+	useSuppressAdBanner("turnos-upload-modal", Boolean(uploadTarget));
+	useSuppressAdBanner("turnos-preview-modal", Boolean(previewVideo));
 	(0, import_react.useEffect)(() => {
 		setPreviewError(false);
 		if (!previewVideo?.videoId) {
@@ -71195,21 +72663,57 @@ function TurnosView({ onRequireLogin }) {
 		if (!firebaseUser || !uploadQueue?.notificationsEnabled || swRegisteredRef.current) return;
 		swRegisteredRef.current = true;
 		ensureTellTvServiceWorker();
+		refreshFcmTokenIfEnabled().then((res) => {
+			if (res) {
+				setPushStatus(res.status);
+				if (typeof window !== "undefined" && "Notification" in window) setBrowserNotifPermission(Notification.permission);
+			}
+		});
 	}, [firebaseUser, uploadQueue?.notificationsEnabled]);
 	(0, import_react.useEffect)(() => {
-		if (typeof window === "undefined" || !("serviceWorker" in navigator)) return;
+		if (typeof window === "undefined") return;
 		const onSwMessage = (event) => {
 			if (event.data?.type === "TELLTV_NOTIFICATION_CLICKED") loadData();
 		};
-		navigator.serviceWorker.addEventListener("message", onSwMessage);
+		const onForegroundPush = () => {
+			loadData();
+		};
+		if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", onSwMessage);
+		window.addEventListener("telltv:push-received", onForegroundPush);
 		return () => {
-			navigator.serviceWorker.removeEventListener("message", onSwMessage);
+			if ("serviceWorker" in navigator) navigator.serviceWorker.removeEventListener("message", onSwMessage);
+			window.removeEventListener("telltv:push-received", onForegroundPush);
 		};
 	}, [loadData]);
 	(0, import_react.useEffect)(() => {
 		if (!firebaseUser || typeof window === "undefined" || typeof EventSource === "undefined") return;
 		let active = true;
 		let source = null;
+		let refreshTimer = null;
+		let inFlight = false;
+		let pendingRefresh = false;
+		const scheduleQueueRefresh = () => {
+			if (!active) return;
+			if (inFlight) {
+				pendingRefresh = true;
+				return;
+			}
+			if (refreshTimer !== null) return;
+			refreshTimer = window.setTimeout(() => {
+				refreshTimer = null;
+				if (!active) return;
+				inFlight = true;
+				fetchUploadQueueStatus(lang).then((snap) => {
+					if (active) applyQueueSnapshot(snap);
+				}).catch(() => {}).finally(() => {
+					inFlight = false;
+					if (active && pendingRefresh) {
+						pendingRefresh = false;
+						scheduleQueueRefresh();
+					}
+				});
+			}, 250);
+		};
 		const connectSse = async () => {
 			try {
 				const token = await firebaseUser.getIdToken();
@@ -71223,9 +72727,7 @@ function TurnosView({ onRequireLogin }) {
 							applyQueueSnapshot(payload);
 							return;
 						}
-						if (payload.type === "queue_update" || payload.type === "upload_authorized") fetchUploadQueueStatus(lang).then((snap) => {
-							if (active) applyQueueSnapshot(snap);
-						}).catch(() => {});
+						if (payload.type === "queue_update" || payload.type === "upload_authorized") scheduleQueueRefresh();
 					} catch {}
 				};
 			} catch {}
@@ -71233,6 +72735,10 @@ function TurnosView({ onRequireLogin }) {
 		connectSse();
 		return () => {
 			active = false;
+			if (refreshTimer !== null) {
+				window.clearTimeout(refreshTimer);
+				refreshTimer = null;
+			}
 			source?.close();
 		};
 	}, [
@@ -71308,12 +72814,13 @@ function TurnosView({ onRequireLogin }) {
 			const nextEnabled = !(uploadQueue?.notificationsEnabled ?? false);
 			if (nextEnabled) {
 				await ensureTellTvServiceWorker();
-				if (typeof window !== "undefined" && "Notification" in window) {
-					if (Notification.permission === "default") {
-						const perm = await Notification.requestPermission();
-						setBrowserNotifPermission(perm);
-					} else setBrowserNotifPermission(Notification.permission);
-				}
+				const pushRes = await enableAndRegisterFcmPush();
+				setPushStatus(pushRes.status);
+				if (typeof window !== "undefined" && "Notification" in window) setBrowserNotifPermission(Notification.permission);
+				swRegisteredRef.current = true;
+			} else {
+				await unregisterFcmPush().catch(() => {});
+				setPushStatus(null);
 			}
 			const prefRes = await setUploadQueueNotificationPreference(nextEnabled);
 			setUploadQueue((prev) => prev ? {
@@ -71351,6 +72858,29 @@ function TurnosView({ onRequireLogin }) {
 		} : prev)).catch(() => {});
 		setUploadTarget(reservation);
 	};
+	(0, import_react.useEffect)(() => {
+		if (!uploadTargetReservationId || loading) return;
+		const match = myReservations.find((r) => r.reservationId === uploadTargetReservationId);
+		if (!match) return;
+		const queueItem = queueByReservationId.get(match.reservationId);
+		if (queueItem?.status === "WAITING") setFeedback({
+			type: "err",
+			text: `${t.turnos.waitingNote} (#${queueItem.queuePosition ?? 1})`
+		});
+		else if (match.status === "reserved_pending_video") {
+			saveDispatchedGrantId(match.reservationId);
+			ackUploadQueueNotification(match.reservationId).catch(() => {});
+			setUploadTarget(match);
+		}
+		onConsumeUploadTarget?.();
+	}, [
+		loading,
+		myReservations,
+		onConsumeUploadTarget,
+		queueByReservationId,
+		t.turnos.waitingNote,
+		uploadTargetReservationId
+	]);
 	const handleReserveSlot = async (slot) => {
 		setFeedback(null);
 		if (!firebaseUser || !publicProfile) {
@@ -71526,7 +73056,7 @@ function TurnosView({ onRequireLogin }) {
 					}),
 					firebaseUser && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 						className: "text-[11px] text-zinc-400",
-						children: notificationsEnabled && browserNotifPermission === "denied" ? t.turnos.bellPermissionDeniedHint : t.turnos.bellOptionalHint
+						children: notificationsEnabled && (pushStatus === "denied" || browserNotifPermission === "denied") ? t.turnos.bellPermissionDeniedHint : notificationsEnabled && pushStatus === "missing_vapid" ? t.turnos.bellPushMissingVapidHint : notificationsEnabled && pushStatus === "unsupported" ? t.turnos.bellPushUnsupportedHint : notificationsEnabled && pushStatus === "error" ? t.turnos.bellPushErrorHint : notificationsEnabled && pushStatus === "registered" ? t.turnos.bellPushReadyHint : t.turnos.bellOptionalHint
 					})
 				]
 			}),
@@ -71576,6 +73106,7 @@ function TurnosView({ onRequireLogin }) {
 				children: feedback.text
 			}),
 			myActiveReservationsToday.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				"data-tour": "turnos-my-reservations",
 				className: "rounded-2xl border border-zinc-700 bg-zinc-900/80 p-4 space-y-3",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center justify-between gap-2",
@@ -71639,6 +73170,7 @@ function TurnosView({ onRequireLogin }) {
 									children: [
 										isPendingUpload && !isWaitingInQueue && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 											type: "button",
+											"data-tour": "turnos-upload-btn",
 											onClick: () => handleOpenUploadModal(r),
 											className: "min-h-[38px] px-3 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 bg-red-600 hover:bg-red-500 text-white",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.turnos.uploadVideoBtn })]
@@ -71791,8 +73323,9 @@ function TurnosView({ onRequireLogin }) {
 					]
 				})]
 			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				"data-tour": "turnos-slots-list",
 				className: "divide-y divide-zinc-800/80 rounded-2xl border border-zinc-800 bg-zinc-900/50 overflow-hidden",
-				children: visibleSlots.map((slot) => {
+				children: visibleSlots.map((slot, slotIdx) => {
 					const startLabel = (slot.startTimeGtLabel || slot.startTimeGt || "12:03").slice(0, 5);
 					const endLabel = (slot.endTimeGtLabel || slot.endTimeGt || "12:04").slice(0, 5);
 					const blockedByDailyLimit = Boolean(firebaseUser && hasNormalUserTodayLimit);
@@ -71842,6 +73375,7 @@ function TurnosView({ onRequireLogin }) {
 							className: "flex items-center gap-2 shrink-0",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
+								"data-tour": slotIdx === 0 ? "turnos-reserve-btn" : void 0,
 								disabled: reservingSlot === slot.segmentNumber || blockedByDailyLimit,
 								onClick: () => void handleReserveSlot(slot),
 								className: `min-h-[42px] px-4 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap ${blockedByDailyLimit ? "bg-zinc-800 text-zinc-500 cursor-not-allowed" : "bg-emerald-600 hover:bg-emerald-500 text-white"}`,
@@ -72609,11 +74143,11 @@ var LEGAL_POLICIES = {
 		id: "privacy",
 		menuTitle: "Política de privacidad",
 		documentTitle: "POLÍTICA DE PRIVACIDAD DE TELL TV",
-		lastUpdated: "12 de diciembre de 2026",
+		lastUpdated: "29 de diciembre de 2026",
 		blocks: [
 			{
 				type: "meta",
-				lines: ["Última actualización: 12 de diciembre de 2026", "Aplicable a partir del: 12 de diciembre de 2026"]
+				lines: ["Última actualización: 29 de diciembre de 2026", "Aplicable a partir del: 29 de diciembre de 2026"]
 			},
 			{
 				type: "h2",
@@ -72966,7 +74500,15 @@ var LEGAL_POLICIES = {
 			},
 			{
 				type: "p",
-				text: "Estos proveedores pueden procesar información necesaria para prestar sus respectivos servicios."
+				text: "Google AdMob y Google User Messaging Platform (UMP)"
+			},
+			{
+				type: "p",
+				text: "En la aplicación Android nativa, Tell TV puede integrar Google AdMob para mostrar banners publicitarios a usuarios invitados y registrados elegibles (excluyendo la cuenta de administración y la consola privada), y Google UMP para solicitar y gestionar el consentimiento publicitario cuando resulte exigible por la legislación aplicable."
+			},
+			{
+				type: "p",
+				text: "Estos proveedores pueden procesar identificadores técnicos, dirección IP aproximada, información del dispositivo y datos de diagnóstico o rendimiento publicitario conforme a sus propias políticas de privacidad y a las preferencias de consentimiento del usuario."
 			},
 			{
 				type: "p",
@@ -73254,6 +74796,10 @@ var LEGAL_POLICIES = {
 				text: "No solicitamos deliberadamente información personal de menores por encima de lo necesario para las funciones autorizadas de la plataforma."
 			},
 			{
+				type: "p",
+				text: "Cuando la aplicación opera para audiencia mixta o cuando no se haya verificado la edad del usuario, las solicitudes publicitarias se configuran de forma conservadora (clasificación apta para público general, anuncios no personalizados por defecto y parámetros de protección para usuarios menores de la edad de consentimiento cuando corresponda). Tell TV no declara que el servicio sea exclusivo para adultos mientras no exista verificación de edad aplicable."
+			},
+			{
 				type: "h2",
 				text: "11. Servicios y enlaces de terceros"
 			},
@@ -73273,6 +74819,7 @@ var LEGAL_POLICIES = {
 				type: "ul",
 				items: [
 					"Google Firebase: https://firebase.google.com/support/privacy",
+					"Google AdMob y publicidad de Google: https://policies.google.com/technologies/ads",
 					"Google: https://policies.google.com/privacy",
 					"Supabase: https://supabase.com/privacy"
 				]
@@ -73320,7 +74867,7 @@ var LEGAL_POLICIES = {
 			},
 			{
 				type: "p",
-				text: "En caso de incorporar cookies o tecnologías destinadas a publicidad, seguimiento o análisis no esencial, informaremos sobre su utilización y proporcionaremos las opciones de consentimiento o configuración que exija la legislación aplicable."
+				text: "En la aplicación Android nativa, el SDK de Google Mobile Ads (AdMob) puede utilizar el identificador de publicidad de Android (AD_ID) y mecanismos técnicos equivalentes para la entrega, limitación de frecuencia, medición y prevención de fraude de anuncios. Cuando la legislación regional o las políticas de Google lo exijan, Tell TV solicita el consentimiento mediante Google UMP y ofrece un acceso a «Opciones de privacidad de anuncios» en la sección de Privacidad (o en la pantalla pública para invitados) para actualizar o retirar dicho consentimiento en cualquier momento."
 			},
 			{
 				type: "h2",
@@ -74025,13 +75572,19 @@ function LegalPolicyDocumentView({ policyId, acceptedVersion }) {
 }
 // src/components/profile/SettingsModal.tsx
 function SettingsModal({ onClose }) {
-	const { authReady, firebaseUser, publicProfile, privateInfo, refreshProfile, logOut } = useAuth();
+	const { authReady, firebaseUser, publicProfile, privateInfo, isAdmin, refreshProfile, logOut } = useAuth();
 	const { lang, t, setLanguage } = useLanguage();
 	const [section, setSection] = (0, import_react.useState)("menu");
 	const [activePolicy, setActivePolicy] = (0, import_react.useState)(null);
 	const [busy, setBusy] = (0, import_react.useState)(false);
 	const [langBusy, setLangBusy] = (0, import_react.useState)(false);
 	const [msg, setMsg] = (0, import_react.useState)(null);
+	const [adPrivacyRequired, setAdPrivacyRequired] = (0, import_react.useState)(() => getAdMobState().privacyOptionsRequired);
+	(0, import_react.useEffect)(() => {
+		return subscribeAdMobState((next) => {
+			setAdPrivacyRequired(next.privacyOptionsRequired);
+		});
+	}, []);
 	const [newUsername, setNewUsername] = (0, import_react.useState)(publicProfile?.username || "");
 	const [fullName, setFullName] = (0, import_react.useState)(privateInfo?.fullName || "");
 	const [dialCode, setDialCode] = (0, import_react.useState)(privateInfo?.phoneCountryCode || "+1");
@@ -74650,24 +76203,40 @@ function SettingsModal({ onClose }) {
 				}),
 				section === "privacy" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "space-y-4",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-						className: "flex items-center justify-between gap-3 rounded-xl bg-zinc-900 border border-zinc-800 p-3.5",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "text-sm text-zinc-200",
-							children: t.settings.privacyPublicChannelToggle
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-							type: "checkbox",
-							checked: privacyPublic,
-							onChange: (e) => setPrivacyPublic(e.target.checked),
-							className: "h-4 w-4 accent-red-600"
-						})]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-						type: "button",
-						disabled: busy,
-						onClick: () => void handleSavePreferences(),
-						className: "w-full min-h-[46px] rounded-xl bg-red-600 text-white text-sm font-semibold",
-						children: busy ? t.common.saving : t.settings.savePrivacyBtn
-					})]
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+							className: "flex items-center justify-between gap-3 rounded-xl bg-zinc-900 border border-zinc-800 p-3.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-sm text-zinc-200",
+								children: t.settings.privacyPublicChannelToggle
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								type: "checkbox",
+								checked: privacyPublic,
+								onChange: (e) => setPrivacyPublic(e.target.checked),
+								className: "h-4 w-4 accent-red-600"
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							disabled: busy,
+							onClick: () => void handleSavePreferences(),
+							className: "w-full min-h-[46px] rounded-xl bg-red-600 text-white text-sm font-semibold",
+							children: busy ? t.common.saving : t.settings.savePrivacyBtn
+						}),
+						!isAdmin && adPrivacyRequired && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							disabled: busy,
+							onClick: async () => {
+								const res = await openAdPrivacyOptionsForm();
+								if (!res.ok) setMsg({
+									type: "err",
+									text: res.error || t.settings.adPrivacyOptionsError
+								});
+							},
+							className: "w-full min-h-[44px] rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 text-xs font-semibold",
+							children: t.settings.adPrivacyOptionsBtn
+						})
+					]
 				}),
 				section === "notifications" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "space-y-4",
@@ -74846,12 +76415,6 @@ function ProfileView({ targetUid, onBackFromVisitor, onRequireLogin }) {
 	const isOwnProfile = Boolean(firebaseUser && viewingUid === firebaseUser.uid);
 	const [profile, setProfile] = (0, import_react.useState)(null);
 	const [videos, setVideos] = (0, import_react.useState)([]);
-	const [isFollowing, setIsFollowing] = (0, import_react.useState)(false);
-	const [followBusy, setFollowBusy] = (0, import_react.useState)(false);
-	const [followersModalOpen, setFollowersModalOpen] = (0, import_react.useState)(false);
-	const [followersLoading, setFollowersLoading] = (0, import_react.useState)(false);
-	const [followersError, setFollowersError] = (0, import_react.useState)(null);
-	const [followersList, setFollowersList] = (0, import_react.useState)([]);
 	const [loading, setLoading] = (0, import_react.useState)(true);
 	const [loadError, setLoadError] = (0, import_react.useState)(null);
 	const [editingBio, setEditingBio] = (0, import_react.useState)(false);
@@ -74865,6 +76428,8 @@ function ProfileView({ targetUid, onBackFromVisitor, onRequireLogin }) {
 	const [previewError, setPreviewError] = (0, import_react.useState)(false);
 	const [failedAvatarUrl, setFailedAvatarUrl] = (0, import_react.useState)(null);
 	const [feedback, setFeedback] = (0, import_react.useState)(null);
+	useSuppressAdBanner("profile-settings-modal", settingsOpen);
+	useSuppressAdBanner("profile-preview-modal", Boolean(previewVideo));
 	(0, import_react.useEffect)(() => {
 		setPreviewError(false);
 		if (!previewVideo?.videoId) {
@@ -74925,8 +76490,7 @@ function ProfileView({ targetUid, onBackFromVisitor, onRequireLogin }) {
 						else loadedProfile = {
 							...loadedProfile,
 							bio: srv.bio || loadedProfile.bio || "",
-							photoUrl: srv.photoUrl || loadedProfile.photoUrl || "",
-							followersCount: Math.max(Number(loadedProfile.followersCount || 0), Number(srv.followersCount || 0))
+							photoUrl: srv.photoUrl || loadedProfile.photoUrl || ""
 						};
 					}
 				} catch {
@@ -74936,26 +76500,6 @@ function ProfileView({ targetUid, onBackFromVisitor, onRequireLogin }) {
 			setProfile(loadedProfile);
 			setFailedAvatarUrl(null);
 			if (!editingBio) setBioDraft(loadedProfile?.bio || "");
-			if (loadedProfile) try {
-				const statusRes = await apiRequest(`/api/social/follow-status/${encodeURIComponent(viewingUid)}`, { requireAuth: Boolean(firebaseUser) });
-				if (statusRes?.ok) {
-					setIsFollowing(Boolean(statusRes.isFollowing));
-					if (typeof statusRes.followersCount === "number") {
-						const authoritativeCount = Math.max(0, statusRes.followersCount);
-						setProfile((prev) => prev ? {
-							...prev,
-							followersCount: authoritativeCount
-						} : prev);
-					}
-				}
-			} catch {
-				if (firebaseUser && !isOwnProfile) try {
-					const folSnap = await getDoc(doc(db, "users", viewingUid, "followers", firebaseUser.uid));
-					setIsFollowing(folSnap.exists());
-				} catch {
-					setIsFollowing(false);
-				}
-			}
 			if (isOwnProfile && firebaseUser) try {
 				const myRes = await apiRequest("/api/reservations/my", { requireAuth: true });
 				setVideos(Array.isArray(myRes?.videos) ? myRes.videos : []);
@@ -75064,82 +76608,6 @@ function ProfileView({ targetUid, onBackFromVisitor, onRequireLogin }) {
 			setUploadingPhoto(false);
 		}
 	};
-	const handleOpenFollowers = async () => {
-		if (!viewingUid) return;
-		setFollowersModalOpen(true);
-		setFollowersLoading(true);
-		setFollowersError(null);
-		try {
-			const res = await apiRequest(`/api/social/followers/${encodeURIComponent(viewingUid)}?limit=100`);
-			setFollowersList(Array.isArray(res?.followers) ? res.followers : []);
-			if (typeof res?.followersCount === "number") {
-				const count = Math.max(0, res.followersCount);
-				setProfile((prev) => prev ? {
-					...prev,
-					followersCount: count
-				} : prev);
-			}
-		} catch {
-			setFollowersError(t.profile.followersListError);
-			setFollowersList([]);
-		} finally {
-			setFollowersLoading(false);
-		}
-	};
-	const handleToggleFollow = async () => {
-		const isVerified = Boolean(firebaseUser && (firebaseUser.emailVerified || firebaseUser.phoneNumber || firebaseUser.providerData?.some((p) => p.providerId === "phone")));
-		if (!firebaseUser || !isVerified || !profile) {
-			onRequireLogin();
-			return;
-		}
-		if (isOwnProfile || followBusy) return;
-		const nextAction = isFollowing ? "unfollow" : "follow";
-		setFollowBusy(true);
-		setFeedback(null);
-		try {
-			const res = await apiRequest("/api/social/follow", {
-				method: "POST",
-				requireAuth: true,
-				body: JSON.stringify({
-					targetUid: profile.uid,
-					action: nextAction
-				})
-			});
-			setIsFollowing(Boolean(res.isFollowing));
-			setProfile((prev) => prev ? {
-				...prev,
-				followersCount: Math.max(0, Number(res.followersCount || 0))
-			} : prev);
-			const batch = writeBatch(db);
-			const followerDoc = doc(db, "users", profile.uid, "followers", firebaseUser.uid);
-			const targetDoc = doc(db, "users", profile.uid);
-			if (nextAction === "unfollow") {
-				batch.delete(followerDoc);
-				batch.update(targetDoc, {
-					followersCount: increment(-1),
-					updatedAt: serverTimestamp()
-				});
-			} else {
-				batch.set(followerDoc, {
-					followerId: firebaseUser.uid,
-					targetUserId: profile.uid,
-					createdAt: serverTimestamp()
-				});
-				batch.update(targetDoc, {
-					followersCount: increment(1),
-					updatedAt: serverTimestamp()
-				});
-			}
-			batch.commit().catch(() => {});
-		} catch (err) {
-			setFeedback({
-				type: "err",
-				text: err instanceof Error ? err.message : t.profile.followError
-			});
-		} finally {
-			setFollowBusy(false);
-		}
-	};
 	if (!viewingUid) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "max-w-md mx-auto px-5 py-12 text-center space-y-4",
 		children: [
@@ -75196,6 +76664,7 @@ function ProfileView({ targetUid, onBackFromVisitor, onRequireLogin }) {
 					className: "flex items-center gap-2",
 					children: isOwnProfile ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						type: "button",
+						"data-tour": "profile-settings-btn",
 						onClick: () => setSettingsOpen(true),
 						"aria-label": t.profile.settingsAria,
 						className: "min-h-[44px] min-w-[44px] rounded-xl bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 flex items-center justify-center text-white",
@@ -75216,9 +76685,11 @@ function ProfileView({ targetUid, onBackFromVisitor, onRequireLogin }) {
 				children: feedback.text
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				"data-tour": "profile-card",
 				className: "flex flex-col items-center text-center space-y-3",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						"data-tour": "profile-avatar",
 						className: "relative",
 						children: [profile.photoUrl && failedAvatarUrl !== profile.photoUrl ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
 							src: profile.photoUrl,
@@ -75260,28 +76731,7 @@ function ProfileView({ targetUid, onBackFromVisitor, onRequireLogin }) {
 						})]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-4 pt-1",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							onClick: () => void handleOpenFollowers(),
-							className: "text-center rounded-xl px-3 py-1.5 hover:bg-zinc-900 transition-colors",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "text-xl font-mono font-bold text-white tabular-nums",
-								children: profile.followersCount
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "text-xs text-zinc-400",
-								children: t.profile.followersLabel
-							})]
-						}), !isOwnProfile && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							disabled: followBusy,
-							"aria-pressed": isFollowing,
-							onClick: () => void handleToggleFollow(),
-							className: `min-h-[42px] px-4 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 transition-colors disabled:opacity-60 ${isFollowing ? "bg-zinc-800 text-zinc-200 hover:bg-zinc-700" : "bg-red-600 text-white hover:bg-red-500"}`,
-							children: isFollowing ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserMinus, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: followBusy ? t.profile.followBusy : t.profile.followingBtn })] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserPlus, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: followBusy ? t.profile.followBusy : t.profile.followBtn })] })
-						})]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						"data-tour": "profile-bio-edit",
 						className: "w-full rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4 text-left space-y-2",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-center justify-between",
@@ -75434,64 +76884,6 @@ function ProfileView({ targetUid, onBackFromVisitor, onRequireLogin }) {
 					})]
 				})
 			}),
-			followersModalOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4",
-				onClick: () => setFollowersModalOpen(false),
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "w-full max-w-sm bg-zinc-950 border border-zinc-800 rounded-t-3xl sm:rounded-3xl p-5 pb-safe space-y-4 max-h-[80dvh] flex flex-col",
-					onClick: (e) => e.stopPropagation(),
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center justify-between gap-3",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h2", {
-							className: "text-base font-display font-bold text-white",
-							children: [
-								t.profile.followersListTitle,
-								" (",
-								profile.followersCount,
-								")"
-							]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							"aria-label": t.profile.followersListClose,
-							onClick: () => setFollowersModalOpen(false),
-							className: "min-h-[34px] min-w-[34px] rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white flex items-center justify-center",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-4 h-4" })
-						})]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "overflow-y-auto space-y-2.5 flex-1",
-						children: followersLoading ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "py-8 flex justify-center",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "w-6 h-6 rounded-full border-2 border-zinc-700 border-t-red-500 animate-spin" })
-						}) : followersError ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-xs text-amber-300 text-center py-6",
-							children: followersError
-						}) : followersList.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-xs text-zinc-400 text-center py-6",
-							children: t.profile.followersListEmpty
-						}) : followersList.map((f) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-900/60 p-2.5",
-							children: [f.photoUrl ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-								src: f.photoUrl,
-								alt: f.username,
-								referrerPolicy: "no-referrer",
-								className: "w-9 h-9 rounded-full object-cover border border-zinc-700 shrink-0"
-							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "w-9 h-9 rounded-full bg-zinc-800 border border-zinc-700 flex items-center justify-center text-xs font-bold text-zinc-200 shrink-0",
-								children: f.username.slice(0, 2).toUpperCase()
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "min-w-0 flex-1",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-									className: "text-sm font-semibold text-white truncate",
-									children: ["@", f.username]
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "text-[11px] text-zinc-400 truncate",
-									children: f.channelName
-								})]
-							})]
-						}, f.uid))
-					})]
-				})
-			}),
 			settingsOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SettingsModal, { onClose: () => setSettingsOpen(false) })
 		]
 	});
@@ -75616,7 +77008,6 @@ function CreatorApp({ onOpenPublicApp }) {
 	const [data, setData] = (0, import_react.useState)(null);
 	const [scheduledVideos, setScheduledVideos] = (0, import_react.useState)([]);
 	const [firestoreUsers, setFirestoreUsers] = (0, import_react.useState)([]);
-	const [reportedComments, setReportedComments] = (0, import_react.useState)([]);
 	const [calMonth, setCalMonth] = (0, import_react.useState)("");
 	const [calDate, setCalDate] = (0, import_react.useState)("");
 	const [calendarData, setCalendarData] = (0, import_react.useState)(null);
@@ -75681,24 +77072,6 @@ function CreatorApp({ onOpenPublicApp }) {
 				const uSnap = await getDocs(query(collection(db, "users"), limit(100)));
 				setFirestoreUsers(uSnap.docs.map((d) => d.data()));
 			} catch {}
-			const mergedReports = /* @__PURE__ */ new Map();
-			for (const item of overview.commentReports || []) if (item?.report?.reportId) mergedReports.set(item.report.reportId, item);
-			try {
-				const rSnap = await getDocs(query(collection(db, "comment_reports"), orderBy("createdAt", "desc"), limit(50)));
-				const cSnap = await getDocs(query(collection(db, "comments"), limit(100)));
-				const cMap = new Map(cSnap.docs.map((d) => {
-					const c = d.data();
-					return [c.commentId, c];
-				}));
-				for (const d of rSnap.docs) {
-					const report = d.data();
-					if (report?.reportId && !mergedReports.has(report.reportId)) mergedReports.set(report.reportId, {
-						report,
-						comment: cMap.get(report.commentId)
-					});
-				}
-			} catch {}
-			setReportedComments(Array.from(mergedReports.values()));
 			try {
 				const [diagRes, avRes] = await Promise.all([apiRequest("/api/creator/diagnostics", { requireAuth: true }), apiRequest("/api/creator/avatars/status", { requireAuth: true }).catch(() => null)]);
 				if (diagRes.report) setDiagReport(diagRes.report);
@@ -76104,37 +77477,6 @@ function CreatorApp({ onOpenPublicApp }) {
 			setDiagBusy(false);
 		}
 	};
-	const handleResolveCommentReport = async (report, action) => {
-		if (!firebaseUser) return;
-		setBanner(null);
-		try {
-			await apiRequest(`/api/creator/comments/reports/${encodeURIComponent(report.reportId)}/resolve`, {
-				method: "POST",
-				requireAuth: true,
-				body: JSON.stringify({ action })
-			}).catch(() => null);
-			try {
-				const batch = writeBatch(db);
-				batch.update(doc(db, "comment_reports", report.reportId), {
-					status: action === "hide_comment" ? "resolved" : "dismissed",
-					reviewedBy: firebaseUser.email || firebaseUser.uid,
-					updatedAt: serverTimestamp()
-				});
-				if (action === "hide_comment") batch.update(doc(db, "comments", report.commentId), {
-					status: "hidden",
-					updatedAt: serverTimestamp()
-				});
-				await batch.commit();
-			} catch {}
-			setBanner({
-				type: "ok",
-				text: "Acción sobre comentario aplicada."
-			});
-			await loadCreatorData();
-		} catch (err) {
-			handleFirestoreError(err, OperationType.WRITE, "comment_reports");
-		}
-	};
 	const handleCreateIncident = async (e) => {
 		e.preventDefault();
 		setBanner(null);
@@ -76338,11 +77680,6 @@ function CreatorApp({ onOpenPublicApp }) {
 			id: "reservations",
 			label: t.creator.navReservations,
 			icon: Tv
-		},
-		{
-			id: "comments",
-			label: t.creator.navComments,
-			icon: MessageSquareWarning
 		},
 		{
 			id: "incidents",
@@ -77268,59 +78605,6 @@ function CreatorApp({ onOpenPublicApp }) {
 								})]
 							})
 						}),
-						section === "comments" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "bg-white border border-slate-200 rounded-xl p-4 space-y-3",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-								className: "text-sm font-semibold text-slate-900",
-								children: t.creator.reportedCommentsTitle
-							}), reportedComments.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "text-xs text-slate-500",
-								children: t.creator.noReportedComments
-							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "divide-y divide-slate-100",
-								children: reportedComments.map(({ report, comment }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "space-y-1",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-											className: "font-semibold text-slate-900",
-											children: [
-												t.creator.reportReasonLabel,
-												" ",
-												report.reason,
-												" · ",
-												t.creator.colStatus,
-												": ",
-												report?.status || "pending"
-											]
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-											className: "text-slate-700",
-											children: [
-												t.creator.commentAuthorLabel,
-												" (",
-												comment?.authorUsername || t.creator.unknownAuthor,
-												"): \"",
-												comment?.text || t.creator.unavailableText,
-												"\""
-											]
-										})]
-									}), report?.status === "pending" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "flex gap-2 shrink-0",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-											type: "button",
-											onClick: () => void handleResolveCommentReport(report, "hide_comment"),
-											className: "px-3 py-1.5 rounded-lg bg-red-600 text-white font-semibold",
-											children: t.creator.removeCommentBtn
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-											type: "button",
-											onClick: () => void handleResolveCommentReport(report, "dismiss"),
-											className: "px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700",
-											children: t.creator.dismissBtn
-										})]
-									})]
-								}, report.reportId))
-							})]
-						}),
 						section === "incidents" && data && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "space-y-6",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
@@ -78076,602 +79360,2166 @@ function CreatorApp({ onOpenPublicApp }) {
 		]
 	});
 }
-// node_modules/@capacitor/core/dist/index.js
-/*! Capacitor: https://capacitorjs.com/ - MIT License */
-var ExceptionCode;
-(function(ExceptionCode) {
-	/**
-	* API is not implemented.
-	*
-	* This usually means the API can't be used because it is not implemented for
-	* the current platform.
-	*/
-	ExceptionCode["Unimplemented"] = "UNIMPLEMENTED";
-	/**
-	* API is not available.
-	*
-	* This means the API can't be used right now because:
-	*   - it is currently missing a prerequisite, such as network connectivity
-	*   - it requires a particular platform or browser version
-	*/
-	ExceptionCode["Unavailable"] = "UNAVAILABLE";
-})(ExceptionCode || (ExceptionCode = {}));
-var CapacitorException = class extends Error {
-	constructor(message, code, data) {
-		super(message);
-		this.message = message;
-		this.code = code;
-		this.data = data;
+// src/components/tutorial/OnboardingTutorial.tsx
+function findVisibleElement(selector) {
+	const nodes = Array.from(document.querySelectorAll(selector));
+	for (const el of nodes) {
+		const style = window.getComputedStyle(el);
+		if (style.display === "none" || style.visibility === "hidden" || style.opacity === "0") continue;
+		const rect = el.getBoundingClientRect();
+		if (rect.width > 4 && rect.height > 4) return el;
 	}
-};
-var getPlatformId = (win) => {
-	var _a, _b;
-	if (win === null || win === void 0 ? void 0 : win.androidBridge) return "android";
-	else if ((_b = (_a = win === null || win === void 0 ? void 0 : win.webkit) === null || _a === void 0 ? void 0 : _a.messageHandlers) === null || _b === void 0 ? void 0 : _b.bridge) return "ios";
-	else return "web";
-};
-var createCapacitor = (win) => {
-	const capCustomPlatform = win.CapacitorCustomPlatform || null;
-	const cap = win.Capacitor || {};
-	const Plugins = cap.Plugins = cap.Plugins || {};
-	const getPlatform = () => {
-		return capCustomPlatform !== null ? capCustomPlatform.name : getPlatformId(win);
-	};
-	const isNativePlatform = () => getPlatform() !== "web";
-	const isPluginAvailable = (pluginName) => {
-		const plugin = registeredPlugins.get(pluginName);
-		if (plugin === null || plugin === void 0 ? void 0 : plugin.platforms.has(getPlatform())) return true;
-		if (getPluginHeader(pluginName)) return true;
-		return false;
-	};
-	const getPluginHeader = (pluginName) => {
-		var _a;
-		return (_a = cap.PluginHeaders) === null || _a === void 0 ? void 0 : _a.find((h) => h.name === pluginName);
-	};
-	const handleError = (err) => win.console.error(err);
-	const registeredPlugins = /* @__PURE__ */ new Map();
-	const registerPlugin = (pluginName, jsImplementations = {}) => {
-		const registeredPlugin = registeredPlugins.get(pluginName);
-		if (registeredPlugin) {
-			console.warn(`Capacitor plugin "${pluginName}" already registered. Cannot register plugins twice.`);
-			return registeredPlugin.proxy;
-		}
-		const platform = getPlatform();
-		const pluginHeader = getPluginHeader(pluginName);
-		let jsImplementation;
-		const loadPluginImplementation = async () => {
-			if (!jsImplementation && platform in jsImplementations) jsImplementation = typeof jsImplementations[platform] === "function" ? jsImplementation = await jsImplementations[platform]() : jsImplementation = jsImplementations[platform];
-			else if (capCustomPlatform !== null && !jsImplementation && "web" in jsImplementations) jsImplementation = typeof jsImplementations["web"] === "function" ? jsImplementation = await jsImplementations["web"]() : jsImplementation = jsImplementations["web"];
-			return jsImplementation;
-		};
-		const createPluginMethod = (impl, prop) => {
-			var _a, _b;
-			if (pluginHeader) {
-				const methodHeader = pluginHeader === null || pluginHeader === void 0 ? void 0 : pluginHeader.methods.find((m) => prop === m.name);
-				if (methodHeader) {
-					if (methodHeader.rtype === "promise") return (options) => cap.nativePromise(pluginName, prop.toString(), options);
-					else return (options, callback) => cap.nativeCallback(pluginName, prop.toString(), options, callback);
-				} else if (impl) return (_a = impl[prop]) === null || _a === void 0 ? void 0 : _a.bind(impl);
-			} else if (impl) return (_b = impl[prop]) === null || _b === void 0 ? void 0 : _b.bind(impl);
-			else throw new CapacitorException(`"${pluginName}" plugin is not implemented on ${platform}`, ExceptionCode.Unimplemented);
-		};
-		const createPluginMethodWrapper = (prop) => {
-			let remove;
-			const wrapper = (...args) => {
-				const p = loadPluginImplementation().then((impl) => {
-					const fn = createPluginMethod(impl, prop);
-					if (fn) {
-						const p = fn(...args);
-						remove = p === null || p === void 0 ? void 0 : p.remove;
-						return p;
-					} else throw new CapacitorException(`"${pluginName}.${prop}()" is not implemented on ${platform}`, ExceptionCode.Unimplemented);
-				});
-				if (prop === "addListener") p.remove = async () => remove();
-				return p;
-			};
-			wrapper.toString = () => `${prop.toString()}() { [capacitor code] }`;
-			Object.defineProperty(wrapper, "name", {
-				value: prop,
-				writable: false,
-				configurable: false
-			});
-			return wrapper;
-		};
-		const addListener = createPluginMethodWrapper("addListener");
-		const removeListener = createPluginMethodWrapper("removeListener");
-		const addListenerNative = (eventName, callback) => {
-			const call = addListener({ eventName }, callback);
-			const remove = async () => {
-				const callbackId = await call;
-				removeListener({
-					eventName,
-					callbackId
-				}, callback);
-			};
-			const p = new Promise((resolve) => call.then(() => resolve({ remove })));
-			p.remove = async () => {
-				console.warn(`Using addListener() without 'await' is deprecated.`);
-				await remove();
-			};
-			return p;
-		};
-		const proxy = new Proxy({}, { get(_, prop) {
-			switch (prop) {
-				case "$$typeof": return;
-				case "toJSON": return () => ({});
-				case "addListener": return pluginHeader ? addListenerNative : addListener;
-				case "removeListener": return removeListener;
-				default: return createPluginMethodWrapper(prop);
-			}
-		} });
-		Plugins[pluginName] = proxy;
-		registeredPlugins.set(pluginName, {
-			name: pluginName,
-			proxy,
-			platforms: /* @__PURE__ */ new Set([...Object.keys(jsImplementations), ...pluginHeader ? [platform] : []])
-		});
-		return proxy;
-	};
-	if (!cap.convertFileSrc) cap.convertFileSrc = (filePath) => filePath;
-	cap.getPlatform = getPlatform;
-	cap.handleError = handleError;
-	cap.isNativePlatform = isNativePlatform;
-	cap.isPluginAvailable = isPluginAvailable;
-	cap.registerPlugin = registerPlugin;
-	cap.Exception = CapacitorException;
-	cap.DEBUG = !!cap.DEBUG;
-	cap.isLoggingEnabled = !!cap.isLoggingEnabled;
-	return cap;
-};
-var initCapacitorGlobal = (win) => win.Capacitor = createCapacitor(win);
-var Capacitor = /*#__PURE__*/ initCapacitorGlobal(typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : typeof global !== "undefined" ? global : {});
-var registerPlugin = Capacitor.registerPlugin;
-/**
-* Base class web plugins should extend.
-*/
-var WebPlugin = class {
-	constructor() {
-		this.listeners = {};
-		this.retainedEventArguments = {};
-		this.windowListeners = {};
-	}
-	addListener(eventName, listenerFunc) {
-		let firstListener = false;
-		if (!this.listeners[eventName]) {
-			this.listeners[eventName] = [];
-			firstListener = true;
-		}
-		this.listeners[eventName].push(listenerFunc);
-		const windowListener = this.windowListeners[eventName];
-		if (windowListener && !windowListener.registered) this.addWindowListener(windowListener);
-		if (firstListener) this.sendRetainedArgumentsForEvent(eventName);
-		const remove = async () => this.removeListener(eventName, listenerFunc);
-		return Promise.resolve({ remove });
-	}
-	async removeAllListeners() {
-		this.listeners = {};
-		for (const listener in this.windowListeners) this.removeWindowListener(this.windowListeners[listener]);
-		this.windowListeners = {};
-	}
-	notifyListeners(eventName, data, retainUntilConsumed) {
-		const listeners = this.listeners[eventName];
-		if (!listeners) {
-			if (retainUntilConsumed) {
-				let args = this.retainedEventArguments[eventName];
-				if (!args) args = [];
-				args.push(data);
-				this.retainedEventArguments[eventName] = args;
-			}
+	return null;
+}
+function OnboardingTutorial({ activeTab, onSwitchTab, canRun }) {
+	const { lang } = useLanguage();
+	const { firebaseUser, publicProfile, tutorialState, tutorialReady, saveTutorialState } = useAuth();
+	const [stepIndex, setStepIndex] = (0, import_react.useState)(0);
+	const [dismissedForUid, setDismissedForUid] = (0, import_react.useState)(null);
+	const [targetRect, setTargetRect] = (0, import_react.useState)(null);
+	const rafRef = (0, import_react.useRef)(null);
+	const uid = firebaseUser?.uid || null;
+	const isEligible = (0, import_react.useMemo)(() => {
+		if (!canRun || !uid || !publicProfile || !tutorialReady) return false;
+		if (dismissedForUid === uid) return false;
+		return shouldShowTutorial(tutorialState, 1);
+	}, [
+		canRun,
+		uid,
+		publicProfile,
+		tutorialReady,
+		dismissedForUid,
+		tutorialState
+	]);
+	const currentStep = isEligible ? TUTORIAL_STEPS[stepIndex] || null : null;
+	useSuppressAdBanner("onboarding-tutorial", Boolean(currentStep));
+	(0, import_react.useEffect)(() => {
+		if (!currentStep) return;
+		if (activeTab !== currentStep.tab) onSwitchTab(currentStep.tab);
+	}, [
+		activeTab,
+		currentStep,
+		onSwitchTab
+	]);
+	const measureTarget = (0, import_react.useCallback)(() => {
+		if (!currentStep) {
+			setTargetRect(null);
 			return;
 		}
-		listeners.forEach((listener) => listener(data));
-	}
-	hasListeners(eventName) {
-		var _a;
-		return !!((_a = this.listeners[eventName]) === null || _a === void 0 ? void 0 : _a.length);
-	}
-	registerWindowListener(windowEventName, pluginEventName) {
-		this.windowListeners[pluginEventName] = {
-			registered: false,
-			windowEventName,
-			pluginEventName,
-			handler: (event) => {
-				this.notifyListeners(pluginEventName, event);
-			}
-		};
-	}
-	unimplemented(msg = "not implemented") {
-		return new Capacitor.Exception(msg, ExceptionCode.Unimplemented);
-	}
-	unavailable(msg = "not available") {
-		return new Capacitor.Exception(msg, ExceptionCode.Unavailable);
-	}
-	async removeListener(eventName, listenerFunc) {
-		const listeners = this.listeners[eventName];
-		if (!listeners) return;
-		const index = listeners.indexOf(listenerFunc);
-		this.listeners[eventName].splice(index, 1);
-		if (!this.listeners[eventName].length) this.removeWindowListener(this.windowListeners[eventName]);
-	}
-	addWindowListener(handle) {
-		window.addEventListener(handle.windowEventName, handle.handler);
-		handle.registered = true;
-	}
-	removeWindowListener(handle) {
-		if (!handle) return;
-		window.removeEventListener(handle.windowEventName, handle.handler);
-		handle.registered = false;
-	}
-	sendRetainedArgumentsForEvent(eventName) {
-		const args = this.retainedEventArguments[eventName];
-		if (!args) return;
-		delete this.retainedEventArguments[eventName];
-		args.forEach((arg) => {
-			this.notifyListeners(eventName, arg);
+		const el = findVisibleElement(currentStep.selector) || (currentStep.fallbackSelector ? findVisibleElement(currentStep.fallbackSelector) : null);
+		if (!el) {
+			setTargetRect(null);
+			return;
+		}
+		const raw = el.getBoundingClientRect();
+		const pad = 6;
+		const top = Math.max(4, raw.top - pad);
+		const left = Math.max(4, raw.left - pad);
+		const maxW = window.innerWidth - left - 4;
+		const maxH = window.innerHeight - top - 4;
+		setTargetRect({
+			top,
+			left,
+			width: Math.max(16, Math.min(raw.width + 12, maxW)),
+			height: Math.max(16, Math.min(raw.height + 12, maxH))
 		});
-	}
-};
-/******** END WEB VIEW PLUGIN ********/
-/******** COOKIES PLUGIN ********/
-/**
-* Safely web encode a string value (inspired by js-cookie)
-* @param str The string value to encode
-*/
-var encode = (str) => encodeURIComponent(str).replace(/%(2[346B]|5E|60|7C)/g, decodeURIComponent).replace(/[()]/g, escape);
-/**
-* Safely web decode a string value (inspired by js-cookie)
-* @param str The string value to decode
-*/
-var decode = (str) => str.replace(/(%[\dA-F]{2})+/gi, decodeURIComponent);
-var CapacitorCookiesPluginWeb = class extends WebPlugin {
-	async getCookies() {
-		const cookies = document.cookie;
-		const cookieMap = {};
-		cookies.split(";").forEach((cookie) => {
-			if (cookie.length <= 0) return;
-			let [key, value] = cookie.replace(/=/, "CAP_COOKIE").split("CAP_COOKIE");
-			key = decode(key).trim();
-			value = decode(value).trim();
-			cookieMap[key] = value;
-		});
-		return cookieMap;
-	}
-	async setCookie(options) {
-		try {
-			const encodedKey = encode(options.key);
-			const encodedValue = encode(options.value);
-			const expires = options.expires ? `; expires=${options.expires.replace("expires=", "")}` : "";
-			const path = (options.path || "/").replace("path=", "");
-			const domain = options.url != null && options.url.length > 0 ? `domain=${options.url}` : "";
-			document.cookie = `${encodedKey}=${encodedValue || ""}${expires}; path=${path}; ${domain};`;
-		} catch (error) {
-			return Promise.reject(error);
-		}
-	}
-	async deleteCookie(options) {
-		try {
-			document.cookie = `${options.key}=; Max-Age=0`;
-		} catch (error) {
-			return Promise.reject(error);
-		}
-	}
-	async clearCookies() {
-		try {
-			const cookies = document.cookie.split(";") || [];
-			for (const cookie of cookies) document.cookie = cookie.replace(/^ +/, "").replace(/=.*/, `=;expires=${(/* @__PURE__ */ new Date()).toUTCString()};path=/`);
-		} catch (error) {
-			return Promise.reject(error);
-		}
-	}
-	async clearAllCookies() {
-		try {
-			await this.clearCookies();
-		} catch (error) {
-			return Promise.reject(error);
-		}
-	}
-};
-registerPlugin("CapacitorCookies", { web: () => new CapacitorCookiesPluginWeb() });
-/**
-* Read in a Blob value and return it as a base64 string
-* @param blob The blob value to convert to a base64 string
-*/
-var readBlobAsBase64 = async (blob) => new Promise((resolve, reject) => {
-	const reader = new FileReader();
-	reader.onload = () => {
-		const base64String = reader.result;
-		resolve(base64String.indexOf(",") >= 0 ? base64String.split(",")[1] : base64String);
-	};
-	reader.onerror = (error) => reject(error);
-	reader.readAsDataURL(blob);
-});
-/**
-* Normalize an HttpHeaders map by lowercasing all of the values
-* @param headers The HttpHeaders object to normalize
-*/
-var normalizeHttpHeaders = (headers = {}) => {
-	const originalKeys = Object.keys(headers);
-	return Object.keys(headers).map((k) => k.toLocaleLowerCase()).reduce((acc, key, index) => {
-		acc[key] = headers[originalKeys[index]];
-		return acc;
-	}, {});
-};
-/**
-* Builds a string of url parameters that
-* @param params A map of url parameters
-* @param shouldEncode true if you should encodeURIComponent() the values (true by default)
-*/
-var buildUrlParams = (params, shouldEncode = true) => {
-	if (!params) return null;
-	return Object.entries(params).reduce((accumulator, entry) => {
-		const [key, value] = entry;
-		let encodedValue;
-		let item;
-		if (Array.isArray(value)) {
-			item = "";
-			value.forEach((str) => {
-				encodedValue = shouldEncode ? encodeURIComponent(str) : str;
-				item += `${key}=${encodedValue}&`;
-			});
-			item.slice(0, -1);
-		} else {
-			encodedValue = shouldEncode ? encodeURIComponent(value) : value;
-			item = `${key}=${encodedValue}`;
-		}
-		return `${accumulator}&${item}`;
-	}, "").substr(1);
-};
-/**
-* Build the RequestInit object based on the options passed into the initial request
-* @param options The Http plugin options
-* @param extra Any extra RequestInit values
-*/
-var buildRequestInit = (options, extra = {}) => {
-	const output = Object.assign({
-		method: options.method || "GET",
-		headers: options.headers
-	}, extra);
-	const type = normalizeHttpHeaders(options.headers)["content-type"] || "";
-	if (typeof options.data === "string") output.body = options.data;
-	else if (type.includes("application/x-www-form-urlencoded")) {
-		const params = new URLSearchParams();
-		for (const [key, value] of Object.entries(options.data || {})) params.set(key, value);
-		output.body = params.toString();
-	} else if (type.includes("multipart/form-data") || options.data instanceof FormData) {
-		const form = new FormData();
-		if (options.data instanceof FormData) options.data.forEach((value, key) => {
-			form.append(key, value);
-		});
-		else for (const key of Object.keys(options.data)) form.append(key, options.data[key]);
-		output.body = form;
-		const headers = new Headers(output.headers);
-		headers.delete("content-type");
-		output.headers = headers;
-	} else if (type.includes("application/json") || typeof options.data === "object") output.body = JSON.stringify(options.data);
-	return output;
-};
-var CapacitorHttpPluginWeb = class extends WebPlugin {
-	/**
-	* Perform an Http request given a set of options
-	* @param options Options to build the HTTP request
-	*/
-	async request(options) {
-		const requestInit = buildRequestInit(options, options.webFetchExtra);
-		const urlParams = buildUrlParams(options.params, options.shouldEncodeUrlParams);
-		const url = urlParams ? `${options.url}?${urlParams}` : options.url;
-		const response = await fetch(url, requestInit);
-		const contentType = response.headers.get("content-type") || "";
-		let { responseType = "text" } = response.ok ? options : {};
-		if (contentType.includes("application/json")) responseType = "json";
-		let data;
-		let blob;
-		switch (responseType) {
-			case "arraybuffer":
-			case "blob":
-				blob = await response.blob();
-				data = await readBlobAsBase64(blob);
-				break;
-			case "json":
-				data = await response.json();
-				break;
-			default: data = await response.text();
-		}
-		const headers = {};
-		response.headers.forEach((value, key) => {
-			headers[key] = value;
-		});
-		return {
-			data,
-			headers,
-			status: response.status,
-			url: response.url
-		};
-	}
-	/**
-	* Perform an Http GET request given a set of options
-	* @param options Options to build the HTTP request
-	*/
-	async get(options) {
-		return this.request(Object.assign(Object.assign({}, options), { method: "GET" }));
-	}
-	/**
-	* Perform an Http POST request given a set of options
-	* @param options Options to build the HTTP request
-	*/
-	async post(options) {
-		return this.request(Object.assign(Object.assign({}, options), { method: "POST" }));
-	}
-	/**
-	* Perform an Http PUT request given a set of options
-	* @param options Options to build the HTTP request
-	*/
-	async put(options) {
-		return this.request(Object.assign(Object.assign({}, options), { method: "PUT" }));
-	}
-	/**
-	* Perform an Http PATCH request given a set of options
-	* @param options Options to build the HTTP request
-	*/
-	async patch(options) {
-		return this.request(Object.assign(Object.assign({}, options), { method: "PATCH" }));
-	}
-	/**
-	* Perform an Http DELETE request given a set of options
-	* @param options Options to build the HTTP request
-	*/
-	async delete(options) {
-		return this.request(Object.assign(Object.assign({}, options), { method: "DELETE" }));
-	}
-};
-registerPlugin("CapacitorHttp", { web: () => new CapacitorHttpPluginWeb() });
-// \0vite/preload-helper.js
-var scriptRel = "modulepreload";
-var assetsURL = function(dep) {
-	return "/" + dep;
-};
-var seen = {};
-var failedCssLinks = {};
-var isCssPreloadUrl = function isCssPreloadUrl(url) {
-	return url.pathname.endsWith(".css");
-};
-var preloadOnce = function preloadOnce(seen, href, preload) {
-	if (href in seen) return seen[href];
-	const promise = preload();
-	if (!promise) {
-		seen[href] = void 0;
-		return;
-	}
-	const preloadPromise = promise.then(() => {
-		seen[href] = void 0;
-	}, (err) => {
-		delete seen[href];
-		throw err;
-	});
-	seen[href] = preloadPromise;
-	return preloadPromise;
-};
-var __vitePreload = function preload(baseModule, deps, importerUrl) {
-	let promise = Promise.resolve();
-	if (deps && deps.length > 0) {
-		let preloadedHrefs;
-		const cspNonceMeta = document.querySelector("meta[property=csp-nonce]");
-		const cspNonce = cspNonceMeta?.nonce || cspNonceMeta?.getAttribute("nonce");
-		function allSettled(promises) {
-			return Promise.all(promises.map((p) => Promise.resolve(p).then((value) => ({
-				status: "fulfilled",
-				value
-			}), (reason) => ({
-				status: "rejected",
-				reason
-			}))));
-		}
-		function importMetaResolve(specifier) {
-			if (import.meta.resolve) return new URL(import.meta.resolve(specifier));
-			return new URL(
-				specifier,
-				/** #__KEEP__ */
-				import.meta.url
-			);
-		}
-		promise = allSettled(deps.map((depString) => {
-			depString = assetsURL(depString, importerUrl);
-			const dep = importMetaResolve(depString);
-			const isCss = isCssPreloadUrl(dep);
-			return preloadOnce(seen, dep.href, () => {
-				if (preloadedHrefs === void 0) {
-					preloadedHrefs = {
-						all: /* @__PURE__ */ new Set(),
-						styles: /* @__PURE__ */ new Set()
-					};
-					const links = document.getElementsByTagName("link");
-					for (let i = links.length - 1; i >= 0; i--) {
-						const link = links[i];
-						preloadedHrefs.all.add(link.href);
-						if (link.rel === "stylesheet") preloadedHrefs.styles.add(link.href);
-					}
-				}
-				const preloadedHrefSet = isCss ? preloadedHrefs.styles : preloadedHrefs.all;
-				const failedCssLink = isCss ? failedCssLinks[dep.href] : void 0;
-				if (!failedCssLink && preloadedHrefSet.has(dep.href)) return;
-				const link = document.createElement("link");
-				link.rel = isCss ? "stylesheet" : scriptRel;
-				if (!isCss) link.as = "script";
-				link.crossOrigin = "";
-				link.href = dep.href;
-				if (cspNonce) link.setAttribute("nonce", cspNonce);
-				if (failedCssLink) delete failedCssLinks[dep.href];
-				if (failedCssLink?.isConnected) failedCssLink.replaceWith(link);
-				else document.head.appendChild(link);
-				if (isCss) return new Promise((res, rej) => {
-					const handleSettle = (e) => {
-						link.removeEventListener("load", handleSettle);
-						link.removeEventListener("error", handleSettle);
-						if (e.type === "error") {
-							failedCssLinks[dep.href] = link;
-							rej(/* @__PURE__ */ new Error(`Unable to preload CSS for ${dep}`));
-						} else res(e);
-					};
-					link.addEventListener("load", handleSettle);
-					link.addEventListener("error", handleSettle);
+	}, [currentStep]);
+	(0, import_react.useEffect)(() => {
+		if (!currentStep) return;
+		const scrollTimer = setTimeout(() => {
+			const el = findVisibleElement(currentStep.selector) || (currentStep.fallbackSelector ? findVisibleElement(currentStep.fallbackSelector) : null);
+			if (el) {
+				const rect = el.getBoundingClientRect();
+				if (rect.top < 12 || rect.bottom > window.innerHeight - 190) el.scrollIntoView({
+					behavior: "smooth",
+					block: "center",
+					inline: "nearest"
 				});
+			}
+			measureTarget();
+		}, 160);
+		const scheduleMeasure = () => {
+			if (rafRef.current != null) cancelAnimationFrame(rafRef.current);
+			rafRef.current = requestAnimationFrame(measureTarget);
+		};
+		window.addEventListener("resize", scheduleMeasure);
+		window.addEventListener("scroll", scheduleMeasure, true);
+		const interval = setInterval(measureTarget, 450);
+		return () => {
+			clearTimeout(scrollTimer);
+			clearInterval(interval);
+			if (rafRef.current != null) cancelAnimationFrame(rafRef.current);
+			window.removeEventListener("resize", scheduleMeasure);
+			window.removeEventListener("scroll", scheduleMeasure, true);
+		};
+	}, [currentStep, measureTarget]);
+	if (!isEligible || !currentStep || !uid) return null;
+	const totalSteps = TUTORIAL_STEPS.length;
+	const isLastStep = stepIndex >= totalSteps - 1;
+	const tourLabel = currentStep.tourId === "turnos" ? lang === "es" ? "Turnos" : "Slots" : currentStep.tourId === "live" ? lang === "es" ? "En vivo" : "Live TV" : lang === "es" ? "Perfil" : "Profile";
+	const handleSkip = () => {
+		setDismissedForUid(uid);
+		saveTutorialState({
+			version: 1,
+			status: "skipped",
+			completedTours: tutorialState?.completedTours || []
+		});
+	};
+	const handleNext = () => {
+		if (isLastStep) {
+			setDismissedForUid(uid);
+			saveTutorialState({
+				version: 1,
+				status: "completed",
+				completedTours: [...ALL_TUTORIAL_TOURS]
 			});
-		}).filter((p) => p !== void 0));
-	}
-	function handlePreloadError(err) {
-		const e = new Event("vite:preloadError", { cancelable: true });
-		e.payload = err;
-		window.dispatchEvent(e);
-		if (!e.defaultPrevented) throw err;
-	}
-	return promise.then((res) => {
-		for (const item of res || []) {
-			if (item.status !== "rejected") continue;
-			handlePreloadError(item.reason);
+			return;
 		}
-		return baseModule().catch(handlePreloadError);
+		const nextIdx = stepIndex + 1;
+		const nextStep = TUTORIAL_STEPS[nextIdx];
+		if (nextStep && nextStep.tourId !== currentStep.tourId) {
+			const done = Array.from(/* @__PURE__ */ new Set([...tutorialState?.completedTours || [], currentStep.tourId]));
+			saveTutorialState({
+				version: 1,
+				status: "pending",
+				completedTours: done
+			});
+		}
+		setStepIndex(nextIdx);
+	};
+	const targetIsInBottomHalf = Boolean(targetRect && targetRect.top + targetRect.height / 2 > window.innerHeight * .58);
+	const pointerX = targetRect ? Math.max(28, Math.min(window.innerWidth - 28, targetRect.left + targetRect.width / 2)) : null;
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		role: "dialog",
+		"aria-modal": "false",
+		"aria-label": currentStep.title[lang],
+		className: "fixed inset-0 z-[90] pointer-events-none",
+		children: [
+			targetRect ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "fixed rounded-2xl pointer-events-none transition-all duration-300 ease-out border-2 border-red-500 shadow-[0_0_0_9999px_rgba(0,0,0,0.72),0_0_24px_rgba(239,68,68,0.55)]",
+				style: {
+					top: targetRect.top,
+					left: targetRect.left,
+					width: targetRect.width,
+					height: targetRect.height
+				}
+			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "fixed inset-0 bg-black/70 pointer-events-none transition-opacity" }),
+			targetRect && pointerX !== null && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "fixed pointer-events-none transition-all duration-300 ease-out flex items-center justify-center text-red-400 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]",
+				style: {
+					left: pointerX - 14,
+					top: targetIsInBottomHalf ? Math.max(12, targetRect.top - 30) : Math.min(window.innerHeight - 200, targetRect.top + targetRect.height + 6),
+					width: 28,
+					height: 28
+				},
+				children: targetIsInBottomHalf ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowDown, { className: "w-6 h-6 animate-bounce" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowUp, { className: "w-6 h-6 animate-bounce" })
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: `fixed inset-x-3 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:w-full sm:max-w-md z-[91] pointer-events-auto transition-all duration-300 ${targetIsInBottomHalf ? "top-4 sm:top-6" : "bottom-20 lg:bottom-6 pb-safe"}`,
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "rounded-2xl bg-[#111114]/95 border border-zinc-700/90 backdrop-blur-md shadow-2xl p-4 space-y-3 text-zinc-100",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-start justify-between gap-3",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "space-y-0.5 min-w-0",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+									className: "text-[11px] font-mono uppercase tracking-wider text-red-400",
+									children: [
+										tourLabel,
+										" · ",
+										stepIndex + 1,
+										"/",
+										totalSteps
+									]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+									className: "text-sm sm:text-base font-display font-bold text-white leading-snug",
+									children: currentStep.title[lang]
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: handleSkip,
+								"aria-label": lang === "es" ? "Salir del tutorial" : "Exit tutorial",
+								className: "min-h-[34px] min-w-[34px] rounded-lg bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 hover:text-white flex items-center justify-center shrink-0",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-4 h-4" })
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-xs sm:text-sm text-zinc-300 leading-relaxed",
+							children: currentStep.body[lang]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center justify-between gap-3 pt-1",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: handleSkip,
+								className: "min-h-[40px] px-3 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white hover:bg-zinc-800/80 transition-colors",
+								children: lang === "es" ? "Omitir" : "Skip"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: handleNext,
+								className: "min-h-[40px] px-4 rounded-xl bg-red-600 hover:bg-red-500 text-xs sm:text-sm font-semibold text-white inline-flex items-center gap-1.5 transition-colors",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isLastStep ? lang === "es" ? "Finalizar" : "Finish" : lang === "es" ? "Continuar" : "Continue" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, { className: "w-4 h-4" })]
+							})]
+						})
+					]
+				})
+			})
+		]
 	});
-};
-// node_modules/@capacitor/app/dist/esm/index.js
-var App$1 = registerPlugin("App", { web: () => __vitePreload(() => import("./web-BlVv2SfG.js").then((m) => new m.AppWeb()), []) });
-// src/lib/android/capacitorBridge.ts
-function isNativeAndroid() {
-	try {
-		return Capacitor.isNativePlatform() && Capacitor.getPlatform() === "android";
-	} catch {
-		return false;
+}
+// src/lib/p2p/deviceConstraints.ts
+function evaluateP2pConstraints(params) {
+	const { prefs, runtime, uploadedBytesThisHour } = params;
+	if (!runtime.webrtcSupported) return {
+		canReceiveP2p: false,
+		canSeedP2p: false,
+		reason: "webrtc_unsupported"
+	};
+	if (runtime.saveData) return {
+		canReceiveP2p: true,
+		canSeedP2p: false,
+		reason: "save_data_enabled"
+	};
+	if (prefs.pauseOnLowBattery && runtime.batteryLevel !== null && runtime.batteryLevel <= .15 && runtime.batteryCharging === false) return {
+		canReceiveP2p: true,
+		canSeedP2p: false,
+		reason: "low_battery"
+	};
+	if (uploadedBytesThisHour >= prefs.maxSharedMbPerHour * 1024 * 1024) return {
+		canReceiveP2p: true,
+		canSeedP2p: false,
+		reason: "upload_quota_reached"
+	};
+	return {
+		canReceiveP2p: true,
+		canSeedP2p: true,
+		reason: "ok"
+	};
+}
+var DeviceConstraintWatcher = class {
+	constructor(onChange) {
+		this.onChange = onChange;
+		this.batteryManager = null;
+		this.cleanupFns = [];
+		this.runtime = this.readSyncRuntime();
+		this.attachListeners();
 	}
+	getSnapshot() {
+		return { ...this.runtime };
+	}
+	readSyncRuntime() {
+		const conn = (typeof navigator !== "undefined" ? navigator : void 0)?.connection;
+		const rawType = String(conn?.type || "").toLowerCase();
+		return {
+			webrtcSupported: typeof window !== "undefined" && typeof RTCPeerConnection !== "undefined" && typeof WebSocket !== "undefined",
+			networkType: rawType || "unknown",
+			saveData: Boolean(conn?.saveData),
+			batteryLevel: this.batteryManager ? this.batteryManager.level : null,
+			batteryCharging: this.batteryManager ? this.batteryManager.charging : null,
+			isHidden: typeof document !== "undefined" ? document.visibilityState === "hidden" : false
+		};
+	}
+	refresh() {
+		this.runtime = this.readSyncRuntime();
+		this.onChange(this.getSnapshot());
+	}
+	attachListeners() {
+		if (typeof document !== "undefined") {
+			const onVis = () => this.refresh();
+			document.addEventListener("visibilitychange", onVis);
+			this.cleanupFns.push(() => document.removeEventListener("visibilitychange", onVis));
+		}
+		if (typeof navigator !== "undefined") {
+			const nav = navigator;
+			const conn = nav.connection;
+			if (conn?.addEventListener) {
+				const onConn = () => this.refresh();
+				conn.addEventListener("change", onConn);
+				this.cleanupFns.push(() => conn.removeEventListener?.("change", onConn));
+			}
+			if (typeof nav.getBattery === "function") nav.getBattery().then((bat) => {
+				this.batteryManager = bat;
+				const onBat = () => this.refresh();
+				bat.addEventListener?.("levelchange", onBat);
+				bat.addEventListener?.("chargingchange", onBat);
+				this.cleanupFns.push(() => {
+					bat.removeEventListener?.("levelchange", onBat);
+					bat.removeEventListener?.("chargingchange", onBat);
+				});
+				this.refresh();
+			}).catch(() => {});
+		}
+	}
+	destroy() {
+		for (const fn of this.cleanupFns) try {
+			fn();
+		} catch {}
+		this.cleanupFns = [];
+		this.batteryManager = null;
+	}
+};
+// src/lib/p2p/p2pPreferences.ts
+var DEFAULT_P2P_PREFERENCES = {
+	enabled: true,
+	wifiOnly: false,
+	pauseOnLowBattery: true,
+	pauseInBackground: false,
+	maxCacheMb: 48,
+	maxSharedMbPerHour: 300
+};
+function getP2pPreferences() {
+	return { ...DEFAULT_P2P_PREFERENCES };
+}
+// src/lib/p2p/p2pSwarmClient.ts
+var DC_LABEL = "telltv-p2p-chunks";
+var DC_SLICE_BYTES = 12288;
+var MAX_BUFFERED_AMOUNT_BYTES = 524288;
+var SIGNAL_PING_INTERVAL_MS = 2e4;
+var SESSION_SHARED_STORAGE_KEY = "telltv_p2p_shared_hour_v1";
+async function sha256Hex(buffer) {
+	if (typeof crypto === "undefined" || !crypto.subtle) throw new Error("WebCrypto SHA-256 no disponible en este dispositivo.");
+	let digestInput;
+	if (buffer instanceof ArrayBuffer) digestInput = buffer;
+	else if (buffer.buffer instanceof ArrayBuffer && buffer.byteOffset === 0 && buffer.byteLength === buffer.buffer.byteLength) digestInput = buffer.buffer;
+	else {
+		const copy = new Uint8Array(buffer.byteLength);
+		copy.set(buffer);
+		digestInput = copy;
+	}
+	const digest = await crypto.subtle.digest("SHA-256", digestInput);
+	return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 /**
-* Registers hardware Android back button and app lifecycle listeners safely.
-* No-op on standard desktop/mobile browsers so web behavior is completely unchanged.
+* Merges [start, end) into sorted disjoint intervals and returns the newly covered unique byte count.
+* Rejects overlapping/duplicate regions from inflating receivedBytes prematurely.
 */
-function registerAndroidLifecycleHandlers(params) {
-	if (!isNativeAndroid()) return () => {};
-	let active = true;
-	const removers = [];
-	App$1.addListener("backButton", ({ canGoBack }) => {
-		if (!active) return;
-		if (params.onBackButton?.()) return;
-		if (canGoBack) {
-			window.history.back();
+function mergeReceivedInterval(intervals, start, end) {
+	if (end <= start) return 0;
+	let newBytes = end - start;
+	let mergedStart = start;
+	let mergedEnd = end;
+	const next = [];
+	let inserted = false;
+	for (const [s, e] of intervals) if (e < mergedStart) next.push([s, e]);
+	else if (s > mergedEnd) {
+		if (!inserted) {
+			next.push([mergedStart, mergedEnd]);
+			inserted = true;
+		}
+		next.push([s, e]);
+	} else {
+		const overlapStart = Math.max(s, start);
+		const overlapEnd = Math.min(e, end);
+		if (overlapEnd > overlapStart) newBytes -= overlapEnd - overlapStart;
+		mergedStart = Math.min(mergedStart, s);
+		mergedEnd = Math.max(mergedEnd, e);
+	}
+	if (!inserted) next.push([mergedStart, mergedEnd]);
+	intervals.length = 0;
+	for (const iv of next) intervals.push(iv);
+	return Math.max(0, newBytes);
+}
+function readHourlySharedBytes() {
+	if (typeof window === "undefined") return 0;
+	try {
+		const raw = window.localStorage.getItem(SESSION_SHARED_STORAGE_KEY);
+		if (!raw) return 0;
+		const parsed = JSON.parse(raw);
+		if (!parsed.resetAtMs || Date.now() >= parsed.resetAtMs) {
+			window.localStorage.removeItem(SESSION_SHARED_STORAGE_KEY);
+			return 0;
+		}
+		return Math.max(0, Number(parsed.bytes || 0) || 0);
+	} catch {
+		return 0;
+	}
+}
+function addHourlySharedBytes(delta) {
+	if (typeof window === "undefined" || delta <= 0) return readHourlySharedBytes();
+	try {
+		const now = Date.now();
+		const raw = window.localStorage.getItem(SESSION_SHARED_STORAGE_KEY);
+		let resetAtMs = now + 36e5;
+		let bytes = 0;
+		if (raw) {
+			const parsed = JSON.parse(raw);
+			if (parsed.resetAtMs && now < parsed.resetAtMs) {
+				resetAtMs = parsed.resetAtMs;
+				bytes = Math.max(0, Number(parsed.bytes || 0) || 0);
+			}
+		}
+		bytes += delta;
+		window.localStorage.setItem(SESSION_SHARED_STORAGE_KEY, JSON.stringify({
+			resetAtMs,
+			bytes
+		}));
+		return bytes;
+	} catch {
+		return 0;
+	}
+}
+var P2pSwarmClient = class {
+	constructor(options) {
+		this.options = options;
+		this.peers = /* @__PURE__ */ new Map();
+		this.bannedPeers = /* @__PURE__ */ new Set();
+		this.chunkCache = /* @__PURE__ */ new Map();
+		this.inFlightChunks = /* @__PURE__ */ new Map();
+		this.peerPendingRequests = /* @__PURE__ */ new Map();
+		this.ws = null;
+		this.signalPingTimer = null;
+		this.peerLivenessTimer = null;
+		this.reconnectGraceTimer = null;
+		this.destroyed = false;
+		this.selfPeerId = "";
+		this.roomSize = 0;
+		this.seedersCount = 0;
+		this.iceServers = [];
+		this.stage = "idle";
+		this.playbackStarted = false;
+		this.downloadComplete = false;
+		this.cacheBytes = 0;
+		this.p2pBytesReceived = 0;
+		this.p2pBytesUploaded = 0;
+		this.peerFailures = 0;
+		this.corruptChunksRejected = 0;
+		this.relayCandidatesBlocked = 0;
+		this.iceFailedCount = 0;
+		this.iceCheckingTimeoutCount = 0;
+		this.dcClosedCount = 0;
+		this.wsDisconnected = false;
+		this.neighborAttemptedCount = 0;
+		this.localHostCandidatesTotal = 0;
+		this.localSrflxCandidatesTotal = 0;
+		this.remoteHostCandidatesTotal = 0;
+		this.remoteSrflxCandidatesTotal = 0;
+		this.lastIceSnapshot = null;
+		this.seedDiscoveryStartedAtMs = 0;
+		this.chunksRequested = 0;
+		this.chunksReceived = 0;
+		this.retriesCount = 0;
+		this.hashErrors = 0;
+		this.localSeedState = "none";
+		this.uploadWindowStartMs = Date.now();
+		this.uploadWindowBytes = 0;
+		this.lastManifestStatusSentAtMs = 0;
+		this.chunksSinceLastManifestStatus = 0;
+		this.readyWaiters = [];
+		this.videoId = options.videoId;
+		this.role = options.role;
+		this.manifest = options.manifest;
+		this.signalToken = options.signalToken;
+		this.limits = {
+			...DEFAULT_P2P_RESOURCE_LIMITS,
+			...options.limits || {}
+		};
+		this.prefs = getP2pPreferences();
+		this.iceServers = sanitizeStunOnlyIceServers(options.iceServers || []);
+		if (Array.isArray(options.initialChunks)) options.initialChunks.forEach((ab, idx) => {
+			if (ab && ab.byteLength > 0) {
+				this.chunkCache.set(idx, ab);
+				this.cacheBytes += ab.byteLength;
+			}
+		});
+		else if (options.initialChunks instanceof Map) {
+			for (const [idx, ab] of options.initialChunks.entries()) if (ab && ab.byteLength > 0) {
+				this.chunkCache.set(idx, ab);
+				this.cacheBytes += ab.byteLength;
+			}
+		}
+		this.constraintWatcher = new DeviceConstraintWatcher(() => {
+			this.emitTelemetry();
+		});
+	}
+	setStage(next) {
+		if (this.stage === next) return;
+		this.stage = next;
+		this.options.onStageChange?.(next);
+		this.emitTelemetry();
+	}
+	getVerifiedDirectPeerCount() {
+		let cnt = 0;
+		for (const peer of this.peers.values()) if (peer.iceDirectVerified && peer.pingVerified && peer.dc && peer.dc.readyState === "open") cnt += 1;
+		return cnt;
+	}
+	getTelemetry() {
+		const evalRes = this.getConstraintStatus();
+		const verifiedDirectPeers = this.getVerifiedDirectPeerCount();
+		let connectedPeers = 0;
+		for (const p of this.peers.values()) if (p.dc?.readyState === "open") connectedPeers += 1;
+		let sctpMaxMessageSize;
+		const iceStates = [];
+		const iceGatheringStates = [];
+		const signalingStates = [];
+		const dcStates = [];
+		for (const p of this.peers.values()) {
+			const iceSt = p.pc?.iceConnectionState || p.lastIceConnectionState;
+			const gathSt = p.pc?.iceGatheringState || p.lastIceGatheringState;
+			const sigSt = p.pc?.signalingState || p.lastSignalingState;
+			const dcSt = p.dc?.readyState || p.lastDcState;
+			if (iceSt) iceStates.push(iceSt);
+			if (gathSt) iceGatheringStates.push(gathSt);
+			if (sigSt) signalingStates.push(sigSt);
+			if (dcSt) dcStates.push(dcSt);
+			const maxMsg = p.pc?.sctp?.maxMessageSize;
+			if (typeof maxMsg === "number" && Number.isFinite(maxMsg) && maxMsg > 0) sctpMaxMessageSize = sctpMaxMessageSize === void 0 ? maxMsg : Math.min(sctpMaxMessageSize, maxMsg);
+		}
+		const effectiveIceStates = iceStates.length > 0 ? iceStates : this.lastIceSnapshot?.iceStates || [];
+		const effectiveGatheringStates = iceGatheringStates.length > 0 ? iceGatheringStates : this.lastIceSnapshot?.iceGatheringStates || [];
+		const effectiveSignalingStates = signalingStates.length > 0 ? signalingStates : this.lastIceSnapshot?.signalingStates || [];
+		const effectiveDcStates = dcStates.length > 0 ? dcStates : this.lastIceSnapshot?.dcStates || [];
+		const visibilityState = typeof document !== "undefined" ? document.visibilityState : void 0;
+		return {
+			mode: this.stage === "blocked" ? "p2p_blocked" : "p2p_direct",
+			stage: this.stage,
+			constraintReason: evalRes.reason,
+			connectedPeers,
+			verifiedDirectPeers,
+			roomSize: this.roomSize,
+			seedersCount: this.seedersCount,
+			p2pBytesReceived: this.p2pBytesReceived,
+			p2pBytesUploaded: this.p2pBytesUploaded,
+			chunksVerified: this.chunkCache.size,
+			chunksTotal: this.manifest.chunkCount,
+			cacheBytes: this.cacheBytes,
+			cacheCapBytes: this.limits.maxCacheBytes,
+			peerFailures: this.peerFailures,
+			corruptChunksRejected: this.corruptChunksRejected,
+			relayCandidatesBlocked: this.relayCandidatesBlocked,
+			...this.seedDiscoveryMs !== void 0 ? { seedDiscoveryMs: this.seedDiscoveryMs } : {},
+			...this.iceConnectMs !== void 0 ? { iceConnectMs: this.iceConnectMs } : {},
+			...this.downloadTotalMs !== void 0 ? { downloadTotalMs: this.downloadTotalMs } : {},
+			chunksRequested: this.chunksRequested,
+			chunksReceived: this.chunksReceived,
+			retriesCount: this.retriesCount,
+			hashErrors: this.hashErrors,
+			localSeedState: this.localSeedState,
+			...this.lastChunkError ? { lastChunkError: this.lastChunkError } : {},
+			...sctpMaxMessageSize !== void 0 ? { sctpMaxMessageSize } : {},
+			...effectiveIceStates.length > 0 ? { iceStates: effectiveIceStates } : {},
+			...effectiveGatheringStates.length > 0 ? { iceGatheringStates: effectiveGatheringStates } : {},
+			...effectiveSignalingStates.length > 0 ? { signalingStates: effectiveSignalingStates } : {},
+			...effectiveDcStates.length > 0 ? { dcStates: effectiveDcStates } : {},
+			iceCandidateCounts: {
+				localHost: this.localHostCandidatesTotal,
+				localSrflx: this.localSrflxCandidatesTotal,
+				remoteHost: this.remoteHostCandidatesTotal,
+				remoteSrflx: this.remoteSrflxCandidatesTotal
+			},
+			iceFailedCount: this.iceFailedCount,
+			iceCheckingTimeoutCount: this.iceCheckingTimeoutCount,
+			...visibilityState ? { visibilityState } : {},
+			...this.lastFailureReason ? { failureReason: this.lastFailureReason } : {},
+			...this.stage === "blocked" && this.lastFailureReason ? { blockReason: this.lastFailureReason } : {},
+			...this.lastDiagnosticMessage ? { diagnosticMessage: this.lastDiagnosticMessage } : {}
+		};
+	}
+	recordFailure(reason, detail) {
+		const diag = detail || getP2pFailureDiagnostic(reason);
+		this.lastFailureReason = reason;
+		this.lastDiagnosticMessage = diag;
+		return new P2pConnectionError(reason, diag, P2P_UNAVAILABLE_BLOCK_MESSAGE);
+	}
+	buildSafeIceSummary() {
+		return `ice=[${Array.from(this.peers.values()).map((p) => p.pc?.iceConnectionState || p.lastIceConnectionState).filter(Boolean).join(",") || (this.lastIceSnapshot?.iceStates || []).join(",") || "none"}] gathering=[${Array.from(this.peers.values()).map((p) => p.pc?.iceGatheringState || p.lastIceGatheringState).filter(Boolean).join(",") || (this.lastIceSnapshot?.iceGatheringStates || []).join(",") || "none"}] signaling=[${Array.from(this.peers.values()).map((p) => p.pc?.signalingState || p.lastSignalingState).filter(Boolean).join(",") || (this.lastIceSnapshot?.signalingStates || []).join(",") || "none"}] candidates(localHost=${this.localHostCandidatesTotal},localSrflx=${this.localSrflxCandidatesTotal},remoteHost=${this.remoteHostCandidatesTotal},remoteSrflx=${this.remoteSrflxCandidatesTotal})`;
+	}
+	capturePeerIceSnapshot(peer) {
+		const iceState = peer.pc?.iceConnectionState || peer.lastIceConnectionState || "";
+		const gatherState = peer.pc?.iceGatheringState || peer.lastIceGatheringState || "";
+		const sigState = peer.pc?.signalingState || peer.lastSignalingState || "";
+		const dcState = peer.dc?.readyState || peer.lastDcState || "";
+		peer.lastIceConnectionState = iceState;
+		peer.lastIceGatheringState = gatherState;
+		peer.lastSignalingState = sigState;
+		peer.lastDcState = dcState;
+		this.lastIceSnapshot = {
+			iceStates: iceState ? [iceState] : [],
+			iceGatheringStates: gatherState ? [gatherState] : [],
+			signalingStates: sigState ? [sigState] : [],
+			dcStates: dcState ? [dcState] : []
+		};
+	}
+	diagnoseConnectFailure() {
+		if (this.wsDisconnected) return this.recordFailure("ws_disconnected");
+		if (this.relayCandidatesBlocked > 0 && this.getVerifiedDirectPeerCount() === 0) return this.recordFailure("relay_forbidden");
+		if (this.dcClosedCount > 0 && this.iceFailedCount === 0) return this.recordFailure("datachannel_closed");
+		if (this.iceFailedCount > 0) return this.recordFailure("ice_failed", `${getP2pFailureDiagnostic("ice_failed")} ${this.buildSafeIceSummary()}`);
+		if (this.roomSize <= 1 && this.neighborAttemptedCount === 0) return this.recordFailure("no_peers");
+		if (this.seedersCount === 0) return this.recordFailure("no_seeders");
+		if (this.neighborAttemptedCount > 0) {
+			this.iceCheckingTimeoutCount += 1;
+			return this.recordFailure("ice_timeout_checking", `${getP2pFailureDiagnostic("ice_timeout_checking")} ${this.buildSafeIceSummary()}`);
+		}
+		return this.recordFailure("no_seeders");
+	}
+	diagnoseTransferFailure() {
+		if (this.wsDisconnected) return this.recordFailure("ws_disconnected");
+		if (this.corruptChunksRejected > 0) return this.recordFailure("missing_or_corrupt_chunks");
+		if (this.relayCandidatesBlocked > 0 && this.getVerifiedDirectPeerCount() === 0) return this.recordFailure("relay_forbidden");
+		if (this.dcClosedCount > 0 && this.getVerifiedDirectPeerCount() === 0) return this.recordFailure("datachannel_closed");
+		if (this.seedersCount === 0 && this.getVerifiedDirectPeerCount() === 0) return this.recordFailure("no_seeders");
+		if (this.getVerifiedDirectPeerCount() === 0) {
+			if (this.iceFailedCount > 0) return this.recordFailure("ice_failed", `${getP2pFailureDiagnostic("ice_failed")} ${this.buildSafeIceSummary()}`);
+			if (Array.from(this.peers.values()).some((p) => (p.pc?.iceConnectionState || p.lastIceConnectionState) === "checking")) {
+				this.iceCheckingTimeoutCount += 1;
+				return this.recordFailure("ice_timeout_checking", `${getP2pFailureDiagnostic("ice_timeout_checking")} ${this.buildSafeIceSummary()}`);
+			}
+			return this.recordFailure("datachannel_closed");
+		}
+		const detailSuffix = this.lastChunkError ? ` (${this.lastChunkError})` : "";
+		return this.recordFailure("datachannel_closed", `Transferencia interrumpida o agotada por tiempo de espera sin errores de integridad SHA-256.${detailSuffix}`);
+	}
+	hasVerifiedChunkSource() {
+		for (const peer of this.peers.values()) {
+			if (this.bannedPeers.has(peer.peerId)) continue;
+			if (!peer.iceDirectVerified || !peer.pingVerified) continue;
+			if (!peer.dc || peer.dc.readyState !== "open") continue;
+			if (peer.haveChunks.size > 0 || peer.canSeed && peer.haveChunkCount > 0) return true;
+		}
+		return false;
+	}
+	emitTelemetry() {
+		if (this.destroyed) return;
+		this.options.onTelemetry?.(this.getTelemetry());
+	}
+	getConstraintStatus() {
+		const snapshot = this.constraintWatcher.getSnapshot();
+		const webrtcSupported = snapshot.webrtcSupported || typeof this.options.createPeerConnection === "function";
+		return evaluateP2pConstraints({
+			prefs: this.prefs,
+			runtime: {
+				...snapshot,
+				webrtcSupported
+			},
+			uploadedBytesThisHour: readHourlySharedBytes()
+		});
+	}
+	markPlaybackStarted() {
+		this.playbackStarted = true;
+	}
+	isDownloadComplete() {
+		return this.downloadComplete && this.hasAllChunks();
+	}
+	isDisconnected() {
+		return this.destroyed || this.wsDisconnected;
+	}
+	hasAllChunks() {
+		return this.chunkCache.size >= this.manifest.chunkCount;
+	}
+	getVideoId() {
+		return this.videoId;
+	}
+	getManifestHash() {
+		return this.manifest.manifestHash;
+	}
+	getVerifiedChunkCount() {
+		return this.chunkCache.size;
+	}
+	isReadyForTransfer() {
+		return !this.destroyed && (this.downloadComplete || this.hasVerifiedChunkSource());
+	}
+	getVerifiedChunk(idx) {
+		return this.chunkCache.get(idx);
+	}
+	setOnMidPlaybackLoss(cb) {
+		this.options.onMidPlaybackLoss = cb;
+	}
+	setOnStageChange(cb) {
+		this.options.onStageChange = cb;
+	}
+	setOnTelemetry(cb) {
+		this.options.onTelemetry = cb;
+	}
+	async connectAndVerify() {
+		if (this.destroyed) throw this.recordFailure("ws_disconnected", "Cliente P2P detenido antes de conectar.");
+		if (!isValidP2pManifest(this.manifest)) {
+			this.setStage("blocked");
+			throw this.recordFailure("invalid_manifest");
+		}
+		if (!this.getConstraintStatus().canReceiveP2p) {
+			this.setStage("blocked");
+			throw this.recordFailure("webrtc_unsupported");
+		}
+		this.lastFailureReason = void 0;
+		this.lastDiagnosticMessage = void 0;
+		this.iceFailedCount = 0;
+		this.iceCheckingTimeoutCount = 0;
+		this.dcClosedCount = 0;
+		this.wsDisconnected = false;
+		this.neighborAttemptedCount = 0;
+		this.localHostCandidatesTotal = 0;
+		this.localSrflxCandidatesTotal = 0;
+		this.remoteHostCandidatesTotal = 0;
+		this.remoteSrflxCandidatesTotal = 0;
+		this.lastIceSnapshot = null;
+		this.seedDiscoveryStartedAtMs = Date.now();
+		this.localSeedState = this.role === "seed" ? "VERIFIED" : "none";
+		this.setStage("signaling");
+		await this.openSignalingSocket();
+		if (this.role === "seed") {
+			if (this.chunkCache.size < this.manifest.chunkCount) {
+				this.localSeedState = "none";
+				this.setStage("blocked");
+				throw this.recordFailure("missing_or_corrupt_chunks", `Semilla incompleta (${this.chunkCache.size}/${this.manifest.chunkCount} fragmentos).`);
+			}
+			this.localSeedState = "AVAILABLE";
+			this.seedDiscoveryMs = Math.max(0, Date.now() - this.seedDiscoveryStartedAtMs);
+			this.setStage("ready");
+			this.startPeerLivenessLoop();
 			return;
 		}
-		App$1.minimizeApp().catch(() => {});
-	}).then((handle) => {
-		if (active) removers.push(() => handle.remove());
-		else handle.remove();
-	}).catch(() => {});
-	App$1.addListener("appStateChange", ({ isActive }) => {
-		if (!active || !isActive) return;
-		params.onResume?.();
-	}).then((handle) => {
-		if (active) removers.push(() => handle.remove());
-		else handle.remove();
-	}).catch(() => {});
-	return () => {
-		active = false;
-		for (const remove of removers) remove().catch(() => {});
-	};
+		if (this.hasVerifiedChunkSource()) {
+			this.seedDiscoveryMs = Math.max(0, Date.now() - this.seedDiscoveryStartedAtMs);
+			this.setStage("verifying_fragments");
+			this.startPeerLivenessLoop();
+			return;
+		}
+		this.setStage("discovering_peers");
+		if (!await new Promise((resolve, reject) => {
+			const timeout = setTimeout(() => {
+				resolve(this.hasVerifiedChunkSource());
+			}, this.limits.peerConnectTimeoutMs);
+			this.readyWaiters.push({
+				resolve: (val) => {
+					clearTimeout(timeout);
+					resolve(val);
+				},
+				reject: (err) => {
+					clearTimeout(timeout);
+					reject(err);
+				}
+			});
+		}) || this.destroyed || !this.hasVerifiedChunkSource()) {
+			this.setStage("blocked");
+			throw this.diagnoseConnectFailure();
+		}
+		this.seedDiscoveryMs = Math.max(0, Date.now() - this.seedDiscoveryStartedAtMs);
+		this.setStage("verifying_fragments");
+		this.startPeerLivenessLoop();
+	}
+	async fetchAllChunksDirect(onChunkVerified, opts) {
+		const startedAtMs = Date.now();
+		const total = this.manifest.chunkCount;
+		const concurrency = Math.max(1, Math.min(this.limits.maxConcurrentChunkRequests, total));
+		let nextIdx = 0;
+		let firstError = null;
+		const worker = async () => {
+			while (!this.destroyed && firstError === null) {
+				const idx = nextIdx++;
+				if (idx >= total) return;
+				try {
+					await this.fetchChunkWithRetry(idx);
+					onChunkVerified?.(this.chunkCache.size, total);
+				} catch (err) {
+					if (firstError === null) firstError = err;
+					return;
+				}
+			}
+		};
+		await Promise.all(Array.from({ length: concurrency }, () => worker()));
+		if (firstError !== null) throw firstError;
+		if (this.destroyed || this.chunkCache.size < total) throw this.diagnoseTransferFailure();
+		const orderedBuffers = [];
+		let totalAccumulated = 0;
+		for (let i = 0; i < total; i += 1) {
+			const buf = this.chunkCache.get(i);
+			const expectedLen = getExpectedChunkByteLength(this.manifest, i);
+			if (!buf || buf.byteLength !== expectedLen) throw this.recordFailure("missing_or_corrupt_chunks");
+			orderedBuffers.push(buf);
+			totalAccumulated += buf.byteLength;
+		}
+		if (totalAccumulated !== this.manifest.totalBytes) throw this.recordFailure("missing_or_corrupt_chunks", `Tamaño reconstruido inválido (${totalAccumulated}/${this.manifest.totalBytes} B).`);
+		const expectedFileHash = normalizeHexSha256(this.manifest.fileHash);
+		if (opts?.verifyFullFileHash && expectedFileHash) {
+			const merged = new Uint8Array(totalAccumulated);
+			let off = 0;
+			for (const buf of orderedBuffers) {
+				merged.set(new Uint8Array(buf), off);
+				off += buf.byteLength;
+			}
+			if (await sha256Hex(merged) !== expectedFileHash) {
+				this.hashErrors += 1;
+				this.corruptChunksRejected += 1;
+				throw this.recordFailure("missing_or_corrupt_chunks", "El hash SHA-256 del archivo reconstruido no coincide con el manifiesto.");
+			}
+		}
+		this.clearReconnectGraceTimer();
+		this.downloadComplete = true;
+		this.localSeedState = "VERIFIED";
+		this.downloadTotalMs = Math.max(0, Date.now() - startedAtMs);
+		this.setStage("ready");
+		this.playbackStarted = true;
+		return new Blob(orderedBuffers, { type: this.manifest.mimeType || "video/mp4" });
+	}
+	async fetchChunkWithRetry(idx) {
+		const cached = this.chunkCache.get(idx);
+		if (cached) return cached;
+		const existing = this.inFlightChunks.get(idx);
+		if (existing) return existing;
+		const promise = (async () => {
+			const startedWaitAtMs = Date.now();
+			const maxGraceMs = Math.max(400, this.limits.reconnectGraceMs);
+			let attempts = 0;
+			const maxAttempts = 6;
+			let sawMissOrCorrupt = false;
+			let noSourceSinceMs = null;
+			while (attempts < maxAttempts && !this.destroyed) {
+				const candidatePeers = this.pickPeersForChunk(idx);
+				if (candidatePeers.length === 0) {
+					if (this.hasEligibleChunkPeer(idx)) {
+						noSourceSinceMs = null;
+						if (this.stage === "reconnecting" && !this.downloadComplete) this.setStage("verifying_fragments");
+						await new Promise((r) => setTimeout(r, 50));
+						continue;
+					}
+					if (noSourceSinceMs === null) {
+						noSourceSinceMs = Date.now();
+						if (this.stage !== "blocked" && !this.downloadComplete) this.setStage("reconnecting");
+					}
+					if (Date.now() - noSourceSinceMs >= maxGraceMs || Date.now() - startedWaitAtMs >= maxGraceMs + this.limits.fragmentTimeoutMs * 2) {
+						this.lastChunkError = `no_candidate_peer chunk#${idx}`;
+						break;
+					}
+					await new Promise((r) => setTimeout(r, 150));
+					continue;
+				}
+				noSourceSinceMs = null;
+				if (this.stage === "reconnecting" && !this.downloadComplete) this.setStage("verifying_fragments");
+				attempts += 1;
+				if (attempts > 1) {
+					this.retriesCount += 1;
+					if (candidatePeers[0].unresponsiveUntilMs > Date.now()) {
+						const backoffMs = Math.min(1e3, 200 * attempts);
+						await new Promise((r) => setTimeout(r, backoffMs));
+						if (this.destroyed) break;
+					}
+				}
+				const chosen = candidatePeers[0];
+				try {
+					this.chunksRequested += 1;
+					return await this.requestChunkFromPeer(chosen, idx);
+				} catch (err) {
+					const errMsg = err instanceof Error ? err.message : String(err || "unknown");
+					this.lastChunkError = `chunk#${idx}: ${errMsg.slice(0, 140)}`;
+					if (errMsg.includes("SHA-256")) sawMissOrCorrupt = true;
+					else if (errMsg.includes("no tiene el fragmento")) {
+						sawMissOrCorrupt = true;
+						chosen.haveChunks.delete(idx);
+						chosen.haveChunkCount = chosen.haveChunks.size;
+					} else chosen.unresponsiveUntilMs = Date.now() + 1500;
+					this.peerFailures += 1;
+					this.emitTelemetry();
+				}
+			}
+			const typedErr = sawMissOrCorrupt ? this.recordFailure("missing_or_corrupt_chunks") : this.diagnoseTransferFailure();
+			if (!this.isDownloadComplete()) {
+				this.setStage("blocked");
+				this.options.onMidPlaybackLoss?.(P2P_UNAVAILABLE_BLOCK_MESSAGE, typedErr.reason, typedErr.diagnosticMessage);
+			}
+			throw typedErr;
+		})();
+		this.inFlightChunks.set(idx, promise);
+		try {
+			return await promise;
+		} finally {
+			this.inFlightChunks.delete(idx);
+		}
+	}
+	peerHasChunk(peer, idx) {
+		return peer.haveChunks.has(idx) || peer.role === "seed" && peer.canSeed && peer.haveChunkCount >= this.manifest.chunkCount;
+	}
+	isPeerTransferReady(peer) {
+		if (this.destroyed || this.bannedPeers.has(peer.peerId)) return false;
+		if (!peer.iceDirectVerified || !peer.pingVerified) return false;
+		const iceState = String(peer.pc?.iceConnectionState || "").toLowerCase();
+		if (iceState === "failed" || iceState === "closed" || iceState === "disconnected") return false;
+		if (!peer.dc || peer.dc.readyState !== "open") return false;
+		return true;
+	}
+	hasEligibleChunkPeer(idx) {
+		for (const peer of this.peers.values()) {
+			if (!this.isPeerTransferReady(peer)) continue;
+			if (this.peerHasChunk(peer, idx)) return true;
+		}
+		return false;
+	}
+	pickPeersForChunk(idx) {
+		const now = Date.now();
+		const ready = [];
+		const coolingDown = [];
+		for (const peer of this.peers.values()) {
+			if (!this.isPeerTransferReady(peer)) continue;
+			if (peer.inFlightRequests >= this.limits.maxConcurrentRequestsPerPeer) continue;
+			if (!this.peerHasChunk(peer, idx)) continue;
+			if (peer.unresponsiveUntilMs > now) coolingDown.push(peer);
+			else ready.push(peer);
+		}
+		const pool = ready.length > 0 ? ready : coolingDown;
+		pool.sort((a, b) => {
+			if (a.inFlightRequests !== b.inFlightRequests) return a.inFlightRequests - b.inFlightRequests;
+			if (a.role !== b.role) return a.role === "seed" ? -1 : 1;
+			return a.rttMs - b.rttMs;
+		});
+		return pool;
+	}
+	resetPendingRequestTimer(peer, reqId) {
+		const pending = this.peerPendingRequests.get(reqId);
+		if (!pending || pending.peerId !== peer.peerId) return;
+		const remainingTotalMs = Math.max(this.limits.fragmentTimeoutMs * 4, 2e4) - (Date.now() - pending.startedAtMs);
+		if (remainingTotalMs <= 0) return;
+		const nextWaitMs = Math.min(this.limits.fragmentTimeoutMs, remainingTotalMs);
+		clearTimeout(pending.timer);
+		pending.timer = setTimeout(() => {
+			this.expirePendingRequest(peer, reqId, pending.idx);
+		}, nextWaitMs);
+	}
+	expirePendingRequest(peer, reqId, idx) {
+		const pending = this.peerPendingRequests.get(reqId);
+		if (!pending || pending.peerId !== peer.peerId) return;
+		this.peerPendingRequests.delete(reqId);
+		clearTimeout(pending.timer);
+		this.clearIncomingTransfer(peer, reqId);
+		try {
+			if (peer.dc && peer.dc.readyState === "open") peer.dc.send(JSON.stringify({
+				t: "cancel",
+				id: reqId,
+				videoId: this.videoId,
+				idx
+			}));
+		} catch {}
+		pending.reject(/* @__PURE__ */ new Error(`Timeout solicitando fragmento #${idx}`));
+	}
+	requestChunkFromPeer(peer, idx) {
+		return new Promise((resolve, reject) => {
+			if (this.destroyed || !this.peers.has(peer.peerId) || this.bannedPeers.has(peer.peerId)) {
+				reject(/* @__PURE__ */ new Error("Par no disponible para transferencia P2P"));
+				return;
+			}
+			const iceState = String(peer.pc?.iceConnectionState || "").toLowerCase();
+			if (iceState === "failed" || iceState === "closed" || iceState === "disconnected") {
+				reject(/* @__PURE__ */ new Error(`Estado ICE no listo (${iceState || "unknown"})`));
+				return;
+			}
+			if (!peer.iceDirectVerified || !peer.pingVerified) {
+				reject(/* @__PURE__ */ new Error("Par aún no verificado para transferencia P2P directa"));
+				return;
+			}
+			if (!peer.dc || peer.dc.readyState !== "open") {
+				reject(/* @__PURE__ */ new Error("DataChannel cerrada"));
+				return;
+			}
+			const reqId = `req_${idx}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+			peer.inFlightRequests += 1;
+			const entry = {
+				idx,
+				peerId: peer.peerId,
+				startedAtMs: Date.now(),
+				resolve: (buf) => {
+					clearTimeout(entry.timer);
+					peer.inFlightRequests = Math.max(0, peer.inFlightRequests - 1);
+					resolve(buf);
+				},
+				reject: (err) => {
+					clearTimeout(entry.timer);
+					peer.inFlightRequests = Math.max(0, peer.inFlightRequests - 1);
+					reject(err);
+				},
+				timer: setTimeout(() => {
+					this.expirePendingRequest(peer, reqId, idx);
+				}, this.limits.fragmentTimeoutMs)
+			};
+			this.peerPendingRequests.set(reqId, entry);
+			try {
+				peer.dc.send(JSON.stringify({
+					t: "req",
+					id: reqId,
+					videoId: this.videoId,
+					idx
+				}));
+			} catch (err) {
+				this.peerPendingRequests.delete(reqId);
+				clearTimeout(entry.timer);
+				peer.inFlightRequests = Math.max(0, peer.inFlightRequests - 1);
+				reject(err instanceof Error ? err : /* @__PURE__ */ new Error("Error enviando petición P2P"));
+			}
+		});
+	}
+	openSignalingSocket() {
+		return new Promise((resolve, reject) => {
+			let resolved = false;
+			let disconnectNotified = false;
+			const notifyDisconnect = () => {
+				if (disconnectNotified || this.destroyed) return;
+				disconnectNotified = true;
+				this.options.onSignalDisconnect?.();
+			};
+			const wsUrl = this.options.signalUrl || resolveWsSignalUrl("/api/p2p/signal");
+			const ws = this.options.createWebSocket ? this.options.createWebSocket(wsUrl) : new WebSocket(wsUrl);
+			this.ws = ws;
+			const connectTimeout = setTimeout(() => {
+				if (!resolved) {
+					resolved = true;
+					this.wsDisconnected = true;
+					reject(this.recordFailure("ws_disconnected", "Tiempo de espera agotado conectando al WebSocket de señalización."));
+				}
+			}, this.limits.peerConnectTimeoutMs);
+			ws.onopen = () => {
+				if (this.destroyed) return;
+				this.sendSignal({
+					type: "join",
+					videoId: this.videoId,
+					role: this.role,
+					signalToken: this.signalToken,
+					canSeed: this.role === "seed" || this.chunkCache.size > 0,
+					haveChunkCount: this.chunkCache.size,
+					manifestHash: this.manifest.manifestHash
+				});
+			};
+			ws.onmessage = (ev) => {
+				if (this.destroyed) return;
+				let msg;
+				try {
+					msg = JSON.parse(String(ev.data));
+				} catch {
+					return;
+				}
+				if (msg.type === "error") {
+					if (msg.code === "UNAUTHORIZED_PEER" || msg.code === "INVALID_VIDEO_ID") {
+						clearTimeout(connectTimeout);
+						const errObj = this.recordFailure("invalid_manifest", msg.message || void 0);
+						if (!resolved) {
+							resolved = true;
+							reject(errObj);
+						}
+						this.setStage("blocked");
+						return;
+					}
+					if (msg.code === "TURN_RELAY_FORBIDDEN") {
+						this.relayCandidatesBlocked += 1;
+						this.emitTelemetry();
+					}
+					return;
+				}
+				if (msg.type === "joined") {
+					clearTimeout(connectTimeout);
+					this.selfPeerId = msg.peerId;
+					this.roomSize = msg.roomSize;
+					this.seedersCount = Number(msg.seedersCount || 0);
+					if (Array.isArray(msg.iceServers) && msg.iceServers.length > 0) this.iceServers = sanitizeStunOnlyIceServers(msg.iceServers);
+					if (!this.signalPingTimer) this.signalPingTimer = setInterval(() => {
+						this.sendSignal({ type: "ping" });
+					}, SIGNAL_PING_INTERVAL_MS);
+					for (const neighbor of msg.peers || []) this.maybeConnectNeighbor(neighbor);
+					this.emitTelemetry();
+					if (!resolved) {
+						resolved = true;
+						resolve();
+					}
+					return;
+				}
+				if (msg.type === "peer_joined") {
+					this.roomSize = msg.roomSize;
+					if (typeof msg.seedersCount === "number") this.seedersCount = msg.seedersCount;
+					this.maybeConnectNeighbor({
+						peerId: msg.peerId,
+						role: msg.role,
+						canSeed: msg.canSeed,
+						haveChunkCount: msg.haveChunkCount,
+						manifestHash: msg.manifestHash
+					});
+					this.emitTelemetry();
+					return;
+				}
+				if (msg.type === "peer_caps") {
+					if (typeof msg.seedersCount === "number") this.seedersCount = msg.seedersCount;
+					const existing = this.peers.get(msg.peerId);
+					if (existing) {
+						if (msg.manifestHash && msg.manifestHash !== this.manifest.manifestHash) return;
+						if (msg.role) existing.role = msg.role;
+						if (typeof msg.canSeed === "boolean") existing.canSeed = msg.canSeed;
+						if (typeof msg.haveChunkCount === "number") {
+							existing.haveChunkCount = Math.max(0, msg.haveChunkCount);
+							if (existing.haveChunkCount === 0 || !existing.canSeed) existing.haveChunks.clear();
+							else if (existing.role === "seed" && existing.canSeed && existing.haveChunkCount >= this.manifest.chunkCount && existing.haveChunks.size === 0) for (let i = 0; i < this.manifest.chunkCount; i += 1) existing.haveChunks.add(i);
+						}
+						this.maybeCompletePeerVerification(existing);
+					}
+					this.emitTelemetry();
+					return;
+				}
+				if (msg.type === "peer_left") {
+					this.roomSize = msg.roomSize;
+					if (typeof msg.seedersCount === "number") this.seedersCount = msg.seedersCount;
+					this.teardownPeer(msg.peerId);
+					this.handlePeerCountChange();
+					return;
+				}
+				if (msg.type === "room_closed") {
+					if (this.role === "peer" && !this.isDownloadComplete()) {
+						const errObj = this.recordFailure("no_seeders", "La sala P2P se cerró porque el turno terminó o no hay fuente activa.");
+						this.setStage("blocked");
+						this.options.onMidPlaybackLoss?.(P2P_UNAVAILABLE_BLOCK_MESSAGE, errObj.reason, errObj.diagnosticMessage);
+					} else if (this.role === "seed") {
+						this.wsDisconnected = true;
+						notifyDisconnect();
+					}
+					return;
+				}
+				if (msg.type === "signal" && msg.data) this.handleIncomingSignal(msg.fromPeerId, msg.data);
+			};
+			ws.onerror = () => {
+				clearTimeout(connectTimeout);
+				this.wsDisconnected = true;
+				const errObj = this.recordFailure("ws_disconnected", "Error de conexión en WebSocket de señalización P2P.");
+				if (!resolved) {
+					resolved = true;
+					reject(errObj);
+				} else notifyDisconnect();
+				const waiters = this.readyWaiters.splice(0, this.readyWaiters.length);
+				for (const w of waiters) w.reject(errObj);
+			};
+			ws.onclose = () => {
+				clearTimeout(connectTimeout);
+				this.wsDisconnected = true;
+				if (this.signalPingTimer) {
+					clearInterval(this.signalPingTimer);
+					this.signalPingTimer = null;
+				}
+				const errObj = this.recordFailure("ws_disconnected", "WebSocket de señalización P2P cerrado inesperadamente.");
+				if (!resolved) {
+					resolved = true;
+					reject(errObj);
+				} else notifyDisconnect();
+				const waiters = this.readyWaiters.splice(0, this.readyWaiters.length);
+				for (const w of waiters) w.reject(errObj);
+			};
+		});
+	}
+	sendSignal(payload) {
+		if (!this.ws || this.ws.readyState !== 1) return;
+		try {
+			this.ws.send(JSON.stringify(payload));
+		} catch {}
+	}
+	maybeConnectNeighbor(neighbor) {
+		if (!neighbor.peerId || neighbor.peerId === this.selfPeerId) return;
+		if (this.bannedPeers.has(neighbor.peerId)) return;
+		if (neighbor.manifestHash && neighbor.manifestHash !== this.manifest.manifestHash) return;
+		const existing = this.peers.get(neighbor.peerId);
+		if (existing) {
+			if (neighbor.role === "seed") existing.role = "seed";
+			if (typeof neighbor.canSeed === "boolean") existing.canSeed = neighbor.canSeed;
+			if (typeof neighbor.haveChunkCount === "number") existing.haveChunkCount = Math.max(existing.haveChunkCount, neighbor.haveChunkCount);
+			if (existing.role === "seed" && existing.canSeed && existing.haveChunkCount >= this.manifest.chunkCount && existing.haveChunks.size === 0) for (let i = 0; i < this.manifest.chunkCount; i += 1) existing.haveChunks.add(i);
+			this.maybeCompletePeerVerification(existing);
+			return;
+		}
+		if (this.peers.size >= this.limits.maxPeerConnections) return;
+		const initiator = this.selfPeerId < neighbor.peerId;
+		this.neighborAttemptedCount += 1;
+		const session = this.createPeerSession(neighbor, !initiator);
+		if (initiator) this.initiateOffer(session);
+	}
+	createPeerSession(neighbor, polite) {
+		const config = {
+			iceServers: this.iceServers,
+			iceTransportPolicy: "all"
+		};
+		const pc = this.options.createPeerConnection ? this.options.createPeerConnection(config) : new RTCPeerConnection(config);
+		const session = {
+			peerId: neighbor.peerId,
+			role: neighbor.role === "seed" ? "seed" : "peer",
+			canSeed: Boolean(neighbor.canSeed),
+			haveChunkCount: Number(neighbor.haveChunkCount || 0),
+			haveChunks: /* @__PURE__ */ new Set(),
+			pc,
+			dc: null,
+			polite,
+			makingOffer: false,
+			ignoreOffer: false,
+			iceDirectVerified: false,
+			pingVerified: false,
+			remoteDescriptionSet: false,
+			pendingIceCandidates: [],
+			rttMs: 999,
+			inFlightRequests: 0,
+			unresponsiveUntilMs: 0,
+			iceStartedAtMs: Date.now(),
+			pendingPing: null,
+			incomingTransfers: /* @__PURE__ */ new Map(),
+			incomingMsgChain: Promise.resolve(),
+			pendingBlobDecodes: 0,
+			sendChain: Promise.resolve(),
+			cancelledRequestIds: /* @__PURE__ */ new Set(),
+			badStrikeCount: 0,
+			lastDataReceivedAtMs: Date.now(),
+			localHostCandidates: 0,
+			localSrflxCandidates: 0,
+			remoteHostCandidates: 0,
+			remoteSrflxCandidates: 0,
+			lastIceConnectionState: String(pc.iceConnectionState || ""),
+			lastIceGatheringState: String(pc.iceGatheringState || ""),
+			lastSignalingState: String(pc.signalingState || ""),
+			lastDcState: ""
+		};
+		if (session.role === "seed" && session.canSeed && session.haveChunkCount >= this.manifest.chunkCount) for (let i = 0; i < this.manifest.chunkCount; i += 1) session.haveChunks.add(i);
+		pc.onicecandidate = (ev) => {
+			if (!ev.candidate || this.destroyed) return;
+			const candType = extractIceCandidateType(String(ev.candidate.candidate || ""));
+			if (candType === "relay") {
+				this.relayCandidatesBlocked += 1;
+				this.emitTelemetry();
+				return;
+			}
+			if (candType === "host") {
+				session.localHostCandidates += 1;
+				this.localHostCandidatesTotal += 1;
+			} else if (candType === "srflx") {
+				session.localSrflxCandidates += 1;
+				this.localSrflxCandidatesTotal += 1;
+			}
+			this.capturePeerIceSnapshot(session);
+			this.sendSignal({
+				type: "signal",
+				targetPeerId: session.peerId,
+				data: { candidate: ev.candidate }
+			});
+		};
+		pc.onicegatheringstatechange = () => {
+			session.lastIceGatheringState = String(pc.iceGatheringState || "");
+			this.capturePeerIceSnapshot(session);
+			this.emitTelemetry();
+		};
+		pc.onsignalingstatechange = () => {
+			session.lastSignalingState = String(pc.signalingState || "");
+			this.capturePeerIceSnapshot(session);
+			this.emitTelemetry();
+		};
+		pc.oniceconnectionstatechange = () => {
+			const st = pc.iceConnectionState;
+			session.lastIceConnectionState = String(st || "");
+			this.capturePeerIceSnapshot(session);
+			if (st === "connected" || st === "completed") this.verifyPeerDirectIce(session);
+			else if (st === "failed" || st === "closed") {
+				if (st === "failed" && !session.closingExpected && !this.destroyed) this.iceFailedCount += 1;
+				this.teardownPeer(session.peerId);
+				this.handlePeerCountChange();
+			} else this.emitTelemetry();
+		};
+		pc.ondatachannel = (ev) => {
+			this.bindDataChannel(session, ev.channel);
+		};
+		this.peers.set(session.peerId, session);
+		return session;
+	}
+	async initiateOffer(session) {
+		try {
+			this.setStage("negotiating_webrtc");
+			const dc = session.pc.createDataChannel(DC_LABEL, { ordered: true });
+			this.bindDataChannel(session, dc);
+			session.makingOffer = true;
+			const offer = await session.pc.createOffer();
+			if (offer.sdp && containsRelayIceCandidate(offer.sdp)) {
+				this.relayCandidatesBlocked += 1;
+				this.banPeer(session.peerId, "SDP contiene candidato relay/TURN");
+				return;
+			}
+			await session.pc.setLocalDescription(offer);
+			this.sendSignal({
+				type: "signal",
+				targetPeerId: session.peerId,
+				data: { sdp: offer }
+			});
+		} catch {
+			this.teardownPeer(session.peerId);
+		} finally {
+			session.makingOffer = false;
+		}
+	}
+	async handleIncomingSignal(fromPeerId, data) {
+		if (this.bannedPeers.has(fromPeerId)) return;
+		let session = this.peers.get(fromPeerId);
+		if (!session) {
+			if (this.peers.size >= this.limits.maxPeerConnections) return;
+			const polite = this.selfPeerId >= fromPeerId;
+			session = this.createPeerSession({ peerId: fromPeerId }, polite);
+		}
+		try {
+			if (data.sdp) {
+				if (data.sdp.sdp && containsRelayIceCandidate(data.sdp.sdp)) {
+					this.relayCandidatesBlocked += 1;
+					this.banPeer(fromPeerId, "SDP remoto contiene candidato relay/TURN");
+					return;
+				}
+				const offerCollision = Boolean(data.sdp.type === "offer" && (session.makingOffer || session.pc.signalingState === "have-local-offer"));
+				session.ignoreOffer = !session.polite && offerCollision;
+				if (session.ignoreOffer) return;
+				await session.pc.setRemoteDescription(data.sdp);
+				session.remoteDescriptionSet = true;
+				if (session.pendingIceCandidates.length > 0) {
+					const queued = session.pendingIceCandidates.splice(0, session.pendingIceCandidates.length);
+					for (const queuedCand of queued) try {
+						await session.pc.addIceCandidate(queuedCand);
+					} catch {}
+				}
+				if (data.sdp.type === "offer") {
+					this.setStage("negotiating_webrtc");
+					const answer = await session.pc.createAnswer();
+					if (answer.sdp && containsRelayIceCandidate(answer.sdp)) {
+						this.relayCandidatesBlocked += 1;
+						this.banPeer(fromPeerId, "Respuesta local contiene relay/TURN");
+						return;
+					}
+					await session.pc.setLocalDescription(answer);
+					this.sendSignal({
+						type: "signal",
+						targetPeerId: fromPeerId,
+						data: { sdp: answer }
+					});
+				}
+			} else if (data.candidate) {
+				const candType = extractIceCandidateType(data.candidate.candidate);
+				if (candType === "relay") {
+					this.relayCandidatesBlocked += 1;
+					this.banPeer(fromPeerId, "Candidato ICE relay/TURN bloqueado");
+					return;
+				}
+				if (candType === "host") {
+					session.remoteHostCandidates += 1;
+					this.remoteHostCandidatesTotal += 1;
+				} else if (candType === "srflx") {
+					session.remoteSrflxCandidates += 1;
+					this.remoteSrflxCandidatesTotal += 1;
+				}
+				this.capturePeerIceSnapshot(session);
+				if (!session.ignoreOffer) {
+					if (!session.remoteDescriptionSet) {
+						if (session.pendingIceCandidates.length < 64) session.pendingIceCandidates.push(data.candidate);
+					} else await session.pc.addIceCandidate(data.candidate);
+				}
+			}
+		} catch {
+			this.peerFailures += 1;
+			this.emitTelemetry();
+		}
+	}
+	async verifyPeerDirectIce(session) {
+		if (this.destroyed || !this.peers.has(session.peerId)) return false;
+		this.setStage("verifying_ice_direct");
+		try {
+			const stats = await session.pc.getStats();
+			const entries = /* @__PURE__ */ new Map();
+			for (const [id, report] of stats) entries.set(id, report);
+			let selectedPair = null;
+			for (const report of entries.values()) if (report.type === "transport" && typeof report.selectedCandidatePairId === "string") {
+				const foundPair = entries.get(report.selectedCandidatePairId);
+				if (foundPair && foundPair.type === "candidate-pair") {
+					selectedPair = foundPair;
+					break;
+				}
+			}
+			if (!selectedPair) {
+				for (const report of entries.values()) if (report.type === "candidate-pair" && (report.nominated === true && report.state === "succeeded" || report.selected === true || report.state === "succeeded")) {
+					selectedPair = report;
+					if (report.nominated === true && report.state === "succeeded" || report.selected === true) break;
+				}
+			}
+			if (!selectedPair) return false;
+			const localCand = entries.get(String(selectedPair.localCandidateId || ""));
+			const remoteCand = entries.get(String(selectedPair.remoteCandidateId || ""));
+			const localType = String(localCand?.candidateType || "").toLowerCase();
+			const remoteType = String(remoteCand?.candidateType || "").toLowerCase();
+			const allowedDirect = /* @__PURE__ */ new Set([
+				"host",
+				"srflx",
+				"prflx"
+			]);
+			if (localType === "relay" || remoteType === "relay") {
+				this.relayCandidatesBlocked += 1;
+				this.banPeer(session.peerId, "Ruta ICE relay detectada");
+				return false;
+			}
+			if (!allowedDirect.has(localType) || !allowedDirect.has(remoteType)) return false;
+			session.iceDirectVerified = true;
+			if (this.iceConnectMs === void 0 && session.iceStartedAtMs > 0) this.iceConnectMs = Math.max(0, Date.now() - session.iceStartedAtMs);
+			await this.maybeCompletePeerVerification(session);
+			return true;
+		} catch {
+			return false;
+		}
+	}
+	bindDataChannel(session, dc) {
+		session.dc = dc;
+		session.lastDcState = String(dc.readyState || "");
+		dc.binaryType = "arraybuffer";
+		const onOpen = () => {
+			session.lastDcState = "open";
+			this.capturePeerIceSnapshot(session);
+			this.setStage("opening_datachannel");
+			this.sendHaveMap(session);
+			this.verifyPeerDirectAndPing(session);
+			this.emitTelemetry();
+		};
+		if (dc.readyState === "open") onOpen();
+		else dc.onopen = onOpen;
+		dc.onclose = () => {
+			session.lastDcState = "closed";
+			this.capturePeerIceSnapshot(session);
+			if (!session.closingExpected && !this.destroyed) this.dcClosedCount += 1;
+			this.teardownPeer(session.peerId);
+			this.handlePeerCountChange();
+		};
+		dc.onerror = () => {
+			session.lastDcState = String(dc.readyState || "error");
+			this.capturePeerIceSnapshot(session);
+			if (!session.closingExpected && !this.destroyed) {
+				this.dcClosedCount += 1;
+				this.peerFailures += 1;
+			}
+			this.teardownPeer(session.peerId);
+			this.handlePeerCountChange();
+		};
+		dc.onmessage = (ev) => {
+			this.handleDataChannelMessage(session, ev.data);
+		};
+	}
+	async verifyPeerDirectAndPing(session) {
+		if (!session.iceDirectVerified) {
+			const deadline = Date.now() + this.limits.iceVerifyTimeoutMs;
+			while (!session.iceDirectVerified && Date.now() < deadline && !this.destroyed && this.peers.has(session.peerId)) {
+				if (await this.verifyPeerDirectIce(session)) break;
+				await new Promise((r) => setTimeout(r, 120));
+			}
+		}
+		if (!session.iceDirectVerified || this.destroyed || !this.peers.has(session.peerId)) {
+			this.teardownPeer(session.peerId);
+			return;
+		}
+		this.setStage("pinging_peer");
+		if (!await this.sendPingToPeer(session) || this.destroyed || !this.peers.has(session.peerId)) {
+			this.teardownPeer(session.peerId);
+			return;
+		}
+		session.pingVerified = true;
+		await this.maybeCompletePeerVerification(session);
+	}
+	async maybeCompletePeerVerification(session) {
+		if (session.iceDirectVerified && session.pingVerified && session.dc?.readyState === "open") {
+			this.clearReconnectGraceTimer();
+			if (this.stage === "reconnecting" && !this.downloadComplete) this.setStage("verifying_fragments");
+			this.emitTelemetry();
+			if (this.hasVerifiedChunkSource() && this.readyWaiters.length > 0) {
+				const waiters = this.readyWaiters.splice(0, this.readyWaiters.length);
+				for (const w of waiters) w.resolve(true);
+			}
+		}
+	}
+	sendPingToPeer(session) {
+		return new Promise((resolve) => {
+			if (!session.dc || session.dc.readyState !== "open") {
+				resolve(false);
+				return;
+			}
+			if (session.pendingPing) {
+				resolve(true);
+				return;
+			}
+			const id = `p_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+			const sentAtMs = Date.now();
+			const timer = setTimeout(() => {
+				if (session.pendingPing?.id === id) {
+					session.pendingPing = null;
+					if (session.lastDataReceivedAtMs > sentAtMs) {
+						resolve(true);
+						return;
+					}
+					resolve(false);
+				}
+			}, this.limits.pingTimeoutMs);
+			session.pendingPing = {
+				id,
+				sentAtMs,
+				resolve,
+				timer
+			};
+			try {
+				session.dc.send(JSON.stringify({
+					t: "ping",
+					id,
+					videoId: this.videoId
+				}));
+			} catch {
+				clearTimeout(timer);
+				session.pendingPing = null;
+				resolve(false);
+			}
+		});
+	}
+	startPeerLivenessLoop() {
+		if (this.peerLivenessTimer) return;
+		this.peerLivenessTimer = setInterval(() => {
+			if (this.destroyed || this.role === "seed") return;
+			const nowMs = Date.now();
+			for (const peer of Array.from(this.peers.values())) {
+				if (!peer.dc || peer.dc.readyState !== "open") continue;
+				if (peer.pendingPing) continue;
+				if (peer.incomingTransfers.size > 0 && nowMs - peer.lastDataReceivedAtMs < this.limits.fragmentTimeoutMs) continue;
+				if (nowMs - peer.lastDataReceivedAtMs < this.limits.pingIntervalMs) continue;
+				this.sendPingToPeer(peer).then((alive) => {
+					if (!alive && !this.destroyed) {
+						this.peerFailures += 1;
+						this.teardownPeer(peer.peerId);
+						this.handlePeerCountChange();
+					}
+				});
+			}
+		}, this.limits.pingIntervalMs);
+	}
+	clearReconnectGraceTimer() {
+		if (this.reconnectGraceTimer) {
+			clearTimeout(this.reconnectGraceTimer);
+			this.reconnectGraceTimer = null;
+		}
+	}
+	handlePeerCountChange() {
+		this.emitTelemetry();
+		if (this.role !== "peer" || this.destroyed) return;
+		if (this.isDownloadComplete()) {
+			this.clearReconnectGraceTimer();
+			return;
+		}
+		if (this.hasVerifiedChunkSource()) {
+			this.clearReconnectGraceTimer();
+			if (this.stage === "reconnecting") this.setStage("verifying_fragments");
+			return;
+		}
+		if (this.playbackStarted || this.stage === "verifying_fragments" || this.stage === "reconnecting") {
+			if (this.stage !== "blocked") this.setStage("reconnecting");
+			if (!this.reconnectGraceTimer) this.reconnectGraceTimer = setTimeout(() => {
+				this.reconnectGraceTimer = null;
+				if (this.destroyed || this.isDownloadComplete() || this.hasVerifiedChunkSource()) return;
+				const errObj = this.diagnoseTransferFailure();
+				this.setStage("blocked");
+				this.options.onMidPlaybackLoss?.(P2P_UNAVAILABLE_BLOCK_MESSAGE, errObj.reason, errObj.diagnosticMessage);
+			}, this.limits.reconnectGraceMs);
+		}
+	}
+	sendHaveMap(session) {
+		if (!session.dc || session.dc.readyState !== "open") return;
+		if (this.chunkCache.size === 0) return;
+		const keys = Array.from(this.chunkCache.keys());
+		const batchSize = 512;
+		try {
+			for (let i = 0; i < keys.length; i += batchSize) session.dc.send(JSON.stringify({
+				t: "have_map",
+				videoId: this.videoId,
+				manifestHash: this.manifest.manifestHash,
+				have: keys.slice(i, i + batchSize),
+				...i > 0 ? { append: true } : {}
+			}));
+		} catch {}
+	}
+	broadcastHaveChunk(idx) {
+		const payload = JSON.stringify({
+			t: "have_one",
+			videoId: this.videoId,
+			manifestHash: this.manifest.manifestHash,
+			idx
+		});
+		for (const peer of this.peers.values()) if (peer.dc?.readyState === "open") try {
+			peer.dc.send(payload);
+		} catch {}
+		this.chunksSinceLastManifestStatus += 1;
+		const nowMs = Date.now();
+		if (this.chunkCache.size >= this.manifest.chunkCount || this.chunksSinceLastManifestStatus >= 5 || nowMs - this.lastManifestStatusSentAtMs >= 2e3) {
+			this.chunksSinceLastManifestStatus = 0;
+			this.lastManifestStatusSentAtMs = nowMs;
+			this.sendSignal({
+				type: "manifest_status",
+				canSeed: true,
+				haveChunkCount: this.chunkCache.size,
+				manifestHash: this.manifest.manifestHash
+			});
+		}
+	}
+	clearIncomingTransfer(session, reqId) {
+		const tr = session.incomingTransfers.get(reqId);
+		if (!tr) return;
+		clearTimeout(tr.timer);
+		session.incomingTransfers.delete(reqId);
+	}
+	handleDataChannelMessage(session, rawData) {
+		if (this.destroyed) return;
+		session.lastDataReceivedAtMs = Date.now();
+		const isBlob = typeof Blob !== "undefined" && rawData instanceof Blob;
+		if (isBlob || session.pendingBlobDecodes > 0) {
+			if (isBlob) session.pendingBlobDecodes += 1;
+			session.incomingMsgChain = session.incomingMsgChain.then(async () => {
+				if (this.destroyed || !this.peers.has(session.peerId)) return;
+				if (isBlob) try {
+					const ab = await rawData.arrayBuffer();
+					if (!this.destroyed && this.peers.has(session.peerId)) this.processDataChannelMessage(session, ab);
+				} finally {
+					session.pendingBlobDecodes = Math.max(0, session.pendingBlobDecodes - 1);
+				}
+				else this.processDataChannelMessage(session, rawData);
+			}).catch(() => {
+				if (isBlob) session.pendingBlobDecodes = Math.max(0, session.pendingBlobDecodes - 1);
+			});
+			return;
+		}
+		this.processDataChannelMessage(session, rawData);
+	}
+	processDataChannelMessage(session, rawData) {
+		if (this.destroyed) return;
+		session.lastDataReceivedAtMs = Date.now();
+		if (typeof rawData === "string") {
+			let msg;
+			try {
+				msg = JSON.parse(rawData);
+			} catch {
+				return;
+			}
+			if (msg.t === "ping") {
+				try {
+					session.dc?.send(JSON.stringify({
+						t: "pong",
+						id: msg.id,
+						videoId: this.videoId
+					}));
+				} catch {}
+				return;
+			}
+			if (msg.t === "pong") {
+				if (session.pendingPing && session.pendingPing.id === msg.id) {
+					clearTimeout(session.pendingPing.timer);
+					session.rttMs = Math.max(1, Date.now() - session.pendingPing.sentAtMs);
+					const fn = session.pendingPing.resolve;
+					session.pendingPing = null;
+					fn(true);
+				}
+				return;
+			}
+			if (msg.t === "have_map") {
+				if (msg.videoId !== this.videoId || msg.manifestHash !== this.manifest.manifestHash) return;
+				if (Array.isArray(msg.have)) {
+					if (msg.append !== true) session.haveChunks.clear();
+					for (const rawIdx of msg.have) {
+						const idx = Number(rawIdx);
+						if (Number.isInteger(idx) && idx >= 0 && idx < this.manifest.chunkCount) session.haveChunks.add(idx);
+					}
+					session.haveChunkCount = session.haveChunks.size;
+					this.maybeCompletePeerVerification(session);
+				}
+				return;
+			}
+			if (msg.t === "have_one") {
+				if (msg.videoId !== this.videoId || msg.manifestHash !== this.manifest.manifestHash) return;
+				const idx = Number(msg.idx);
+				if (Number.isInteger(idx) && idx >= 0 && idx < this.manifest.chunkCount) {
+					session.haveChunks.add(idx);
+					session.haveChunkCount = session.haveChunks.size;
+					this.maybeCompletePeerVerification(session);
+				}
+				return;
+			}
+			if (msg.t === "have_lost") {
+				if (msg.videoId !== this.videoId || msg.manifestHash !== this.manifest.manifestHash) return;
+				const idx = Number(msg.idx);
+				if (Number.isInteger(idx) && idx >= 0 && idx < this.manifest.chunkCount) {
+					session.haveChunks.delete(idx);
+					session.haveChunkCount = session.haveChunks.size;
+					this.handlePeerCountChange();
+				}
+				return;
+			}
+			if (msg.t === "req") {
+				const reqId = String(msg.id || "");
+				if (reqId) session.cancelledRequestIds.delete(reqId);
+				session.sendChain = session.sendChain.then(() => this.handleIncomingChunkRequest(session, msg)).catch(() => {});
+				return;
+			}
+			if (msg.t === "cancel") {
+				const reqId = String(msg.id || "");
+				if (reqId) {
+					session.cancelledRequestIds.add(reqId);
+					if (session.cancelledRequestIds.size > 256) {
+						const oldest = session.cancelledRequestIds.values().next().value;
+						if (oldest) session.cancelledRequestIds.delete(oldest);
+					}
+				}
+				return;
+			}
+			if (msg.t === "chunk_meta") {
+				const reqId = String(msg.id || "");
+				const idx = Number(msg.idx);
+				const size = Number(msg.size || 0);
+				if (msg.videoId !== this.videoId || !reqId || !Number.isInteger(idx) || idx < 0 || idx >= this.manifest.chunkCount) {
+					this.banPeer(session.peerId, "Metadatos de fragmento inválidos o de otro video");
+					return;
+				}
+				const pending = this.peerPendingRequests.get(reqId);
+				if (!pending || pending.peerId !== session.peerId || pending.idx !== idx) return;
+				if (session.incomingTransfers.has(reqId) || this.chunkCache.has(idx)) return;
+				const expectedSize = getExpectedChunkByteLength(this.manifest, idx);
+				if (expectedSize <= 0 || size !== expectedSize) {
+					this.peerPendingRequests.delete(reqId);
+					pending.reject(/* @__PURE__ */ new Error(`Tamaño inesperado en fragmento #${idx} (${size}/${expectedSize} B)`));
+					return;
+				}
+				this.resetPendingRequestTimer(session, reqId);
+				const timer = setTimeout(() => {
+					this.clearIncomingTransfer(session, reqId);
+				}, this.limits.fragmentTimeoutMs);
+				session.incomingTransfers.set(reqId, {
+					requestId: reqId,
+					videoId: this.videoId,
+					idx,
+					expectedSize,
+					receivedBytes: 0,
+					buffer: new Uint8Array(expectedSize),
+					receivedIntervals: [],
+					startedAtMs: Date.now(),
+					timer,
+					completed: false
+				});
+				return;
+			}
+			if (msg.t === "miss") {
+				const reqId = String(msg.id || "");
+				const pending = this.peerPendingRequests.get(reqId);
+				if (pending && pending.peerId === session.peerId) {
+					this.peerPendingRequests.delete(reqId);
+					this.clearIncomingTransfer(session, reqId);
+					session.haveChunks.delete(pending.idx);
+					session.haveChunkCount = session.haveChunks.size;
+					pending.reject(/* @__PURE__ */ new Error("Par no tiene el fragmento"));
+				}
+				return;
+			}
+			if (msg.t === "busy") {
+				const reqId = String(msg.id || "");
+				const pending = this.peerPendingRequests.get(reqId);
+				if (pending && pending.peerId === session.peerId) {
+					this.peerPendingRequests.delete(reqId);
+					this.clearIncomingTransfer(session, reqId);
+					pending.reject(/* @__PURE__ */ new Error("Par ocupado temporalmente"));
+				}
+				return;
+			}
+			return;
+		}
+		let bytes;
+		if (rawData instanceof ArrayBuffer) bytes = new Uint8Array(rawData);
+		else if (ArrayBuffer.isView(rawData)) bytes = new Uint8Array(rawData.buffer, rawData.byteOffset, rawData.byteLength);
+		else return;
+		if (isChunkSliceFrame(bytes)) {
+			const frame = decodeChunkSliceFrame(bytes);
+			if (!frame) return;
+			const transfer = session.incomingTransfers.get(frame.requestId);
+			if (!transfer || transfer.completed) return;
+			if (frame.idx !== transfer.idx || frame.expectedSize !== transfer.expectedSize) {
+				this.clearIncomingTransfer(session, transfer.requestId);
+				const pending = this.peerPendingRequests.get(transfer.requestId);
+				if (pending && pending.peerId === session.peerId) {
+					this.peerPendingRequests.delete(transfer.requestId);
+					pending.reject(/* @__PURE__ */ new Error(`Encabezado inconsistente en fragmento #${transfer.idx}`));
+				}
+				return;
+			}
+			const sliceLen = frame.payload.byteLength;
+			if (sliceLen <= 0 || frame.offset + sliceLen > transfer.expectedSize) {
+				this.clearIncomingTransfer(session, transfer.requestId);
+				const pending = this.peerPendingRequests.get(transfer.requestId);
+				if (pending && pending.peerId === session.peerId) {
+					this.peerPendingRequests.delete(transfer.requestId);
+					pending.reject(/* @__PURE__ */ new Error(`Desbordamiento de tamaño en fragmento #${transfer.idx}`));
+				}
+				return;
+			}
+			const addedBytes = mergeReceivedInterval(transfer.receivedIntervals, frame.offset, frame.offset + sliceLen);
+			if (addedBytes <= 0) return;
+			transfer.buffer.set(frame.payload, frame.offset);
+			transfer.receivedBytes += addedBytes;
+			clearTimeout(transfer.timer);
+			transfer.timer = setTimeout(() => {
+				this.clearIncomingTransfer(session, transfer.requestId);
+			}, this.limits.fragmentTimeoutMs);
+			this.resetPendingRequestTimer(session, transfer.requestId);
+			if (transfer.receivedBytes === transfer.expectedSize) {
+				transfer.completed = true;
+				this.clearIncomingTransfer(session, transfer.requestId);
+				this.finalizeIncomingChunk(session, transfer);
+			}
+			return;
+		}
+		if (session.incomingTransfers.size !== 1) return;
+		const onlyTransfer = session.incomingTransfers.values().next().value;
+		if (!onlyTransfer || onlyTransfer.completed) return;
+		const writeOffset = onlyTransfer.receivedBytes;
+		if (bytes.byteLength <= 0 || writeOffset + bytes.byteLength > onlyTransfer.expectedSize) {
+			this.clearIncomingTransfer(session, onlyTransfer.requestId);
+			const pending = this.peerPendingRequests.get(onlyTransfer.requestId);
+			if (pending && pending.peerId === session.peerId) {
+				this.peerPendingRequests.delete(onlyTransfer.requestId);
+				pending.reject(/* @__PURE__ */ new Error(`Tamaño inesperado en fragmento #${onlyTransfer.idx}`));
+			}
+			return;
+		}
+		const addedBytes = mergeReceivedInterval(onlyTransfer.receivedIntervals, writeOffset, writeOffset + bytes.byteLength);
+		if (addedBytes <= 0) return;
+		onlyTransfer.buffer.set(bytes, writeOffset);
+		onlyTransfer.receivedBytes += addedBytes;
+		clearTimeout(onlyTransfer.timer);
+		onlyTransfer.timer = setTimeout(() => {
+			this.clearIncomingTransfer(session, onlyTransfer.requestId);
+		}, this.limits.fragmentTimeoutMs);
+		this.resetPendingRequestTimer(session, onlyTransfer.requestId);
+		if (onlyTransfer.receivedBytes === onlyTransfer.expectedSize) {
+			onlyTransfer.completed = true;
+			this.clearIncomingTransfer(session, onlyTransfer.requestId);
+			this.finalizeIncomingChunk(session, onlyTransfer);
+		}
+	}
+	async finalizeIncomingChunk(session, transfer) {
+		const pending = this.peerPendingRequests.get(transfer.requestId);
+		if (!pending || pending.peerId !== session.peerId) return;
+		const merged = transfer.buffer;
+		try {
+			const expectedHash = normalizeHexSha256(this.manifest.chunkHashes[transfer.idx]);
+			const actualHash = await sha256Hex(merged);
+			if (!expectedHash || actualHash !== expectedHash) {
+				this.corruptChunksRejected += 1;
+				this.hashErrors += 1;
+				this.banPeer(session.peerId, `Hash SHA-256 inválido en fragmento #${transfer.idx}`);
+				if (this.peerPendingRequests.get(transfer.requestId)?.peerId === session.peerId) {
+					this.peerPendingRequests.delete(transfer.requestId);
+					pending.reject(/* @__PURE__ */ new Error("Integridad SHA-256 fallida"));
+				}
+				return;
+			}
+			const buf = merged.byteOffset === 0 && merged.byteLength === merged.buffer.byteLength ? merged.buffer : merged.buffer.slice(merged.byteOffset, merged.byteOffset + merged.byteLength);
+			if (!this.chunkCache.has(transfer.idx)) {
+				this.chunkCache.set(transfer.idx, buf);
+				this.cacheBytes += buf.byteLength;
+				this.p2pBytesReceived += buf.byteLength;
+				this.chunksReceived += 1;
+				this.broadcastHaveChunk(transfer.idx);
+			}
+			this.emitTelemetry();
+			if (this.peerPendingRequests.get(transfer.requestId)?.peerId === session.peerId) {
+				this.peerPendingRequests.delete(transfer.requestId);
+				pending.resolve(buf);
+			}
+		} catch (err) {
+			if (this.peerPendingRequests.get(transfer.requestId)?.peerId === session.peerId) {
+				this.peerPendingRequests.delete(transfer.requestId);
+				pending.reject(err instanceof Error ? err : /* @__PURE__ */ new Error("Error verificando fragmento"));
+			}
+		}
+	}
+	async handleIncomingChunkRequest(session, msg) {
+		if (!session.dc || session.dc.readyState !== "open") return;
+		const reqId = String(msg.id || "");
+		const idx = Number(msg.idx);
+		if (!reqId || msg.videoId !== this.videoId || !Number.isInteger(idx) || idx < 0 || idx >= this.manifest.chunkCount) return;
+		const evalRes = this.getConstraintStatus();
+		const cached = this.chunkCache.get(idx);
+		if (!cached || this.role !== "seed" && !evalRes.canSeedP2p) {
+			if (!cached) {
+				const lostPayload = JSON.stringify({
+					t: "have_lost",
+					videoId: this.videoId,
+					manifestHash: this.manifest.manifestHash,
+					idx
+				});
+				try {
+					session.dc.send(lostPayload);
+				} catch {}
+			}
+			try {
+				session.dc.send(JSON.stringify({
+					t: "miss",
+					id: reqId,
+					videoId: this.videoId,
+					idx
+				}));
+			} catch {}
+			return;
+		}
+		const now = Date.now();
+		const elapsedMs = now - this.uploadWindowStartMs;
+		if (elapsedMs >= 1e3) {
+			this.uploadWindowStartMs = now;
+			this.uploadWindowBytes = 0;
+		} else if (this.uploadWindowBytes + cached.byteLength > this.limits.maxUploadBytesPerSecond) {
+			const waitMs = Math.min(150, Math.max(25, 1e3 - elapsedMs));
+			await new Promise((r) => setTimeout(r, waitMs));
+			const afterMs = Date.now();
+			if (afterMs - this.uploadWindowStartMs >= 1e3) {
+				this.uploadWindowStartMs = afterMs;
+				this.uploadWindowBytes = 0;
+			}
+		}
+		if (this.destroyed || !session.dc || session.dc.readyState !== "open") return;
+		if (session.cancelledRequestIds.delete(reqId)) return;
+		try {
+			session.dc.send(JSON.stringify({
+				t: "chunk_meta",
+				id: reqId,
+				videoId: this.videoId,
+				idx,
+				size: cached.byteLength
+			}));
+			const view = new Uint8Array(cached);
+			const negotiatedMaxMsg = Number(session.pc.sctp?.maxMessageSize || 0);
+			const sliceBytes = Number.isFinite(negotiatedMaxMsg) && negotiatedMaxMsg >= 2048 ? Math.max(1024, Math.min(DC_SLICE_BYTES, Math.floor(negotiatedMaxMsg - 256))) : DC_SLICE_BYTES;
+			const maxBufferWaitMs = 1e4;
+			for (let off = 0; off < view.byteLength; off += sliceBytes) {
+				if (this.destroyed || !session.dc || session.dc.readyState !== "open") return;
+				if (session.cancelledRequestIds.delete(reqId)) return;
+				const waitStartMs = Date.now();
+				while (session.dc.bufferedAmount > MAX_BUFFERED_AMOUNT_BYTES) {
+					if (session.cancelledRequestIds.delete(reqId)) return;
+					if (Date.now() - waitStartMs >= maxBufferWaitMs) throw new Error(`Backpressure excedido enviando fragmento #${idx}`);
+					await new Promise((r) => setTimeout(r, 25));
+					if (this.destroyed || !session.dc || session.dc.readyState !== "open") return;
+				}
+				const slice = view.subarray(off, Math.min(view.byteLength, off + sliceBytes));
+				const frame = encodeChunkSliceFrame({
+					requestId: reqId,
+					idx,
+					offset: off,
+					expectedSize: cached.byteLength,
+					payload: slice
+				});
+				session.dc.send(frame);
+			}
+			this.uploadWindowBytes += cached.byteLength;
+			this.p2pBytesUploaded += cached.byteLength;
+			addHourlySharedBytes(cached.byteLength);
+			this.emitTelemetry();
+		} catch (err) {
+			console.warn("[TELLTV-P2P-SEND]", {
+				videoId: this.videoId,
+				idx,
+				reqId,
+				dcReadyState: session.dc?.readyState,
+				bufferedAmount: session.dc?.bufferedAmount,
+				sctpMaxMessageSize: session.pc?.sctp?.maxMessageSize,
+				error: err instanceof Error ? err.message : String(err || "send_failed")
+			});
+			try {
+				if (!this.destroyed && session.dc && session.dc.readyState === "open") session.dc.send(JSON.stringify({
+					t: "busy",
+					id: reqId,
+					videoId: this.videoId,
+					idx
+				}));
+			} catch {}
+		}
+	}
+	banPeer(peerId, _reason) {
+		this.bannedPeers.add(peerId);
+		this.peerFailures += 1;
+		this.teardownPeer(peerId);
+		this.handlePeerCountChange();
+	}
+	teardownPeer(peerId) {
+		const peer = this.peers.get(peerId);
+		if (!peer) return;
+		this.capturePeerIceSnapshot(peer);
+		peer.closingExpected = true;
+		this.peers.delete(peerId);
+		for (const tr of peer.incomingTransfers.values()) clearTimeout(tr.timer);
+		peer.incomingTransfers.clear();
+		peer.cancelledRequestIds.clear();
+		if (peer.pendingPing) {
+			clearTimeout(peer.pendingPing.timer);
+			peer.pendingPing.resolve(false);
+			peer.pendingPing = null;
+		}
+		for (const [reqId, pending] of this.peerPendingRequests.entries()) if (pending.peerId === peerId) {
+			this.peerPendingRequests.delete(reqId);
+			clearTimeout(pending.timer);
+			pending.reject(/* @__PURE__ */ new Error("Par desconectado"));
+		}
+		try {
+			peer.dc?.close();
+		} catch {}
+		try {
+			peer.pc.close();
+		} catch {}
+	}
+	destroy() {
+		if (this.destroyed) return;
+		this.destroyed = true;
+		if (this.signalPingTimer) {
+			clearInterval(this.signalPingTimer);
+			this.signalPingTimer = null;
+		}
+		if (this.peerLivenessTimer) {
+			clearInterval(this.peerLivenessTimer);
+			this.peerLivenessTimer = null;
+		}
+		this.clearReconnectGraceTimer();
+		const waiters = this.readyWaiters.splice(0, this.readyWaiters.length);
+		for (const w of waiters) w.resolve(false);
+		for (const peerId of Array.from(this.peers.keys())) this.teardownPeer(peerId);
+		this.sendSignal({
+			type: "leave",
+			videoId: this.videoId
+		});
+		try {
+			this.ws?.close();
+		} catch {}
+		this.ws = null;
+		this.chunkCache.clear();
+		this.cacheBytes = 0;
+		this.constraintWatcher.destroy();
+	}
+};
+var P2pBackgroundSeeder = class {
+	constructor(getIsAuthenticated) {
+		this.getIsAuthenticated = getIsAuthenticated;
+		this.activeSeeds = /* @__PURE__ */ new Map();
+		this.pollTimer = null;
+		this.reconnectTimer = null;
+		this.syncing = false;
+		this.resyncQueued = false;
+		this.stopped = false;
+	}
+	scheduleReconnect(delayMs = 1500) {
+		if (this.stopped || this.reconnectTimer) return;
+		this.reconnectTimer = setTimeout(() => {
+			this.reconnectTimer = null;
+			if (!this.stopped) this.syncNow();
+		}, delayMs);
+	}
+	start() {
+		if (this.stopped) return;
+		this.syncNow();
+		if (!this.pollTimer) this.pollTimer = setInterval(() => {
+			this.syncNow();
+		}, 2e4);
+	}
+	async syncNow() {
+		if (this.stopped || !this.getIsAuthenticated()) return;
+		if (typeof WebSocket === "undefined" || typeof RTCPeerConnection === "undefined") return;
+		if (this.syncing) {
+			this.resyncQueued = true;
+			return;
+		}
+		this.syncing = true;
+		try {
+			const nowMs = Date.now();
+			await purgeExpiredSeeds(nowMs);
+			for (const [vidId, entry] of this.activeSeeds.entries()) if (entry.endEpochMs > 0 && entry.endEpochMs + 5e3 <= nowMs) {
+				entry.client.destroy();
+				this.activeSeeds.delete(vidId);
+				markSeedLifecycleState(vidId, "EXPIRED");
+			} else if (entry.client.isDisconnected()) {
+				entry.client.destroy();
+				this.activeSeeds.delete(vidId);
+			}
+			const res = await fetchP2pSeedSessions().catch(() => null);
+			if (!res?.sessions) return;
+			const wantedIds = new Set(res.sessions.map((s) => s.videoId));
+			for (const [vidId, entry] of this.activeSeeds.entries()) if (!wantedIds.has(vidId)) {
+				entry.client.destroy();
+				this.activeSeeds.delete(vidId);
+			}
+			for (const session of res.sessions) {
+				if (this.stopped || this.activeSeeds.has(session.videoId)) continue;
+				if (!isValidP2pManifest(session.p2pManifest)) continue;
+				const stored = await getSeedVideo(session.videoId);
+				if (!(await verifyStoredSeedIntegrity(stored, session.p2pManifest, true)).valid || !stored) continue;
+				const client = new P2pSwarmClient({
+					videoId: session.videoId,
+					role: "seed",
+					manifest: session.p2pManifest,
+					signalToken: session.p2pSignalToken,
+					iceServers: res.iceServers,
+					initialChunks: stored.chunks,
+					onSignalDisconnect: () => {
+						if (this.activeSeeds.get(session.videoId)?.client === client) {
+							this.activeSeeds.delete(session.videoId);
+							client.destroy();
+							this.scheduleReconnect(1500);
+						}
+					}
+				});
+				this.activeSeeds.set(session.videoId, {
+					endEpochMs: session.endEpochMs,
+					client
+				});
+				client.connectAndVerify().then(() => {
+					if (this.activeSeeds.get(session.videoId)?.client === client) markSeedLifecycleState(session.videoId, "AVAILABLE");
+				}).catch(() => {
+					if (this.activeSeeds.get(session.videoId)?.client === client) {
+						client.destroy();
+						this.activeSeeds.delete(session.videoId);
+						this.scheduleReconnect(2500);
+					}
+				});
+			}
+		} finally {
+			this.syncing = false;
+			if (this.resyncQueued && !this.stopped) {
+				this.resyncQueued = false;
+				this.syncNow();
+			}
+		}
+	}
+	getActiveSeedVideoIds() {
+		return Array.from(this.activeSeeds.keys());
+	}
+	stop() {
+		this.stopped = true;
+		this.resyncQueued = false;
+		if (this.pollTimer) {
+			clearInterval(this.pollTimer);
+			this.pollTimer = null;
+		}
+		if (this.reconnectTimer) {
+			clearTimeout(this.reconnectTimer);
+			this.reconnectTimer = null;
+		}
+		for (const entry of this.activeSeeds.values()) entry.client.destroy();
+		this.activeSeeds.clear();
+	}
+};
+// src/components/ads/AdBannerCoordinator.tsx
+/**
+* Coordinates native Android AdMob banner lifecycle with Tell TV auth and navigation state.
+* Renders only a bottom spacer inside the WebView so adaptive banners never overlap UI controls.
+*/
+function AdBannerCoordinator({ context }) {
+	const [adState, setAdState] = (0, import_react.useState)(() => getAdMobState());
+	(0, import_react.useEffect)(() => {
+		return subscribeAdMobState(setAdState);
+	}, []);
+	(0, import_react.useEffect)(() => {
+		syncAdMobSession(context);
+	}, [
+		context.authReady,
+		context.firebaseEmail,
+		context.isAdmin,
+		context.routePath,
+		context.flow,
+		context.activeTab,
+		context.pendingAccountDeletion,
+		context.needsEmailVerification,
+		context.needsProfileCompletion,
+		context.needsTermsAcceptance
+	]);
+	if (!adState.eligible || !adState.bannerVisible) return null;
+	const heightClass = adState.bannerHeightPx > 90 ? "h-[116px]" : adState.bannerHeightPx > 60 ? "h-[92px]" : "h-[68px]";
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		"aria-hidden": "true",
+		className: `lg:hidden w-full shrink-0 ${heightClass}`
+	});
 }
 // src/App.tsx
 function TellTvShell() {
@@ -78685,12 +81533,26 @@ function TellTvShell() {
 		if (tab === "turnos" || tab === "profile" || tab === "live") return tab;
 		return "live";
 	});
+	const [uploadTargetReservationId, setUploadTargetReservationId] = (0, import_react.useState)(() => {
+		const upload = new URLSearchParams(window.location.search).get("upload");
+		return upload && upload.trim() ? upload.trim() : null;
+	});
 	const [visitorUid, setVisitorUid] = (0, import_react.useState)(null);
 	const [authGateBypassed, setAuthGateBypassed] = (0, import_react.useState)(false);
 	const [splashDoneOnce, setSplashDoneOnce] = (0, import_react.useState)(false);
 	(0, import_react.useEffect)(() => {
 		const params = new URLSearchParams(window.location.search);
-		if (params.has("tab") || params.has("checkout")) window.history.replaceState({}, "", window.location.pathname || "/");
+		if (params.has("tab") || params.has("checkout") || params.has("upload")) window.history.replaceState({}, "", window.location.pathname || "/");
+	}, []);
+	(0, import_react.useEffect)(() => {
+		return attachPushDeepLinkListeners((reservationId) => {
+			if (reservationId) setUploadTargetReservationId(reservationId);
+			setActiveTab("turnos");
+			if (window.location.pathname.startsWith("/creator")) {
+				window.history.pushState({}, "", "/");
+				setRoutePath("/");
+			}
+		});
 	}, []);
 	(0, import_react.useEffect)(() => {
 		const onPopState = () => setRoutePath(window.location.pathname);
@@ -78713,25 +81575,34 @@ function TellTvShell() {
 			},
 			onResume: () => {
 				window.dispatchEvent(new Event("telltv:p2p-seed-updated"));
+				handleAdMobAppResume();
 			}
 		});
 	}, [activeTab, routePath]);
 	(0, import_react.useEffect)(() => {
 		if (!firebaseUser) setAuthGateBypassed(false);
 	}, [firebaseUser]);
+	const canRunAppBackground = Boolean(authReady && firebaseUser && publicProfile && flow === "app" && !pendingAccountDeletion && !needsEmailVerification && !needsProfileCompletion && !needsTermsAcceptance);
 	(0, import_react.useEffect)(() => {
-		if (!authReady || !firebaseUser) return;
-		const seeder = new P2pBackgroundSeeder(() => Boolean(firebaseUser));
-		seeder.start();
+		if (!canRunAppBackground) return;
+		let active = true;
+		let seeder = null;
 		const onSeedUpdated = () => {
-			seeder.syncNow();
+			if (seeder) seeder.syncNow();
 		};
-		window.addEventListener("telltv:p2p-seed-updated", onSeedUpdated);
+		const startTimer = setTimeout(() => {
+			if (!active) return;
+			seeder = new P2pBackgroundSeeder(() => active && canRunAppBackground);
+			seeder.start();
+			window.addEventListener("telltv:p2p-seed-updated", onSeedUpdated);
+		}, 1500);
 		return () => {
+			active = false;
+			clearTimeout(startTimer);
 			window.removeEventListener("telltv:p2p-seed-updated", onSeedUpdated);
-			seeder.stop();
+			seeder?.stop();
 		};
-	}, [authReady, firebaseUser]);
+	}, [canRunAppBackground]);
 	const navigatePath = (path) => {
 		window.history.pushState({}, "", path);
 		setRoutePath(path);
@@ -78764,6 +81635,32 @@ function TellTvShell() {
 		needsProfileCompletion,
 		needsTermsAcceptance,
 		publicProfile
+	]);
+	const adContext = {
+		authReady,
+		firebaseEmail: firebaseUser?.email,
+		isAdmin,
+		routePath,
+		flow,
+		activeTab,
+		pendingAccountDeletion: Boolean(pendingAccountDeletion),
+		needsEmailVerification: Boolean(needsEmailVerification),
+		needsProfileCompletion: Boolean(needsProfileCompletion),
+		needsTermsAcceptance: Boolean(needsTermsAcceptance)
+	};
+	(0, import_react.useEffect)(() => {
+		syncAdMobSession(adContext);
+	}, [
+		adContext.authReady,
+		adContext.firebaseEmail,
+		adContext.isAdmin,
+		adContext.routePath,
+		adContext.flow,
+		adContext.activeTab,
+		adContext.pendingAccountDeletion,
+		adContext.needsEmailVerification,
+		adContext.needsProfileCompletion,
+		adContext.needsTermsAcceptance
 	]);
 	if (routePath.startsWith("/creator")) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CreatorApp, { onOpenPublicApp: () => navigatePath("/") });
 	if (!authReady) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -78861,6 +81758,7 @@ function TellTvShell() {
 							}
 						].map((nav) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
+							"data-tour": `nav-${nav.id}`,
 							onClick: () => {
 								if (nav.id === "profile") setVisitorUid(null);
 								setActiveTab(nav.id);
@@ -78897,7 +81795,11 @@ function TellTvShell() {
 						onOpenPublicProfile: openCreatorProfile,
 						onNavigateToTurnos: () => setActiveTab("turnos")
 					}),
-					activeTab === "turnos" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TurnosView, { onRequireLogin: openRequireLogin }),
+					activeTab === "turnos" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TurnosView, {
+						onRequireLogin: openRequireLogin,
+						uploadTargetReservationId,
+						onConsumeUploadTarget: () => setUploadTargetReservationId(null)
+					}),
 					activeTab === "profile" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "space-y-2",
 						children: [isAdmin && !visitorUid && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -78919,6 +81821,7 @@ function TellTvShell() {
 					})
 				]
 			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AdBannerCoordinator, { context: adContext }),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", {
 				className: "lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#09090B]/95 backdrop-blur-md border-t border-zinc-800 pb-safe",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -78944,6 +81847,7 @@ function TellTvShell() {
 						const active = activeTab === tab.id;
 						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
+							"data-tour": `nav-${tab.id}`,
 							onClick: () => {
 								if (tab.id === "profile") setVisitorUid(null);
 								setActiveTab(tab.id);
@@ -78956,6 +81860,14 @@ function TellTvShell() {
 						}, tab.id);
 					})
 				})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(OnboardingTutorial, {
+				activeTab,
+				onSwitchTab: (tab) => {
+					if (tab === "profile") setVisitorUid(null);
+					setActiveTab(tab);
+				},
+				canRun: canRunAppBackground
 			})
 		]
 	});
@@ -78965,4 +81877,4 @@ function App() {
 }
 // src/main.tsx
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App, {}));
-export { WebPlugin as t };
+export { WebPlugin as n, AdmobConsentStatus as t };

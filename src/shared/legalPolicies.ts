@@ -603,13 +603,13 @@ export const LEGAL_POLICIES: Record<LegalPolicyId, LegalPolicyDocument> = {
     id: 'privacy',
     menuTitle: 'Política de privacidad',
     documentTitle: 'POLÍTICA DE PRIVACIDAD DE TELL TV',
-    lastUpdated: '12 de diciembre de 2026',
+    lastUpdated: '29 de diciembre de 2026',
     blocks: [
       {
         type: 'meta',
         lines: [
-          'Última actualización: 12 de diciembre de 2026',
-          'Aplicable a partir del: 12 de diciembre de 2026',
+          'Última actualización: 29 de diciembre de 2026',
+          'Aplicable a partir del: 29 de diciembre de 2026',
         ],
       },
       { type: 'h2', text: '1. Bienvenido a Tell TV' },
@@ -883,9 +883,14 @@ export const LEGAL_POLICIES: Record<LegalPolicyId, LegalPolicyDocument> = {
         type: 'p',
         text: 'Tell TV utiliza infraestructura de servidores y servicios backend, incluyendo componentes desarrollados con Node.js y Express, para ejecutar operaciones técnicas y coordinar funciones de la plataforma.',
       },
+      { type: 'p', text: 'Google AdMob y Google User Messaging Platform (UMP)' },
       {
         type: 'p',
-        text: 'Estos proveedores pueden procesar información necesaria para prestar sus respectivos servicios.',
+        text: 'En la aplicación Android nativa, Tell TV puede integrar Google AdMob para mostrar banners publicitarios a usuarios invitados y registrados elegibles (excluyendo la cuenta de administración y la consola privada), y Google UMP para solicitar y gestionar el consentimiento publicitario cuando resulte exigible por la legislación aplicable.',
+      },
+      {
+        type: 'p',
+        text: 'Estos proveedores pueden procesar identificadores técnicos, dirección IP aproximada, información del dispositivo y datos de diagnóstico o rendimiento publicitario conforme a sus propias políticas de privacidad y a las preferencias de consentimiento del usuario.',
       },
       {
         type: 'p',
@@ -1118,6 +1123,10 @@ export const LEGAL_POLICIES: Record<LegalPolicyId, LegalPolicyDocument> = {
         type: 'p',
         text: 'No solicitamos deliberadamente información personal de menores por encima de lo necesario para las funciones autorizadas de la plataforma.',
       },
+      {
+        type: 'p',
+        text: 'Cuando la aplicación opera para audiencia mixta o cuando no se haya verificado la edad del usuario, las solicitudes publicitarias se configuran de forma conservadora (clasificación apta para público general, anuncios no personalizados por defecto y parámetros de protección para usuarios menores de la edad de consentimiento cuando corresponda). Tell TV no declara que el servicio sea exclusivo para adultos mientras no exista verificación de edad aplicable.',
+      },
       { type: 'h2', text: '11. Servicios y enlaces de terceros' },
       {
         type: 'p',
@@ -1135,6 +1144,7 @@ export const LEGAL_POLICIES: Record<LegalPolicyId, LegalPolicyDocument> = {
         type: 'ul',
         items: [
           'Google Firebase: https://firebase.google.com/support/privacy',
+          'Google AdMob y publicidad de Google: https://policies.google.com/technologies/ads',
           'Google: https://policies.google.com/privacy',
           'Supabase: https://supabase.com/privacy',
         ],
@@ -1173,7 +1183,7 @@ export const LEGAL_POLICIES: Record<LegalPolicyId, LegalPolicyDocument> = {
       },
       {
         type: 'p',
-        text: 'En caso de incorporar cookies o tecnologías destinadas a publicidad, seguimiento o análisis no esencial, informaremos sobre su utilización y proporcionaremos las opciones de consentimiento o configuración que exija la legislación aplicable.',
+        text: 'En la aplicación Android nativa, el SDK de Google Mobile Ads (AdMob) puede utilizar el identificador de publicidad de Android (AD_ID) y mecanismos técnicos equivalentes para la entrega, limitación de frecuencia, medición y prevención de fraude de anuncios. Cuando la legislación regional o las políticas de Google lo exijan, Tell TV solicita el consentimiento mediante Google UMP y ofrece un acceso a «Opciones de privacidad de anuncios» en la sección de Privacidad (o en la pantalla pública para invitados) para actualizar o retirar dicho consentimiento en cualquier momento.',
       },
       { type: 'h2', text: '14. Cambios en esta Política de Privacidad' },
       {

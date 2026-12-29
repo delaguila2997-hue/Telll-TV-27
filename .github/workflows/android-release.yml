@@ -1,0 +1,145 @@
+name: Android Release AAB (Manual)
+
+# Manual trigger only: NEVER publishes to Google Play or deploys automatically.
+on:
+  workflow_dispatch:
+    inputs:
+      admob_mode:
+        description: "AdMob build mode ('test' keeps official Google test ads; 'production' requires real unit ID secret)"
+        required: true
+        default: 'test'
+        type: choice
+        options:
+          - test
+          - production
+
+permissions:
+  contents: read
+
+jobs:
+  build-aab:
+    name: Build Tell TV Android App Bundle (API 36)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Setup Java 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Setup Android SDK (API 36)
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK API 36 packages
+        run: |
+          sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+
+      - name: Setup Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: TypeScript check
+        run: npm run lint
+
+      - name: Build web bundle
+        env:
+          VITE_API_BASE_URL: ${{ secrets.VITE_API_BASE_URL }}
+          VITE_WS_SIGNAL_URL: ${{ secrets.VITE_WS_SIGNAL_URL }}
+          VITE_FIREBASE_VAPID_KEY: ${{ secrets.VITE_FIREBASE_VAPID_KEY }}
+          VITE_FIREBASE_APP_CHECK_SITE_KEY: ${{ secrets.VITE_FIREBASE_APP_CHECK_SITE_KEY }}
+          VITE_ADMOB_MODE: ${{ inputs.admob_mode }}
+          VITE_ADMOB_BANNER_UNIT_ID: ${{ secrets.VITE_ADMOB_BANNER_UNIT_ID }}
+          VITE_ADMOB_TESTING_DEVICES: ${{ secrets.VITE_ADMOB_TESTING_DEVICES }}
+        run: |
+          if [ "${{ inputs.admob_mode }}" = "production" ] && [ -z "${VITE_ADMOB_BANNER_UNIT_ID}" ]; then
+            echo "::error::VITE_ADMOB_BANNER_UNIT_ID secret is required when admob_mode=production."
+            exit 1
+          fi
+          npm run build
+
+      - name: Sync Capacitor Android project
+        run: npx cap sync android
+
+      - name: Configure Firebase google-services.json (if secret is set)
+        env:
+          ANDROID_GOOGLE_SERVICES_JSON: ${{ secrets.ANDROID_GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "${ANDROID_GOOGLE_SERVICES_JSON}" ]; then
+            printf '%s' "${ANDROID_GOOGLE_SERVICES_JSON}" > android/app/google-services.json
+            echo "google-services.json configured from GitHub Secret."
+          else
+            echo "::warning::ANDROID_GOOGLE_SERVICES_JSON secret not set. Build continues without google-services.json (FCM push notifications will be disabled at runtime)."
+          fi
+
+      - name: Configure Android App ID for AdMob (if production secret is set)
+        env:
+          ANDROID_ADMOB_APP_ID: ${{ secrets.ANDROID_ADMOB_APP_ID }}
+        run: |
+          if [ "${{ inputs.admob_mode }}" = "production" ]; then
+            if ! echo "${ANDROID_ADMOB_APP_ID}" | grep -Eq '^ca-app-pub-[0-9]{16}~[0-9]{10}$'; then
+              echo "::error::ANDROID_ADMOB_APP_ID must match ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY."
+              exit 1
+            fi
+            if echo "${ANDROID_ADMOB_APP_ID}" | grep -q "^ca-app-pub-3940256099942544"; then
+              echo "::error::Valid real ANDROID_ADMOB_APP_ID secret is required when admob_mode=production (test App ID rejected)."
+              exit 1
+            fi
+            sed -i "s|ca-app-pub-3940256099942544~3347511713|${ANDROID_ADMOB_APP_ID}|g" android/app/src/main/res/values/strings.xml
+            echo "Production AdMob App ID injected into strings.xml."
+          else
+            echo "Keeping official Google test AdMob App ID (admob_mode=test)."
+          fi
+
+      - name: Configure Release Signing (if keystore secrets are set)
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "${ANDROID_KEYSTORE_BASE64}" ] && [ -n "${ANDROID_KEYSTORE_PASSWORD}" ] && [ -n "${ANDROID_KEY_ALIAS}" ] && [ -n "${ANDROID_KEY_PASSWORD}" ]; then
+            KEYSTORE_PATH="${RUNNER_TEMP}/telltv-upload.jks"
+            printf '%s' "${ANDROID_KEYSTORE_BASE64}" | base64 --decode > "${KEYSTORE_PATH}"
+            cat <<EOF > android/keystore.properties
+          storeFile=${KEYSTORE_PATH}
+          storePassword=${ANDROID_KEYSTORE_PASSWORD}
+          keyAlias=${ANDROID_KEY_ALIAS}
+          keyPassword=${ANDROID_KEY_PASSWORD}
+          EOF
+            echo "Release signing configured from GitHub Secrets."
+          else
+            echo "::warning::Signing secrets missing. Building an unsigned release AAB for build verification only (not uploadable to Google Play until signed)."
+          fi
+
+      - name: Build Android Release AAB (bundleRelease)
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon bundleRelease
+
+      - name: Upload AAB Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: telltv-android-release-aab-${{ inputs.admob_mode }}
+          path: android/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Clean up sensitive temporary files
+        if: always()
+        run: |
+          rm -f android/keystore.properties android/app/google-services.json "${RUNNER_TEMP}/telltv-upload.jks"

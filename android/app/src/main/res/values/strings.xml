@@ -4,4 +4,6 @@
     <string name="title_activity_main">Tell TV</string>
     <string name="package_name">com.delaguilacorp.telltv</string>
     <string name="custom_url_scheme">com.delaguilacorp.telltv</string>
+    <!-- TODO(production): Replace with real AdMob App ID (ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY) before Google Play release -->
+    <string name="admob_app_id">ca-app-pub-3940256099942544~3347511713</string>
 </resources>

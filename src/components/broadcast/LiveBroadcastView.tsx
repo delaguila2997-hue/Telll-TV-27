@@ -13,6 +13,11 @@ import {
 } from 'lucide-react';
 import { apiRequest } from '../../lib/api';
 import { resolveApiUrl } from '../../lib/runtimeConfig';
+import {
+  getAdMobState,
+  openAdPrivacyOptionsForm,
+  subscribeAdMobState,
+} from '../../lib/ads/admobService';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { TELLTV_LOGO_SRC } from '../TellTvLogo';
@@ -56,6 +61,15 @@ export function LiveBroadcastView({
 }: LiveBroadcastViewProps) {
   const { t } = useLanguage();
   const { authReady, firebaseUser, isAdmin } = useAuth();
+  const [privacyOptionsRequired, setPrivacyOptionsRequired] = useState(
+    () => getAdMobState().privacyOptionsRequired,
+  );
+
+  useEffect(() => {
+    return subscribeAdMobState((next) => {
+      setPrivacyOptionsRequired(next.privacyOptionsRequired);
+    });
+  }, []);
 
   if (!authReady) {
     return (
@@ -128,6 +142,17 @@ export function LiveBroadcastView({
               <span>{t.broadcast.viewAvailableSlots}</span>
             </button>
           </div>
+          {privacyOptionsRequired && (
+            <div className="relative pt-1">
+              <button
+                type="button"
+                onClick={() => void openAdPrivacyOptionsForm()}
+                className="text-xs text-zinc-400 hover:text-zinc-200 underline underline-offset-4 transition-colors"
+              >
+                {t.settings.adPrivacyOptionsBtn}
+              </button>
+            </div>
+          )}
         </section>
       </div>
     );

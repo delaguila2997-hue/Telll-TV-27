@@ -19,3 +19,10 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# Google Mobile Ads (AdMob) & UMP keep rules for release builds when minifyEnabled=true
+-keep class com.google.android.gms.ads.** { *; }
+-keep class com.google.android.ump.** { *; }
+-keep class com.getcapacitor.community.admob.** { *; }
+-dontwarn com.google.android.gms.ads.**
+

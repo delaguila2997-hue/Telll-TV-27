@@ -41,6 +41,11 @@ import { COUNTRY_DIAL_CODES, validateInternationalPhone } from '../../shared/cou
 import { CURRENT_TERMS_VERSION } from '../../shared/terms';
 import { LEGAL_POLICIES, type LegalPolicyId } from '../../shared/legalPolicies';
 import type { NotificationItem } from '../../types/telltv';
+import {
+  getAdMobState,
+  openAdPrivacyOptionsForm,
+  subscribeAdMobState,
+} from '../../lib/ads/admobService';
 import { LegalPoliciesMenu, LegalPolicyDocumentView } from './LegalPolicyReader';
 
 interface SettingsModalProps {
@@ -60,13 +65,22 @@ type SettingsSection =
   | 'delete';
 
 export function SettingsModal({ onClose }: SettingsModalProps) {
-  const { authReady, firebaseUser, publicProfile, privateInfo, refreshProfile, logOut } = useAuth();
+  const { authReady, firebaseUser, publicProfile, privateInfo, isAdmin, refreshProfile, logOut } = useAuth();
   const { lang, t, setLanguage } = useLanguage();
   const [section, setSection] = useState<SettingsSection>('menu');
   const [activePolicy, setActivePolicy] = useState<LegalPolicyId | null>(null);
   const [busy, setBusy] = useState(false);
   const [langBusy, setLangBusy] = useState(false);
   const [msg, setMsg] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
+  const [adPrivacyRequired, setAdPrivacyRequired] = useState(
+    () => getAdMobState().privacyOptionsRequired,
+  );
+
+  useEffect(() => {
+    return subscribeAdMobState((next) => {
+      setAdPrivacyRequired(next.privacyOptionsRequired);
+    });
+  }, []);
 
   // Username change
   const [newUsername, setNewUsername] = useState(publicProfile?.username || '');
@@ -712,6 +726,21 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
             >
               {busy ? t.common.saving : t.settings.savePrivacyBtn}
             </button>
+            {!isAdmin && adPrivacyRequired && (
+              <button
+                type="button"
+                disabled={busy}
+                onClick={async () => {
+                  const res = await openAdPrivacyOptionsForm();
+                  if (!res.ok) {
+                    setMsg({ type: 'err', text: res.error || t.settings.adPrivacyOptionsError });
+                  }
+                }}
+                className="w-full min-h-[44px] rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 text-xs font-semibold"
+              >
+                {t.settings.adPrivacyOptionsBtn}
+              </button>
+            )}
           </div>
         )}
 

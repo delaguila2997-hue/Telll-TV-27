@@ -44,6 +44,7 @@ import type {
   VideoItem,
 } from '../../types/telltv';
 import { getSeedVideo, listActiveSeedVideoIds } from '../../lib/p2p/p2pSeedStore';
+import { useSuppressAdBanner } from '../../lib/ads/admobService';
 import { VideoUploadModal } from './VideoUploadModal';
 
 interface AvailableSlotItem {
@@ -230,6 +231,9 @@ export function TurnosView({
 
   const prevStatusByResvRef = useRef<Map<string, UploadQueueStatusCode>>(new Map());
   const swRegisteredRef = useRef(false);
+
+  useSuppressAdBanner('turnos-upload-modal', Boolean(uploadTarget));
+  useSuppressAdBanner('turnos-preview-modal', Boolean(previewVideo));
 
   useEffect(() => {
     setPreviewError(false);

@@ -13,6 +13,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { translateVideoStatusLabel } from '../../shared/i18n';
 import { getSeedVideo, listActiveSeedVideoIds } from '../../lib/p2p/p2pSeedStore';
+import { useSuppressAdBanner } from '../../lib/ads/admobService';
 import type { PublicUserProfile, VideoItem } from '../../types/telltv';
 import { SettingsModal } from './SettingsModal';
 
@@ -51,6 +52,9 @@ export function ProfileView({ targetUid, onBackFromVisitor, onRequireLogin }: Pr
   const [previewError, setPreviewError] = useState(false);
   const [failedAvatarUrl, setFailedAvatarUrl] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
+
+  useSuppressAdBanner('profile-settings-modal', settingsOpen);
+  useSuppressAdBanner('profile-preview-modal', Boolean(previewVideo));
 
   useEffect(() => {
     setPreviewError(false);
