@@ -6,3 +6,10 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Android signing secrets (NEVER commit private keys or encoded keystores)
+*.jks
+*.keystore
+keystore.properties
+*.b64
+upload-keystore*
