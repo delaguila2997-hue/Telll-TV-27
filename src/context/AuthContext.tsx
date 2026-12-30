@@ -9,12 +9,16 @@ import {
   type ReactNode,
 } from 'react';
 import {
+  GoogleAuthProvider,
   onIdTokenChanged,
+  signInWithCredential,
   signInWithEmailAndPassword,
   signInWithPopup,
   signOut,
   type User,
 } from 'firebase/auth';
+import { FirebaseAuthentication } from '@capacitor-firebase/authentication';
+import { isNativeAndroid } from '../lib/android/capacitorBridge';
 import {
   doc,
   getDoc,
@@ -619,6 +623,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 
   const signInGoogle = useCallback(async () => {
+    if (isNativeAndroid()) {
+      // Google account selection runs in Android's native Credential Manager,
+      // then the returned Google ID token signs into the existing Firebase JS Auth
+      // instance used by Firestore, Storage and the Tell TV API.
+      const result = await FirebaseAuthentication.signInWithGoogle({ skipNativeAuth: true });
+      const idToken = result.credential?.idToken;
+      if (!idToken) {
+        throw new Error('Google Sign-In did not return an ID token. Check the Android Firebase configuration and SHA-1 certificate.');
+      }
+      const credential = GoogleAuthProvider.credential(idToken);
+      await signInWithCredential(auth, credential);
+      return;
+    }
+
+    // Keep the existing browser flow unchanged.
     await signInWithPopup(auth, googleProvider);
   }, []);
 
