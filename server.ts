@@ -114,7 +114,10 @@ import {
 const execFileAsync = promisify(execFile);
 
 const PORT = Math.max(1, Number(process.env.PORT || 3000) || 3000);
-const AUTHORIZED_CREATOR_EMAIL = 'delaguila2997@gmail.com';
+const AUTHORIZED_CREATOR_EMAILS = new Set([
+  'delaguila2997@gmail.com',
+  'josedelmm97@gmail.com',
+]);
 const TOKENS_SYSTEM_ENABLED = false;
 const VIDEO_MODERATION_ENABLED = false;
 const MAX_VIDEO_BYTES = 2 * 1024 * 1024 * 1024; // 2 GB streaming raw intake safety ceiling (compressed before Supabase)
@@ -831,7 +834,7 @@ function isUserAdmin(user: VerifiedFirebaseUser): boolean {
   return Boolean(
     user.emailVerified &&
       user.email &&
-      user.email.trim().toLowerCase() === AUTHORIZED_CREATOR_EMAIL,
+      AUTHORIZED_CREATOR_EMAILS.has(user.email.trim().toLowerCase()),
   );
 }
 
@@ -2410,7 +2413,7 @@ export async function createTellTvApp(options: TellTvAppOptions = {}): Promise<{
     if (getExemptUidAllowlist().has(uid)) return true;
     const entry = tellDb.getAuthByUid(uid);
     if (!entry || entry.status === 'deleted') return false;
-    return entry.email.trim().toLowerCase() === AUTHORIZED_CREATOR_EMAIL;
+    return AUTHORIZED_CREATOR_EMAILS.has(entry.email.trim().toLowerCase());
   };
 
   const isSlotStillValidForQueue = (cycleId: string, segmentNumber: number, nowMsOverride?: number): boolean => {
