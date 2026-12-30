@@ -46,7 +46,10 @@ import { normalizeLanguage, type Language } from '../shared/i18n';
 import { useLanguage } from './LanguageContext';
 import type { PrivateUserInfo, PublicUserProfile } from '../types/telltv';
 
-const AUTHORIZED_CREATOR_EMAIL = 'delaguila2997@gmail.com';
+const AUTHORIZED_CREATOR_EMAILS = new Set([
+  'delaguila2997@gmail.com',
+  'josedelmm97@gmail.com',
+]);
 
 export interface CompleteRegistrationPayload {
   fullName: string;
@@ -190,7 +193,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       const exclusiveAdminFlag =
         Boolean(user.emailVerified) &&
-        user.email?.trim().toLowerCase() === AUTHORIZED_CREATOR_EMAIL;
+        AUTHORIZED_CREATOR_EMAILS.has(user.email?.trim().toLowerCase() || '');
       setIsAdmin(exclusiveAdminFlag);
 
       const seq = ++loadSeqRef.current;
