@@ -627,7 +627,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // Google account selection runs in Android's native Credential Manager,
       // then the returned Google ID token signs into the existing Firebase JS Auth
       // instance used by Firestore, Storage and the Tell TV API.
-      const result = await FirebaseAuthentication.signInWithGoogle({ skipNativeAuth: true });
+      const result = await FirebaseAuthentication.signInWithGoogle({
+        skipNativeAuth: true,
+        useCredentialManager: false,
+      });
       const idToken = result.credential?.idToken;
       if (!idToken) {
         throw new Error('Google Sign-In did not return an ID token. Check the Android Firebase configuration and SHA-1 certificate.');
