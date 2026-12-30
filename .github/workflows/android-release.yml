@@ -2,6 +2,9 @@
 name: Android Release APK and AAB (Manual)
 
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
     inputs:
       admob_mode:
@@ -56,8 +59,11 @@ jobs:
       - name: Setup Gradle cache
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Update npm lockfile for the pinned native auth plugin
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund --legacy-peer-deps
+
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --legacy-peer-deps
 
       - name: TypeScript check
         run: npm run lint
@@ -68,7 +74,7 @@ jobs:
           VITE_WS_SIGNAL_URL: ${{ secrets.VITE_WS_SIGNAL_URL }}
           VITE_FIREBASE_VAPID_KEY: ${{ secrets.VITE_FIREBASE_VAPID_KEY }}
           VITE_FIREBASE_APP_CHECK_SITE_KEY: ${{ secrets.VITE_FIREBASE_APP_CHECK_SITE_KEY }}
-          VITE_ADMOB_MODE: ${{ inputs.admob_mode }}
+          VITE_ADMOB_MODE: ${{ inputs.admob_mode || 'test' }}
           VITE_ADMOB_BANNER_UNIT_ID: ${{ secrets.VITE_ADMOB_BANNER_UNIT_ID }}
           VITE_ADMOB_TESTING_DEVICES: ${{ secrets.VITE_ADMOB_TESTING_DEVICES }}
         run: |
@@ -117,7 +123,7 @@ jobs:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-          REQUIRE_SIGNED: ${{ inputs.require_signed }}
+          REQUIRE_SIGNED: ${{ inputs.require_signed || true }}
         run: |
           MISSING=""
           [ -z "$ANDROID_KEYSTORE_BASE64" ] && MISSING="$MISSING ANDROID_KEYSTORE_BASE64"
