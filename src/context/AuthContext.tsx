@@ -630,8 +630,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       let result;
       try {
         result = await FirebaseAuthentication.signInWithGoogle({
+          // Use Android Credential Manager (the supported current Google sign-in flow).
+          // Keep native Firebase auth skipped so the returned ID token is exchanged
+          // by the existing Firebase JavaScript Auth instance below.
           skipNativeAuth: true,
-          useCredentialManager: false,
+          useCredentialManager: true,
         });
       } catch (err) {
         const detail = err && typeof err === 'object' ? err as Record<string, unknown> : {};
