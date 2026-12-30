@@ -99,7 +99,7 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: |
           KEYSTORE_PATH="${RUNNER_TEMP}/telltv-firebase-sha1.jks"
-          printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d '\\r\\n\\t ' | base64 --decode > "$KEYSTORE_PATH"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d '\r\n\t ' | base64 --decode > "$KEYSTORE_PATH"
           keytool -list -v -keystore "$KEYSTORE_PATH" -storepass:env ANDROID_KEYSTORE_PASSWORD -alias "$ANDROID_KEY_ALIAS" | awk '/SHA1:/{print "Firebase Android release SHA-1: " $2; found=1} END {if (!found) exit 1}'
           rm -f "$KEYSTORE_PATH"
 
