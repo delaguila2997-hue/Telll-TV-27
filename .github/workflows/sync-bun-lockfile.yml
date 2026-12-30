@@ -1,0 +1,38 @@
+name: Sync Bun lockfile
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-lockfile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Bun 1.5.0
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+
+      - name: Regenerate bun.lock from package.json
+        run: bun install
+
+      - name: Verify frozen lockfile
+        run: bun install --frozen-lockfile
+
+      - name: Commit bun.lock if changed
+        run: |
+          if git diff --quiet -- bun.lock; then
+            echo "bun.lock is already synchronized."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bun.lock
+          git commit -m "chore: sync bun lockfile"
+          git push
