@@ -143,6 +143,7 @@ jobs:
           const requiredCerts = [
             { label: "Google Play App Signing", sha1: "B42C1EEB1B2583F9B63A7CCBF5B0360E9B3E2AB7" },
             { label: "upload keystore", sha1: "12FCEABCDD7E2BCED3E62029C33397AB98450FC8" },
+            { label: "Google deployment certificate", sha1: "BC18992CABD8E248A371EF1A9B8C8799CDC21BA0" },
           ];
           const androidClients = oauthClients.filter(c =>
             Number(c.client_type) === 1 &&
@@ -157,7 +158,7 @@ jobs:
             console.error("::error::Firebase google-services.json is missing Android OAuth client certificate(s): " + missingCerts.map(c => c.label).join(", ") + ". In Firebase Project Settings > Your apps > Tell TV Android, add the missing SHA-1 fingerprints, then download the updated google-services.json and replace the ANDROID_GOOGLE_SERVICES_JSON GitHub secret.");
             process.exit(1);
           }
-          console.log("Firebase package, web OAuth client, and both Android certificate fingerprints validated. Client IDs are not printed.");
+          console.log("Firebase package, web OAuth client, and all three Android certificate fingerprints validated. Client IDs are not printed.");
           NODE
 
       - name: Configure production AdMob App ID
