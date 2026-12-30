@@ -113,7 +113,31 @@ jobs:
             echo "::error::Missing ANDROID_GOOGLE_SERVICES_JSON. Native Google sign-in requires the Firebase Android configuration file."
             exit 1
           fi
-          node -e 'const fs=require("fs"); const p="android/app/google-services.json"; const j=JSON.parse(fs.readFileSync(p,"utf8")); const pkg=j.client?.[0]?.client_info?.android_client_info?.package_name; if(pkg!=="com.delaguilacorp.telltv") { console.error("::error::google-services.json package name does not match Tell TV."); process.exit(1); }'
+          node <<'NODE'
+          const fs = require("fs");
+          const p = "android/app/google-services.json";
+          let j;
+          try {
+            j = JSON.parse(fs.readFileSync(p, "utf8"));
+          } catch {
+            console.error("::error::google-services.json is not valid JSON.");
+            process.exit(1);
+          }
+          const app = (j.client || []).find(
+            c => c.client_info?.android_client_info?.package_name === "com.delaguilacorp.telltv"
+          );
+          if (!app) {
+            console.error("::error::google-services.json has no Android client for Tell TV package com.delaguilacorp.telltv.");
+            process.exit(1);
+          }
+          const oauthClients = app.oauth_client || [];
+          const webClient = oauthClients.find(c => Number(c.client_type) === 3 && typeof c.client_id === "string" && c.client_id.endsWith(".apps.googleusercontent.com"));
+          if (!webClient) {
+            console.error("::error::Firebase config is missing the OAuth web client (client_type 3) for Tell TV. Add/verify the Web application OAuth client in Firebase, then download a fresh google-services.json.");
+            process.exit(1);
+          }
+          console.log("Firebase Android package and OAuth web client checks passed. Client ID is not printed.");
+          NODE
 
       - name: Configure production AdMob App ID
         if: github.event_name == 'workflow_dispatch' && inputs.admob_mode == 'production'
