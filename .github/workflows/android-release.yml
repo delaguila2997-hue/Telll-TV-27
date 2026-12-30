@@ -99,11 +99,13 @@ jobs:
           if [ -n "$ANDROID_GOOGLE_SERVICES_JSON" ]; then
             printf '%s' "$ANDROID_GOOGLE_SERVICES_JSON" > android/app/google-services.json
           else
-            echo "::warning::Firebase configuration not provided."
+            echo "::error::Missing ANDROID_GOOGLE_SERVICES_JSON. Native Google sign-in requires the Firebase Android configuration file."
+            exit 1
           fi
+          node -e 'const fs=require("fs"); const p="android/app/google-services.json"; const j=JSON.parse(fs.readFileSync(p,"utf8")); const pkg=j.client?.[0]?.client_info?.android_client_info?.package_name; if(pkg!=="com.delaguilacorp.telltv") { console.error("::error::google-services.json package name does not match Tell TV."); process.exit(1); }'
 
       - name: Configure production AdMob App ID
-        if: inputs.admob_mode == 'production'
+        if: github.event_name == 'workflow_dispatch' && inputs.admob_mode == 'production'
         env:
           ANDROID_ADMOB_APP_ID: ${{ secrets.ANDROID_ADMOB_APP_ID }}
         run: |
