@@ -627,16 +627,40 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // Google account selection runs in Android's native Credential Manager,
       // then the returned Google ID token signs into the existing Firebase JS Auth
       // instance used by Firestore, Storage and the Tell TV API.
-      const result = await FirebaseAuthentication.signInWithGoogle({
-        skipNativeAuth: true,
-        useCredentialManager: false,
-      });
+      let result;
+      try {
+        result = await FirebaseAuthentication.signInWithGoogle({
+          skipNativeAuth: true,
+          useCredentialManager: false,
+        });
+      } catch (err) {
+        const detail = err && typeof err === 'object' ? err as Record<string, unknown> : {};
+        console.error('[TELLTV-GOOGLE-AUTH] native Google sign-in failed', {
+          code: typeof detail.code === 'string' ? detail.code : 'unknown',
+          message: err instanceof Error ? err.message : String(err),
+        });
+        throw err;
+      }
+
       const idToken = result.credential?.idToken;
       if (!idToken) {
+        console.error('[TELLTV-GOOGLE-AUTH] native sign-in returned no ID token', {
+          hasCredential: Boolean(result.credential),
+        });
         throw new Error('Google Sign-In did not return an ID token. Check the Android Firebase configuration and SHA-1 certificate.');
       }
-      const credential = GoogleAuthProvider.credential(idToken);
-      await signInWithCredential(auth, credential);
+
+      try {
+        const credential = GoogleAuthProvider.credential(idToken);
+        await signInWithCredential(auth, credential);
+      } catch (err) {
+        const detail = err && typeof err === 'object' ? err as Record<string, unknown> : {};
+        console.error('[TELLTV-GOOGLE-AUTH] Firebase credential sign-in failed', {
+          code: typeof detail.code === 'string' ? detail.code : 'unknown',
+          message: err instanceof Error ? err.message : String(err),
+        });
+        throw err;
+      }
       return;
     }
 
