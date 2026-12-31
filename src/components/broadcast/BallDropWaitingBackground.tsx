@@ -27,27 +27,73 @@ export function BallDropWaitingBackground() {
       segments = [];
       const rowGap = Math.max(155, width * 0.47);
       const rowCount = Math.ceil(height / rowGap) + 2;
+      const line = (ax: number, ay: number, bx: number, by: number) => {
+        segments.push({ ax, ay, bx, by });
+      };
+      const curve = (startX: number, startY: number, controlX: number, controlY: number, endX: number, endY: number) => {
+        let previous = { x: startX, y: startY };
+        for (let step = 1; step <= 22; step += 1) {
+          const t = step / 22;
+          const inv = 1 - t;
+          const point = {
+            x: inv * inv * startX + 2 * inv * t * controlX + t * t * endX,
+            y: inv * inv * startY + 2 * inv * t * controlY + t * t * endY,
+          };
+          line(previous.x, previous.y, point.x, point.y);
+          previous = point;
+        }
+      };
+      const addX = (cx: number, cy: number, size: number) => {
+        line(cx - size, cy - size, cx + size, cy + size);
+        line(cx - size, cy + size, cx + size, cy - size);
+      };
+      const addV = (cx: number, cy: number, size: number) => {
+        line(cx - size, cy - size * 0.65, cx, cy + size * 0.65);
+        line(cx, cy + size * 0.65, cx + size, cy - size * 0.65);
+      };
+      const addZigzag = (cx: number, cy: number, size: number) => {
+        line(cx - size * 1.5, cy - size * 0.55, cx - size * 0.5, cy + size * 0.55);
+        line(cx - size * 0.5, cy + size * 0.55, cx + size * 0.5, cy - size * 0.55);
+        line(cx + size * 0.5, cy - size * 0.55, cx + size * 1.5, cy + size * 0.55);
+      };
+
       for (let row = -1; row < rowCount; row += 1) {
         const y = row * rowGap + 90;
         const gapCenter = width * (row % 2 === 0 ? 0.52 : 0.34);
         const gap = Math.max(38, width * 0.12);
         const leftEnd = gapCenter - gap;
         const rightStart = gapCenter + gap;
-        const curve = (startX: number, startY: number, controlX: number, controlY: number, endX: number, endY: number) => {
-          let previous = { x: startX, y: startY };
-          for (let step = 1; step <= 22; step += 1) {
-            const t = step / 22;
-            const inv = 1 - t;
-            const point = {
-              x: inv * inv * startX + 2 * inv * t * controlX + t * t * endX,
-              y: inv * inv * startY + 2 * inv * t * controlY + t * t * endY,
-            };
-            segments.push({ ax: previous.x, ay: previous.y, bx: point.x, by: point.y });
-            previous = point;
-          }
-        };
         curve(-18, y, width * 0.08, y + rowGap * 0.8, leftEnd, y + rowGap * 0.58);
         curve(rightStart, y + rowGap * 0.58, width * 0.92, y + rowGap * 0.8, width + 18, y);
+
+        // Varied, solid-black pinball obstacles: Xs, angled bumpers, V shapes,
+        // and zigzag deflectors. Their line segments also participate in physics.
+        const obstacleY = y + rowGap * 0.27;
+        const obstacleSize = Math.max(15, Math.min(27, width * 0.075));
+        const leftX = width * 0.24;
+        const rightX = width * 0.76;
+        switch (Math.abs(row) % 4) {
+          case 0:
+            addX(leftX, obstacleY, obstacleSize);
+            addX(rightX, obstacleY + rowGap * 0.12, obstacleSize);
+            line(width * 0.43, obstacleY + rowGap * 0.35, width * 0.58, obstacleY - rowGap * 0.02);
+            break;
+          case 1:
+            addV(width * 0.5, obstacleY, obstacleSize * 1.25);
+            line(width * 0.16, obstacleY + rowGap * 0.12, width * 0.34, obstacleY - rowGap * 0.08);
+            line(width * 0.66, obstacleY - rowGap * 0.08, width * 0.84, obstacleY + rowGap * 0.12);
+            break;
+          case 2:
+            addZigzag(width * 0.5, obstacleY, obstacleSize * 1.15);
+            addX(width * 0.2, obstacleY + rowGap * 0.18, obstacleSize * 0.8);
+            addX(width * 0.8, obstacleY - rowGap * 0.04, obstacleSize * 0.8);
+            break;
+          default:
+            line(width * 0.12, obstacleY, width * 0.39, obstacleY + rowGap * 0.12);
+            line(width * 0.61, obstacleY + rowGap * 0.12, width * 0.88, obstacleY);
+            addV(width * 0.5, obstacleY + rowGap * 0.2, obstacleSize);
+            break;
+        }
       }
     };
 
@@ -61,6 +107,16 @@ export function BallDropWaitingBackground() {
         r: radius,
         color: colors[Math.floor(Math.random() * colors.length)],
       });
+    };
+
+    // Reuse each ball when it exits the bottom: the visible population stays
+    // constant without repeatedly allocating and deleting physics objects.
+    const recycleBall = (ball: (typeof balls)[number]) => {
+      ball.x = ball.r + Math.random() * Math.max(1, width - ball.r * 2);
+      ball.y = -ball.r - Math.random() * 70;
+      ball.vx = (Math.random() - 0.5) * 55;
+      ball.vy = 0;
+      ball.color = colors[Math.floor(Math.random() * colors.length)];
     };
 
     const resize = () => {
@@ -126,13 +182,9 @@ export function BallDropWaitingBackground() {
         }
       }
 
-      for (let i = balls.length - 1; i >= 0; i -= 1) {
-        if (balls[i].y > height + 20) {
-          balls.splice(i, 1);
-          spawnBall();
-        }
+      for (const ball of balls) {
+        if (ball.y > height + 20) recycleBall(ball);
       }
-      while (balls.length < maxBalls) spawnBall();
 
       context.fillStyle = '#b99a38';
       context.fillRect(0, 0, width, height);
