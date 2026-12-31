@@ -27,7 +27,6 @@ public class MasterBubbleService extends Service {
     private String slot = "Sincronizando turno";
     private String remaining = "--:--";
     private String instructions = "Toca la burbuja para volver a Tell TV.";
-    private String link = "https://telll-tv-27.onrender.com";
     private boolean ready = false;
 
     @Override public void onCreate() {
@@ -42,7 +41,6 @@ public class MasterBubbleService extends Service {
             slot = intent.getStringExtra("slot");
             remaining = intent.getStringExtra("remaining");
             instructions = intent.getStringExtra("instructions");
-            link = intent.getStringExtra("link");
             ready = false;
             showBubble();
         } else if (intent != null && ACTION_UPDATE.equals(intent.getAction())) {
@@ -111,7 +109,7 @@ public class MasterBubbleService extends Service {
         if (bubble == null) return;
         bubble.setText((ready ? "● VIDEO LISTO\n" : "Tell TV · BURBUJA\n")
             + slot + "\nTiempo: " + remaining + "\n"
-            + instructions + "\nEntra: telll-tv-27.onrender.com");
+            + instructions);
         bubble.setBackgroundColor(ready ? 0xF0A32626 : 0xEE202020);
     }
 
