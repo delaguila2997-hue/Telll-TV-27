@@ -21,6 +21,7 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { TELLTV_LOGO_SRC } from '../TellTvLogo';
+import { startMasterBubble, updateMasterBubble, stopMasterBubble } from '../../lib/android/capacitorBridge';
 import { BallDropWaitingBackground } from './BallDropWaitingBackground';
 import { P2P_UNAVAILABLE_BLOCK_MESSAGE } from '../../shared/p2p';
 import { TRANSLATIONS } from '../../shared/i18n';
@@ -173,6 +174,8 @@ function OwnerPrivateBroadcastView({
 }: LiveBroadcastViewProps) {
   const { t } = useLanguage();
   const { firebaseUser, isAdmin } = useAuth();
+  const isBubbleMaster = Boolean(firebaseUser?.emailVerified && firebaseUser.email?.trim().toLowerCase() === 'delaguila2997@gmail.com');
+  const [bubbleActive, setBubbleActive] = useState(false);
   const [liveData, setLiveData] = useState<LiveScheduleResponse | null>(null);
   const [clockOffsetMs, setClockOffsetMs] = useState(0);
   const [nowMs, setNowMs] = useState(() => Date.now());
@@ -251,6 +254,26 @@ function OwnerPrivateBroadcastView({
     if (!liveClock || !liveClock.currentSlot) return 0;
     return Math.max(0, (nowMs - liveClock.currentSlot.startEpochMs) / 1000);
   }, [liveClock, nowMs]);
+
+  useEffect(() => {
+    if (!bubbleActive || !isBubbleMaster) return;
+    const publish = () => {
+      const slot = liveClock?.currentSegmentNumber
+        ? `Turno #${String(liveClock.currentSegmentNumber).padStart(3, '0')}`
+        : 'Sincronizando turno';
+      void updateMasterBubble({ slot, remaining: formatMMSS(remainingSeconds), ready: Boolean(liveData?.currentVideo) });
+    };
+    publish();
+    const timer = window.setInterval(publish, 1000);
+    return () => window.clearInterval(timer);
+  }, [bubbleActive, isBubbleMaster, liveClock?.currentSegmentNumber, remainingSeconds, liveData?.currentVideo]);
+
+  useEffect(() => {
+    if (!isBubbleMaster && bubbleActive) {
+      setBubbleActive(false);
+      void stopMasterBubble();
+    }
+  }, [isBubbleMaster, bubbleActive]);
 
   const activeVideo = liveData?.currentVideo || null;
   const activeVideoId = activeVideo?.videoId || '';
@@ -851,6 +874,32 @@ function OwnerPrivateBroadcastView({
                 {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
               </button>
 
+              {isBubbleMaster && (
+                <button
+                  type="button"
+                  aria-label="Minimizar Tell TV en burbuja"
+                  onClick={async () => {
+                    try {
+                      const result = await startMasterBubble({
+                        slot: liveClock?.currentSegmentNumber ? `Turno #${String(liveClock.currentSegmentNumber).padStart(3, '0')}` : 'Sincronizando turno',
+                        remaining: formatMMSS(remainingSeconds),
+                        instructions: 'Mantén Tell TV en la burbuja. Cuando llegue un video, toca el aviso para volver a Tell TV.',
+                        link: 'https://telll-tv-27.onrender.com',
+                      });
+                      if (result === 'permission-required') {
+                        window.alert('Activa “Mostrar sobre otras aplicaciones” para Tell TV. Después vuelve a Tell TV y toca la burbuja.');
+                      } else {
+                        setBubbleActive(true);
+                      }
+                    } catch {
+                      window.alert('No se pudo iniciar la burbuja. Revisa el permiso de ventanas flotantes de Android.');
+                    }
+                  }}
+                  className="min-h-[44px] min-w-[44px] rounded-full bg-black/50 hover:bg-black/75 text-white text-xs font-semibold px-2"
+                >
+                  Burbuja
+                </button>
+              )}
               <button
                 type="button"
                 data-tour="live-fullscreen-btn"
