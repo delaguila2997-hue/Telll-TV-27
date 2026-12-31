@@ -30,19 +30,6 @@ export function BallDropWaitingBackground() {
       const line = (ax: number, ay: number, bx: number, by: number) => {
         segments.push({ ax, ay, bx, by });
       };
-      const curve = (startX: number, startY: number, controlX: number, controlY: number, endX: number, endY: number) => {
-        let previous = { x: startX, y: startY };
-        for (let step = 1; step <= 22; step += 1) {
-          const t = step / 22;
-          const inv = 1 - t;
-          const point = {
-            x: inv * inv * startX + 2 * inv * t * controlX + t * t * endX,
-            y: inv * inv * startY + 2 * inv * t * controlY + t * t * endY,
-          };
-          line(previous.x, previous.y, point.x, point.y);
-          previous = point;
-        }
-      };
       const addX = (cx: number, cy: number, size: number) => {
         line(cx - size, cy - size, cx + size, cy + size);
         line(cx - size, cy + size, cx + size, cy - size);
@@ -59,40 +46,35 @@ export function BallDropWaitingBackground() {
 
       for (let row = -1; row < rowCount; row += 1) {
         const y = row * rowGap + 90;
-        const gapCenter = width * (row % 2 === 0 ? 0.52 : 0.34);
-        const gap = Math.max(38, width * 0.12);
-        const leftEnd = gapCenter - gap;
-        const rightStart = gapCenter + gap;
-        curve(-18, y, width * 0.08, y + rowGap * 0.8, leftEnd, y + rowGap * 0.58);
-        curve(rightStart, y + rowGap * 0.58, width * 0.92, y + rowGap * 0.8, width + 18, y);
+        const obstacleY = y + rowGap * 0.24;
+        const s = Math.max(22, Math.min(38, width * 0.105));
+        const left = width * 0.22;
+        const center = width * 0.5;
+        const right = width * 0.78;
 
-        // Ramp layout inspired by the user's sketch: open diagonal rails and
-        // broad curved ramps, with gaps so balls can keep progressing downward.
-        const obstacleY = y + rowGap * 0.27;
-        const obstacleSize = Math.max(15, Math.min(27, width * 0.075));
-        const leftX = width * 0.24;
-        const rightX = width * 0.76;
+        // Only straight ramps and X-shaped deflectors, matching the sketch.
+        // Open spacing avoids pockets where a ball could remain trapped.
         switch (Math.abs(row) % 4) {
           case 0:
-            addX(leftX, obstacleY, obstacleSize);
-            addX(rightX, obstacleY + rowGap * 0.12, obstacleSize);
-            curve(width * 0.42, obstacleY + rowGap * 0.3, width * 0.49, obstacleY + rowGap * 0.08, width * 0.58, obstacleY + rowGap * 0.02);
+            addX(left, obstacleY, s * 0.78);
+            addX(right, obstacleY + rowGap * 0.08, s * 0.78);
+            line(center - s * 1.7, obstacleY + rowGap * 0.46, center + s * 1.5, obstacleY + rowGap * 0.18);
             break;
           case 1:
-            curve(width * 0.12, obstacleY, width * 0.2, obstacleY + rowGap * 0.18, width * 0.34, obstacleY + rowGap * 0.3);
-            curve(width * 0.72, obstacleY + rowGap * 0.24, width * 0.82, obstacleY + rowGap * 0.02, width * 0.9, obstacleY - rowGap * 0.08);
-            line(width * 0.42, obstacleY + rowGap * 0.34, width * 0.57, obstacleY + rowGap * 0.08);
+            line(width * 0.08, obstacleY, width * 0.31, obstacleY + rowGap * 0.24);
+            line(width * 0.69, obstacleY + rowGap * 0.26, width * 0.91, obstacleY - rowGap * 0.02);
+            addX(center, obstacleY + rowGap * 0.52, s * 0.72);
             break;
           case 2:
-            curve(width * 0.18, obstacleY + rowGap * 0.2, width * 0.08, obstacleY + rowGap * 0.38, width * 0.28, obstacleY + rowGap * 0.58);
-            curve(width * 0.58, obstacleY + rowGap * 0.48, width * 0.76, obstacleY + rowGap * 0.28, width * 0.9, obstacleY + rowGap * 0.04);
-            addX(width * 0.5, obstacleY, obstacleSize * 0.85);
+            addX(left + s * 0.5, obstacleY + rowGap * 0.12, s * 0.72);
+            line(width * 0.54, obstacleY + rowGap * 0.42, width * 0.9, obstacleY + rowGap * 0.12);
+            line(width * 0.1, obstacleY + rowGap * 0.64, width * 0.38, obstacleY + rowGap * 0.86);
             break;
           default:
-            line(width * 0.12, obstacleY, width * 0.34, obstacleY + rowGap * 0.24);
-            curve(width * 0.6, obstacleY + rowGap * 0.36, width * 0.72, obstacleY + rowGap * 0.2, width * 0.84, obstacleY + rowGap * 0.02);
-            curve(width * 0.18, obstacleY + rowGap * 0.52, width * 0.08, obstacleY + rowGap * 0.7, width * 0.32, obstacleY + rowGap * 0.88);
-            line(width * 0.64, obstacleY + rowGap * 0.86, width * 0.9, obstacleY + rowGap * 0.48);
+            line(width * 0.12, obstacleY + rowGap * 0.08, width * 0.38, obstacleY + rowGap * 0.34);
+            addX(right - s * 0.4, obstacleY + rowGap * 0.42, s * 0.72);
+            line(width * 0.18, obstacleY + rowGap * 0.72, width * 0.46, obstacleY + rowGap * 0.48);
+            line(width * 0.58, obstacleY + rowGap * 0.82, width * 0.88, obstacleY + rowGap * 0.58);
             break;
         }
       }
