@@ -62,7 +62,7 @@ import { registerPlugin } from '@capacitor/core';
 interface MasterBubblePlugin {
   hasOverlayPermission(): Promise<{ granted: boolean }>;
   openOverlaySettings(): Promise<void>;
-  startBubble(options: { slot: string; remaining: string; instructions: string; link: string }): Promise<void>;
+  startBubble(options: { slot: string; remaining: string; instructions: string }): Promise<void>;
   updateBubble(options: { slot: string; remaining: string; ready: boolean }): Promise<void>;
   stopBubble(): Promise<void>;
 }
@@ -70,7 +70,7 @@ interface MasterBubblePlugin {
 const MasterBubble = registerPlugin<MasterBubblePlugin>('MasterBubble');
 
 export async function startMasterBubble(options: {
-  slot: string; remaining: string; instructions: string; link: string;
+  slot: string; remaining: string; instructions: string;
 }): Promise<'started' | 'permission-required'> {
   if (!isNativeAndroid()) throw new Error('Android app required');
   const permission = await MasterBubble.hasOverlayPermission();
