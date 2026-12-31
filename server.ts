@@ -2709,6 +2709,82 @@ export async function createTellTvApp(options: TellTvAppOptions = {}): Promise<{
     }
   };
 
+  // Notify only the primary creator account when a participant video enters the broadcast queue.
+  // Reuses the existing FCM registry and Firebase Admin credentials; no client-supplied role is trusted.
+  const notifyPrimaryCreatorVideoQueued = async (video: ServerVideoRecord): Promise<void> => {
+    try {
+      if (!isFcmServerCredentialsConfigured()) return;
+      const creatorRow = tellDb.db
+        .prepare('SELECT uid FROM auth_index WHERE lower(email) = ? LIMIT 1')
+        .get('delaguila2997@gmail.com') as { uid?: string } | undefined;
+      const creatorUid = String(creatorRow?.uid || '').trim();
+      if (!creatorUid || creatorUid === video.ownerId) return;
+
+      const tokens = tellDb.getFcmDeviceTokensByUid(creatorUid).map((device) => device.token);
+      if (tokens.length === 0) return;
+
+      const title = '¡Hay un video en cola en Tell TV!';
+      const body =
+        'Entra al sitio web de Tell TV, sube tu video y enséñalo en el en vivo. ' +
+        'Puedes descargar la aplicación o ingresar a Tell TV desde la web. ' +
+        'Toca esta notificación para regresar a Tell TV.';
+      const tag = `telltv_creator_video_${video.videoId}`;
+      const deepLink = 'https://telll-tv-27.onrender.com/';
+      const payload = {
+        tokens,
+        notification: { title, body },
+        data: {
+          type: 'creator_video_queued',
+          videoId: video.videoId,
+          cycleId: video.cycleId || '',
+          segmentNumber: String(video.segmentNumber || ''),
+          url: '/',
+          tag,
+          title,
+          body,
+        },
+        android: {
+          priority: 'high' as const,
+          notification: {
+            channelId: 'telltv_upload_ready',
+            tag,
+            clickAction: 'FCM_PLUGIN_ACTIVITY',
+          },
+        },
+        webpush: {
+          headers: { Urgency: 'high', TTL: '3600' },
+          fcmOptions: { link: deepLink },
+          notification: {
+            title,
+            body,
+            icon: '/assets/telltv-logo-transparent.png',
+            badge: '/assets/telltv-logo-transparent.png',
+            tag,
+            renotify: false,
+          },
+        },
+        apns: { headers: { 'apns-priority': '10' } },
+      };
+
+      if (options.sendFcmOverride) {
+        await options.sendFcmOverride(payload);
+      } else if (adminApp) {
+        const result = await getMessaging(adminApp).sendEachForMulticast(payload as MulticastMessage);
+        const invalidTokens: string[] = [];
+        result.responses.forEach((response, index) => {
+          const code = String(response.error?.code || '');
+          if (!response.success && INVALID_FCM_TOKEN_ERROR_CODES.has(code)) {
+            invalidTokens.push(tokens[index]);
+          }
+        });
+        if (invalidTokens.length > 0) tellDb.deleteFcmTokensByValues(invalidTokens);
+        if (result.successCount > 0) fcmLastRealSendVerified = true;
+      }
+    } catch (error) {
+      console.warn('[TELLTV-CREATOR-PUSH] No se pudo enviar el aviso privado:', error);
+    }
+  };
+
   const assertReservationUploadAuthorized = (
     authUser: VerifiedFirebaseUser,
     reservationId: string,
@@ -9842,6 +9918,10 @@ export async function createTellTvApp(options: TellTvAppOptions = {}): Promise<{
       );
       return resv;
     });
+
+    if (nextStatus !== 'rejected') {
+      void notifyPrimaryCreatorVideoQueued(videoRecord);
+    }
 
     const supabaseBucketRef =
       resolvedStorageProvider === 'supabase'
