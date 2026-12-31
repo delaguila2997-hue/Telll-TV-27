@@ -21,6 +21,7 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { TELLTV_LOGO_SRC } from '../TellTvLogo';
+import { BallDropWaitingBackground } from './BallDropWaitingBackground';
 import { P2P_UNAVAILABLE_BLOCK_MESSAGE } from '../../shared/p2p';
 import { TRANSLATIONS } from '../../shared/i18n';
 import {
@@ -452,6 +453,7 @@ function OwnerPrivateBroadcastView({
   const displayVideoTitle = activeVideo?.title || currentResv?.videoTitle || '';
   const activeBlockMessage = videoError;
   const showBlackFiller = !isTransition && (!activeVideo || videoEndedEarly || Boolean(activeBlockMessage));
+  const showWaitingSimulation = !isTransition && !activeVideo && !activeBlockMessage;
 
   return (
     <div className="w-full max-w-6xl mx-auto lg:px-6 lg:py-4 grid grid-cols-1 lg:grid-cols-12 gap-0 lg:gap-6 items-start">
@@ -578,7 +580,10 @@ function OwnerPrivateBroadcastView({
 
           {/* Pure Black Screen when slot is empty, video ended early, P2P blocked, or in transition */}
           {(isTransition || showBlackFiller) && (
-            <div className="absolute inset-0 bg-black flex flex-col items-center justify-center p-5 sm:p-8 text-center overflow-y-auto">
+            <div className={`absolute inset-0 ${showWaitingSimulation ? "bg-transparent" : "bg-black"} flex flex-col items-center justify-center p-5 sm:p-8 text-center overflow-y-auto`}>
+              {showWaitingSimulation && <BallDropWaitingBackground />}
+              {showWaitingSimulation && <div aria-hidden="true" className="absolute inset-0 z-0 bg-black/25" />}
+              <div className="relative z-10 w-full flex flex-col items-center justify-center">
               {isTransition ? (
                 <div className="w-full max-w-sm flex flex-col items-center justify-center gap-6 py-8 px-4 text-center">
                   <img
@@ -652,6 +657,7 @@ function OwnerPrivateBroadcastView({
                   ))}
                 </div>
               )}
+              </div>
             </div>
           )}
 
