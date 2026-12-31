@@ -455,6 +455,85 @@ function OwnerPrivateBroadcastView({
   const showBlackFiller = !isTransition && (!activeVideo || videoEndedEarly || Boolean(activeBlockMessage));
   const showWaitingSimulation = !isTransition && !activeVideo && !activeBlockMessage;
 
+  // Soft, locally generated ambient tones are only enabled during the empty
+  // waiting screen. They stop as soon as a video or transition becomes active.
+  useEffect(() => {
+    if (!showWaitingSimulation) return;
+
+    const AudioContextClass = window.AudioContext;
+    if (!AudioContextClass) return;
+
+    let audioContext: AudioContext | null = null;
+    let oscillator: OscillatorNode | null = null;
+    let gain: GainNode | null = null;
+    let filter: BiquadFilterNode | null = null;
+    let noteTimer: number | null = null;
+    let noteIndex = 0;
+    let disposed = false;
+    const notes = [196, 220, 261.63, 293.66, 261.63, 220, 174.61, 196];
+
+    const startAmbient = async () => {
+      if (disposed || audioContext) return;
+      try {
+        audioContext = new AudioContextClass();
+        filter = audioContext.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 720;
+        gain = audioContext.createGain();
+        gain.gain.value = 0.0001;
+        oscillator = audioContext.createOscillator();
+        oscillator.type = 'sine';
+        oscillator.frequency.value = notes[0];
+        oscillator.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioContext.destination);
+        oscillator.start();
+
+        if (audioContext.state === 'suspended') await audioContext.resume();
+        if (disposed) return;
+        const playNote = () => {
+          if (!audioContext || !oscillator || !gain) return;
+          const now = audioContext.currentTime;
+          oscillator.frequency.setTargetAtTime(notes[noteIndex % notes.length], now, 0.8);
+          gain.gain.cancelScheduledValues(now);
+          gain.gain.setTargetAtTime(0.012, now, 0.35);
+          noteIndex += 1;
+        };
+        playNote();
+        noteTimer = window.setInterval(playNote, 2800);
+      } catch {
+        // Audio is optional; never affect video playback or the waiting screen.
+        oscillator?.stop();
+        void audioContext?.close();
+        audioContext = null;
+      }
+    };
+
+    const resumeAfterGesture = () => {
+      void startAmbient();
+      if (audioContext?.state === 'suspended') void audioContext.resume().catch(() => {});
+    };
+    document.addEventListener('pointerdown', resumeAfterGesture);
+    document.addEventListener('keydown', resumeAfterGesture);
+
+    // Browsers may allow silent/background audio contexts; otherwise the
+    // first normal user gesture starts it without showing extra controls.
+    void startAmbient();
+
+    return () => {
+      disposed = true;
+      document.removeEventListener('pointerdown', resumeAfterGesture);
+      document.removeEventListener('keydown', resumeAfterGesture);
+      if (noteTimer !== null) window.clearInterval(noteTimer);
+      try {
+        oscillator?.stop();
+      } catch {
+        // Oscillator may already be stopped.
+      }
+      void audioContext?.close();
+    };
+  }, [showWaitingSimulation]);
+
   return (
     <div className="w-full max-w-6xl mx-auto lg:px-6 lg:py-4 grid grid-cols-1 lg:grid-cols-12 gap-0 lg:gap-6 items-start">
       {/* PRIMARY VERTICAL 9:16 BROADCAST STAGE */}
