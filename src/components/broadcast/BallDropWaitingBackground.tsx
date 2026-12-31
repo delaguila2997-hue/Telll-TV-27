@@ -34,6 +34,19 @@ export function BallDropWaitingBackground() {
         line(cx - size, cy - size, cx + size, cy + size);
         line(cx - size, cy + size, cx + size, cy - size);
       };
+      const addCircle = (cx: number, cy: number, radius: number) => {
+        const points = 32;
+        for (let i = 0; i < points; i += 1) {
+          const a1 = (i / points) * Math.PI * 2;
+          const a2 = ((i + 1) / points) * Math.PI * 2;
+          line(
+            cx + Math.cos(a1) * radius,
+            cy + Math.sin(a1) * radius,
+            cx + Math.cos(a2) * radius,
+            cy + Math.sin(a2) * radius,
+          );
+        }
+      };
       const addV = (cx: number, cy: number, size: number) => {
         line(cx - size, cy - size * 0.65, cx, cy + size * 0.65);
         line(cx, cy + size * 0.65, cx + size, cy - size * 0.65);
@@ -56,23 +69,23 @@ export function BallDropWaitingBackground() {
         // Open spacing avoids pockets where a ball could remain trapped.
         switch (Math.abs(row) % 4) {
           case 0:
-            addX(left, obstacleY, s * 0.78);
-            addX(right, obstacleY + rowGap * 0.08, s * 0.78);
+            addCircle(left, obstacleY, s * 0.78);
+            addCircle(right, obstacleY + rowGap * 0.08, s * 0.78);
             line(center - s * 1.7, obstacleY + rowGap * 0.46, center + s * 1.5, obstacleY + rowGap * 0.18);
             break;
           case 1:
             line(width * 0.08, obstacleY, width * 0.31, obstacleY + rowGap * 0.24);
             line(width * 0.69, obstacleY + rowGap * 0.26, width * 0.91, obstacleY - rowGap * 0.02);
-            addX(center, obstacleY + rowGap * 0.52, s * 0.72);
+            addCircle(center, obstacleY + rowGap * 0.52, s * 0.72);
             break;
           case 2:
-            addX(left + s * 0.5, obstacleY + rowGap * 0.12, s * 0.72);
+            addCircle(left + s * 0.5, obstacleY + rowGap * 0.12, s * 0.72);
             line(width * 0.54, obstacleY + rowGap * 0.42, width * 0.9, obstacleY + rowGap * 0.12);
             line(width * 0.1, obstacleY + rowGap * 0.64, width * 0.38, obstacleY + rowGap * 0.86);
             break;
           default:
             line(width * 0.12, obstacleY + rowGap * 0.08, width * 0.38, obstacleY + rowGap * 0.34);
-            addX(right - s * 0.4, obstacleY + rowGap * 0.42, s * 0.72);
+            addCircle(right - s * 0.4, obstacleY + rowGap * 0.42, s * 0.72);
             line(width * 0.18, obstacleY + rowGap * 0.72, width * 0.46, obstacleY + rowGap * 0.48);
             line(width * 0.58, obstacleY + rowGap * 0.82, width * 0.88, obstacleY + rowGap * 0.58);
             break;
