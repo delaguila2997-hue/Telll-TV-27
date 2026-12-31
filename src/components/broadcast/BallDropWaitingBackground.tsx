@@ -13,7 +13,6 @@ export function BallDropWaitingBackground() {
     const context = canvas?.getContext('2d', { alpha: false });
     if (!canvas || !context) return;
 
-    let frame = 0;
     let raf = 0;
     let width = 1;
     let height = 1;
@@ -165,7 +164,6 @@ export function BallDropWaitingBackground() {
         context.fill();
       }
 
-      frame += 1;
       raf = window.requestAnimationFrame(draw);
     };
 
@@ -177,7 +175,6 @@ export function BallDropWaitingBackground() {
     return () => {
       observer.disconnect();
       window.cancelAnimationFrame(raf);
-      frame = 0;
     };
   }, []);
 
