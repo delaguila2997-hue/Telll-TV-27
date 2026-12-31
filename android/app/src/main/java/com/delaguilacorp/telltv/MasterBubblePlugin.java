@@ -36,7 +36,6 @@ public class MasterBubblePlugin extends Plugin {
         intent.putExtra("slot", call.getString("slot", "Sincronizando turno"));
         intent.putExtra("remaining", call.getString("remaining", "--:--"));
         intent.putExtra("instructions", call.getString("instructions", "Toca para volver a Tell TV."));
-        intent.putExtra("link", call.getString("link", "https://telll-tv-27.onrender.com"));
         androidx.core.content.ContextCompat.startForegroundService(getContext(), intent);
         call.resolve();
     }
