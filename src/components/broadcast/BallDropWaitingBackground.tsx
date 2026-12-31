@@ -18,7 +18,7 @@ export function BallDropWaitingBackground() {
     let height = 1;
     let lastTime = 0;
     let segments: Array<{ ax: number; ay: number; bx: number; by: number }> = [];
-    const balls: Array<{ x: number; y: number; vx: number; vy: number; r: number; color: string }> = [];
+    const balls: Array<{ x: number; y: number; vx: number; vy: number; r: number; color: string; bornAt: number }> = [];
     const colors = ['#e33b35', '#f4d33e', '#3c9b59', '#397bd7', '#b64acb', '#f28a35', '#f1eee2'];
     const gravity = 920;
     const maxBalls = 34;
@@ -106,6 +106,7 @@ export function BallDropWaitingBackground() {
         vy: initial ? Math.random() * 100 : 0,
         r: radius,
         color: colors[Math.floor(Math.random() * colors.length)],
+        bornAt: performance.now(),
       });
     };
 
@@ -117,6 +118,7 @@ export function BallDropWaitingBackground() {
       ball.vx = (Math.random() - 0.5) * 55;
       ball.vy = 0;
       ball.color = colors[Math.floor(Math.random() * colors.length)];
+      ball.bornAt = performance.now();
     };
 
     const resize = () => {
@@ -173,6 +175,11 @@ export function BallDropWaitingBackground() {
 
       for (let sub = 0; sub < steps; sub += 1) {
         for (const ball of balls) {
+          // Give every ball an independent 60-second lifetime, even if it gets stuck.
+          if (time - ball.bornAt >= 60_000) {
+            recycleBall(ball);
+            continue;
+          }
           ball.vy = Math.min(760, ball.vy + gravity * dt);
           ball.x += ball.vx * dt;
           ball.y += ball.vy * dt;
