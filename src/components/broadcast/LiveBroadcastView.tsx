@@ -455,8 +455,9 @@ function OwnerPrivateBroadcastView({
   const showBlackFiller = !isTransition && (!activeVideo || videoEndedEarly || Boolean(activeBlockMessage));
   const showWaitingSimulation = !isTransition && !activeVideo && !activeBlockMessage;
 
-  // Soft, locally generated ambient tones are only enabled during the empty
-  // waiting screen. They stop as soon as a video or transition becomes active.
+  // Original, gentle major-key ambient melody. Generated locally; no
+  // downloaded track or third-party recording. It only exists on the empty
+  // waiting screen and is disposed as soon as a video/transition appears.
   useEffect(() => {
     if (!showWaitingSimulation) return;
 
@@ -464,48 +465,55 @@ function OwnerPrivateBroadcastView({
     if (!AudioContextClass) return;
 
     let audioContext: AudioContext | null = null;
-    let oscillator: OscillatorNode | null = null;
-    let gain: GainNode | null = null;
-    let filter: BiquadFilterNode | null = null;
+    let masterGain: GainNode | null = null;
     let noteTimer: number | null = null;
     let noteIndex = 0;
     let disposed = false;
-    const notes = [196, 220, 261.63, 293.66, 261.63, 220, 174.61, 196];
+    // A calm, consonant C-major / pentatonic phrase in a soft upper register.
+    const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 659.25, 880, 783.99, 659.25, 587.33, 523.25, 587.33];
+
+    const playNote = () => {
+      if (!audioContext || !masterGain) return;
+      const now = audioContext.currentTime;
+      const frequency = melody[noteIndex % melody.length];
+      const voice = audioContext.createOscillator();
+      const envelope = audioContext.createGain();
+      const tone = audioContext.createBiquadFilter();
+      voice.type = 'sine';
+      voice.frequency.setValueAtTime(frequency, now);
+      tone.type = 'lowpass';
+      tone.frequency.setValueAtTime(1500, now);
+      envelope.gain.setValueAtTime(0.0001, now);
+      envelope.gain.exponentialRampToValueAtTime(0.018, now + 0.08);
+      envelope.gain.exponentialRampToValueAtTime(0.0001, now + 1.9);
+      voice.connect(tone);
+      tone.connect(envelope);
+      envelope.connect(masterGain);
+      voice.start(now);
+      voice.stop(now + 2.0);
+      voice.onended = () => {
+        voice.disconnect();
+        tone.disconnect();
+        envelope.disconnect();
+      };
+      noteIndex += 1;
+    };
 
     const startAmbient = async () => {
       if (disposed || audioContext) return;
       try {
         audioContext = new AudioContextClass();
-        filter = audioContext.createBiquadFilter();
-        filter.type = 'lowpass';
-        filter.frequency.value = 720;
-        gain = audioContext.createGain();
-        gain.gain.value = 0.0001;
-        oscillator = audioContext.createOscillator();
-        oscillator.type = 'sine';
-        oscillator.frequency.value = notes[0];
-        oscillator.connect(filter);
-        filter.connect(gain);
-        gain.connect(audioContext.destination);
-        oscillator.start();
-
+        masterGain = audioContext.createGain();
+        masterGain.gain.value = 0.16;
+        masterGain.connect(audioContext.destination);
         if (audioContext.state === 'suspended') await audioContext.resume();
         if (disposed) return;
-        const playNote = () => {
-          if (!audioContext || !oscillator || !gain) return;
-          const now = audioContext.currentTime;
-          oscillator.frequency.setTargetAtTime(notes[noteIndex % notes.length], now, 0.8);
-          gain.gain.cancelScheduledValues(now);
-          gain.gain.setTargetAtTime(0.012, now, 0.35);
-          noteIndex += 1;
-        };
         playNote();
-        noteTimer = window.setInterval(playNote, 2800);
+        noteTimer = window.setInterval(playNote, 1450);
       } catch {
-        // Audio is optional; never affect video playback or the waiting screen.
-        oscillator?.stop();
         void audioContext?.close();
         audioContext = null;
+        masterGain = null;
       }
     };
 
@@ -515,9 +523,6 @@ function OwnerPrivateBroadcastView({
     };
     document.addEventListener('pointerdown', resumeAfterGesture);
     document.addEventListener('keydown', resumeAfterGesture);
-
-    // Browsers may allow silent/background audio contexts; otherwise the
-    // first normal user gesture starts it without showing extra controls.
     void startAmbient();
 
     return () => {
@@ -525,11 +530,6 @@ function OwnerPrivateBroadcastView({
       document.removeEventListener('pointerdown', resumeAfterGesture);
       document.removeEventListener('keydown', resumeAfterGesture);
       if (noteTimer !== null) window.clearInterval(noteTimer);
-      try {
-        oscillator?.stop();
-      } catch {
-        // Oscillator may already be stopped.
-      }
       void audioContext?.close();
     };
   }, [showWaitingSimulation]);
