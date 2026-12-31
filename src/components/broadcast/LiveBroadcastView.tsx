@@ -661,8 +661,8 @@ function OwnerPrivateBroadcastView({
           {(isTransition || showBlackFiller) && (
             <div className={`absolute inset-0 ${showWaitingSimulation ? "bg-transparent" : "bg-black"} flex flex-col items-center justify-center p-5 sm:p-8 text-center overflow-y-auto`}>
               {showWaitingSimulation && <BallDropWaitingBackground />}
-              {showWaitingSimulation && <div aria-hidden="true" className="absolute inset-0 z-0 bg-black/25" />}
-              <div className="relative z-10 w-full flex flex-col items-center justify-center">
+              {showWaitingSimulation && <div aria-hidden="true" className="absolute inset-0 z-0 bg-black/25 pointer-events-none" />}
+              <div className="relative z-10 w-full flex flex-col items-center justify-center pointer-events-none">
               {isTransition ? (
                 <div className="w-full max-w-sm flex flex-col items-center justify-center gap-6 py-8 px-4 text-center">
                   <img
