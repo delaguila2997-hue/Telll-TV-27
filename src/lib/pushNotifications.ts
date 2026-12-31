@@ -372,7 +372,7 @@ export async function unregisterFcmPush(): Promise<void> {
 }
 
 export function attachPushDeepLinkListeners(
-  onOpenTurnosUpload: (reservationId: string | null) => void,
+  onOpenTurnosUpload: (reservationId: string | null, notificationType?: string) => void,
 ): () => void {
   const cleanups: Array<() => void> = [];
 
@@ -382,7 +382,7 @@ export function attachPushDeepLinkListeners(
       const reservationId = extractReservationIdFromNotificationData(
         event.data as Record<string, unknown>,
       );
-      onOpenTurnosUpload(reservationId);
+      onOpenTurnosUpload(reservationId, typeof event.data?.notificationType === 'string' ? event.data.notificationType : undefined);
     };
     navigator.serviceWorker.addEventListener('message', onSwMessage);
     cleanups.push(() => navigator.serviceWorker.removeEventListener('message', onSwMessage));
@@ -396,7 +396,7 @@ export function attachPushDeepLinkListeners(
       const reservationId = extractReservationIdFromNotificationData(
         action.notification?.data as Record<string, unknown> | undefined,
       );
-      onOpenTurnosUpload(reservationId);
+      onOpenTurnosUpload(reservationId, typeof action.notification?.data?.type === 'string' ? action.notification.data.type : undefined);
     })
       .then((h) => {
         if (active) {
