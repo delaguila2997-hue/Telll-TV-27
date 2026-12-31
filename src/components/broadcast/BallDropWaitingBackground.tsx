@@ -66,8 +66,8 @@ export function BallDropWaitingBackground() {
         curve(-18, y, width * 0.08, y + rowGap * 0.8, leftEnd, y + rowGap * 0.58);
         curve(rightStart, y + rowGap * 0.58, width * 0.92, y + rowGap * 0.8, width + 18, y);
 
-        // Varied, solid-black pinball obstacles: Xs, angled bumpers, V shapes,
-        // and zigzag deflectors. Their line segments also participate in physics.
+        // Ramp layout inspired by the user's sketch: open diagonal rails and
+        // broad curved ramps, with gaps so balls can keep progressing downward.
         const obstacleY = y + rowGap * 0.27;
         const obstacleSize = Math.max(15, Math.min(27, width * 0.075));
         const leftX = width * 0.24;
@@ -76,22 +76,23 @@ export function BallDropWaitingBackground() {
           case 0:
             addX(leftX, obstacleY, obstacleSize);
             addX(rightX, obstacleY + rowGap * 0.12, obstacleSize);
-            line(width * 0.43, obstacleY + rowGap * 0.35, width * 0.58, obstacleY - rowGap * 0.02);
+            curve(width * 0.42, obstacleY + rowGap * 0.3, width * 0.49, obstacleY + rowGap * 0.08, width * 0.58, obstacleY + rowGap * 0.02);
             break;
           case 1:
-            addV(width * 0.5, obstacleY, obstacleSize * 1.25);
-            line(width * 0.16, obstacleY + rowGap * 0.12, width * 0.34, obstacleY - rowGap * 0.08);
-            line(width * 0.66, obstacleY - rowGap * 0.08, width * 0.84, obstacleY + rowGap * 0.12);
+            curve(width * 0.12, obstacleY, width * 0.2, obstacleY + rowGap * 0.18, width * 0.34, obstacleY + rowGap * 0.3);
+            curve(width * 0.72, obstacleY + rowGap * 0.24, width * 0.82, obstacleY + rowGap * 0.02, width * 0.9, obstacleY - rowGap * 0.08);
+            line(width * 0.42, obstacleY + rowGap * 0.34, width * 0.57, obstacleY + rowGap * 0.08);
             break;
           case 2:
-            addZigzag(width * 0.5, obstacleY, obstacleSize * 1.15);
-            addX(width * 0.2, obstacleY + rowGap * 0.18, obstacleSize * 0.8);
-            addX(width * 0.8, obstacleY - rowGap * 0.04, obstacleSize * 0.8);
+            curve(width * 0.18, obstacleY + rowGap * 0.2, width * 0.08, obstacleY + rowGap * 0.38, width * 0.28, obstacleY + rowGap * 0.58);
+            curve(width * 0.58, obstacleY + rowGap * 0.48, width * 0.76, obstacleY + rowGap * 0.28, width * 0.9, obstacleY + rowGap * 0.04);
+            addX(width * 0.5, obstacleY, obstacleSize * 0.85);
             break;
           default:
-            line(width * 0.12, obstacleY, width * 0.39, obstacleY + rowGap * 0.12);
-            line(width * 0.61, obstacleY + rowGap * 0.12, width * 0.88, obstacleY);
-            addV(width * 0.5, obstacleY + rowGap * 0.2, obstacleSize);
+            line(width * 0.12, obstacleY, width * 0.34, obstacleY + rowGap * 0.24);
+            curve(width * 0.6, obstacleY + rowGap * 0.36, width * 0.72, obstacleY + rowGap * 0.2, width * 0.84, obstacleY + rowGap * 0.02);
+            curve(width * 0.18, obstacleY + rowGap * 0.52, width * 0.08, obstacleY + rowGap * 0.7, width * 0.32, obstacleY + rowGap * 0.88);
+            line(width * 0.64, obstacleY + rowGap * 0.86, width * 0.9, obstacleY + rowGap * 0.48);
             break;
         }
       }
