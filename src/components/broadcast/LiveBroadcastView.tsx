@@ -21,6 +21,7 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { TELLTV_LOGO_SRC } from '../TellTvLogo';
+import { BallDropWaitingBackground } from './BallDropWaitingBackground';
 import { P2P_UNAVAILABLE_BLOCK_MESSAGE } from '../../shared/p2p';
 import { TRANSLATIONS } from '../../shared/i18n';
 import {
@@ -452,6 +453,86 @@ function OwnerPrivateBroadcastView({
   const displayVideoTitle = activeVideo?.title || currentResv?.videoTitle || '';
   const activeBlockMessage = videoError;
   const showBlackFiller = !isTransition && (!activeVideo || videoEndedEarly || Boolean(activeBlockMessage));
+  const showWaitingSimulation = !isTransition && !activeVideo && !activeBlockMessage;
+
+  // Original, gentle major-key ambient melody. Generated locally; no
+  // downloaded track or third-party recording. It only exists on the empty
+  // waiting screen and is disposed as soon as a video/transition appears.
+  useEffect(() => {
+    if (!showWaitingSimulation) return;
+
+    const AudioContextClass = window.AudioContext;
+    if (!AudioContextClass) return;
+
+    let audioContext: AudioContext | null = null;
+    let masterGain: GainNode | null = null;
+    let noteTimer: number | null = null;
+    let noteIndex = 0;
+    let disposed = false;
+    // A calm, consonant C-major / pentatonic phrase in a soft upper register.
+    const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 659.25, 880, 783.99, 659.25, 587.33, 523.25, 587.33];
+
+    const playNote = () => {
+      if (!audioContext || !masterGain) return;
+      const now = audioContext.currentTime;
+      const frequency = melody[noteIndex % melody.length];
+      const voice = audioContext.createOscillator();
+      const envelope = audioContext.createGain();
+      const tone = audioContext.createBiquadFilter();
+      voice.type = 'sine';
+      voice.frequency.setValueAtTime(frequency, now);
+      tone.type = 'lowpass';
+      tone.frequency.setValueAtTime(1500, now);
+      envelope.gain.setValueAtTime(0.0001, now);
+      envelope.gain.exponentialRampToValueAtTime(0.018, now + 0.08);
+      envelope.gain.exponentialRampToValueAtTime(0.0001, now + 1.9);
+      voice.connect(tone);
+      tone.connect(envelope);
+      envelope.connect(masterGain);
+      voice.start(now);
+      voice.stop(now + 2.0);
+      voice.onended = () => {
+        voice.disconnect();
+        tone.disconnect();
+        envelope.disconnect();
+      };
+      noteIndex += 1;
+    };
+
+    const startAmbient = async () => {
+      if (disposed || audioContext) return;
+      try {
+        audioContext = new AudioContextClass();
+        masterGain = audioContext.createGain();
+        masterGain.gain.value = 0.16;
+        masterGain.connect(audioContext.destination);
+        if (audioContext.state === 'suspended') await audioContext.resume();
+        if (disposed) return;
+        playNote();
+        noteTimer = window.setInterval(playNote, 1450);
+      } catch {
+        void audioContext?.close();
+        audioContext = null;
+        masterGain = null;
+      }
+    };
+
+    const resumeAfterGesture = () => {
+      void startAmbient();
+      if (audioContext?.state === 'suspended') void audioContext.resume().catch(() => {});
+    };
+    document.addEventListener('pointerdown', resumeAfterGesture);
+    document.addEventListener('keydown', resumeAfterGesture);
+    void startAmbient();
+
+    return () => {
+      disposed = true;
+      document.removeEventListener('pointerdown', resumeAfterGesture);
+      document.removeEventListener('keydown', resumeAfterGesture);
+      if (noteTimer !== null) window.clearInterval(noteTimer);
+      void audioContext?.close();
+    };
+  }, [showWaitingSimulation]);
 
   return (
     <div className="w-full max-w-6xl mx-auto lg:px-6 lg:py-4 grid grid-cols-1 lg:grid-cols-12 gap-0 lg:gap-6 items-start">
@@ -578,7 +659,10 @@ function OwnerPrivateBroadcastView({
 
           {/* Pure Black Screen when slot is empty, video ended early, P2P blocked, or in transition */}
           {(isTransition || showBlackFiller) && (
-            <div className="absolute inset-0 bg-black flex flex-col items-center justify-center p-5 sm:p-8 text-center overflow-y-auto">
+            <div className={`absolute inset-0 ${showWaitingSimulation ? "bg-transparent" : "bg-black"} flex flex-col items-center justify-center p-5 sm:p-8 text-center overflow-y-auto`}>
+              {showWaitingSimulation && <BallDropWaitingBackground />}
+              {showWaitingSimulation && <div aria-hidden="true" className="absolute inset-0 z-0 bg-black/25" />}
+              <div className="relative z-10 w-full flex flex-col items-center justify-center">
               {isTransition ? (
                 <div className="w-full max-w-sm flex flex-col items-center justify-center gap-6 py-8 px-4 text-center">
                   <img
@@ -652,6 +736,7 @@ function OwnerPrivateBroadcastView({
                   ))}
                 </div>
               )}
+              </div>
             </div>
           )}
 
