@@ -21,7 +21,7 @@ export function BallDropWaitingBackground() {
     const balls: Array<{ x: number; y: number; vx: number; vy: number; r: number; color: string; bornAt: number }> = [];
     const colors = ['#e33b35', '#f4d33e', '#3c9b59', '#397bd7', '#b64acb', '#f28a35', '#f1eee2'];
     const gravity = 920;
-    const maxBalls = 34;
+    const maxBalls = 30;
 
     const makeTrack = () => {
       segments = [];
@@ -158,6 +158,33 @@ export function BallDropWaitingBackground() {
       }
     };
 
+    // A screen tap acts like a simple pinball bat: it hits the nearest ball
+    // within reach and launches it upward. This stays entirely local.
+    const onPointerDown = (event: PointerEvent) => {
+      const rect = canvas.getBoundingClientRect();
+      const tapX = event.clientX - rect.left;
+      const tapY = event.clientY - rect.top;
+      let target: (typeof balls)[number] | null = null;
+      let nearestDistance = Number.POSITIVE_INFINITY;
+
+      for (const ball of balls) {
+        const distance = Math.hypot(ball.x - tapX, ball.y - tapY);
+        if (distance < nearestDistance) {
+          nearestDistance = distance;
+          target = ball;
+        }
+      }
+
+      const hitRadius = Math.max(76, Math.min(124, width * 0.24));
+      if (!target || nearestDistance > hitRadius) return;
+
+      const side = target.x === tapX
+        ? (target.x < width / 2 ? -1 : 1)
+        : Math.sign(target.x - tapX);
+      target.vx = Math.max(-560, Math.min(560, target.vx + side * 280));
+      target.vy = Math.max(-720, target.vy - 390);
+    };
+
     const draw = (time: number) => {
       if (document.hidden) {
         lastTime = 0;
@@ -224,11 +251,13 @@ export function BallDropWaitingBackground() {
 
     const observer = new ResizeObserver(resize);
     observer.observe(canvas);
+    canvas.addEventListener('pointerdown', onPointerDown);
     resize();
     raf = window.requestAnimationFrame(draw);
 
     return () => {
       observer.disconnect();
+      canvas.removeEventListener('pointerdown', onPointerDown);
       window.cancelAnimationFrame(raf);
     };
   }, []);
@@ -236,8 +265,8 @@ export function BallDropWaitingBackground() {
   return (
     <canvas
       ref={canvasRef}
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 h-full w-full"
+      aria-label="Animación interactiva de pelotas: toca cerca de una pelota para impulsarla"
+      className="pointer-events-auto absolute inset-0 h-full w-full touch-none cursor-pointer"
     />
   );
 }
