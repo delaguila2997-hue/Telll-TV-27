@@ -11,7 +11,7 @@ public class MainActivity extends BridgeActivity {
     }
 
     @Override
-    protected void onResume() {
+    public void onResume() {
         super.onResume();
         // Remove the overlay as soon as the user returns to Tell TV.
         stopService(new Intent(this, MasterBubbleService.class));
