@@ -883,8 +883,7 @@ function OwnerPrivateBroadcastView({
                       const result = await startMasterBubble({
                         slot: liveClock?.currentSegmentNumber ? `Turno #${String(liveClock.currentSegmentNumber).padStart(3, '0')}` : 'Sincronizando turno',
                         remaining: formatMMSS(remainingSeconds),
-                        instructions: 'Mantén Tell TV en la burbuja. Cuando llegue un video, toca el aviso para volver a Tell TV.',
-                        link: 'https://telll-tv-27.onrender.com',
+                        instructions: 'INSTRUCCIONES: Mantén Tell TV en la burbuja. Para acceder, elige una de estas dos opciones: 1) Descargar la aplicación. 2) Ingresar a Tell TV desde la web. Cuando haya un video listo, toca la burbuja para volver a Tell TV.',
                       });
                       if (result === 'permission-required') {
                         window.alert('Activa “Mostrar sobre otras aplicaciones” para Tell TV. Después vuelve a Tell TV y pulsa “Burbuja” otra vez.');
