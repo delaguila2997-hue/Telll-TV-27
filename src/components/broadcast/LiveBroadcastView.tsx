@@ -887,7 +887,7 @@ function OwnerPrivateBroadcastView({
                         link: 'https://telll-tv-27.onrender.com',
                       });
                       if (result === 'permission-required') {
-                        window.alert('Activa “Mostrar sobre otras aplicaciones” para Tell TV. Después vuelve a Tell TV y toca la burbuja.');
+                        window.alert('Activa “Mostrar sobre otras aplicaciones” para Tell TV. Después vuelve a Tell TV y pulsa “Burbuja” otra vez.');
                       } else {
                         setBubbleActive(true);
                       }
