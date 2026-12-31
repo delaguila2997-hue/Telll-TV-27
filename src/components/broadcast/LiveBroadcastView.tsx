@@ -21,7 +21,7 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { TELLTV_LOGO_SRC } from '../TellTvLogo';
-import { startMasterBubble, updateMasterBubble, stopMasterBubble } from '../../lib/android/capacitorBridge';
+import { isNativeAndroid, startMasterBubble, updateMasterBubble, stopMasterBubble } from '../../lib/android/capacitorBridge';
 import { BallDropWaitingBackground } from './BallDropWaitingBackground';
 import { P2P_UNAVAILABLE_BLOCK_MESSAGE } from '../../shared/p2p';
 import { TRANSLATIONS } from '../../shared/i18n';
@@ -174,7 +174,7 @@ function OwnerPrivateBroadcastView({
 }: LiveBroadcastViewProps) {
   const { t } = useLanguage();
   const { firebaseUser, isAdmin } = useAuth();
-  const isBubbleMaster = Boolean(firebaseUser?.emailVerified && firebaseUser.email?.trim().toLowerCase() === 'delaguila2997@gmail.com');
+  const isBubbleMaster = Boolean(isNativeAndroid() && firebaseUser?.emailVerified && firebaseUser.email?.trim().toLowerCase() === 'delaguila2997@gmail.com');
   const [bubbleActive, setBubbleActive] = useState(false);
   const [liveData, setLiveData] = useState<LiveScheduleResponse | null>(null);
   const [clockOffsetMs, setClockOffsetMs] = useState(0);
