@@ -56,3 +56,38 @@ export function registerAndroidLifecycleHandlers(params: {
     }
   };
 }
+
+import { registerPlugin } from '@capacitor/core';
+
+interface MasterBubblePlugin {
+  hasOverlayPermission(): Promise<{ granted: boolean }>;
+  openOverlaySettings(): Promise<void>;
+  startBubble(options: { slot: string; remaining: string; instructions: string; link: string }): Promise<void>;
+  updateBubble(options: { slot: string; remaining: string; ready: boolean }): Promise<void>;
+  stopBubble(): Promise<void>;
+}
+
+const MasterBubble = registerPlugin<MasterBubblePlugin>('MasterBubble');
+
+export async function startMasterBubble(options: {
+  slot: string; remaining: string; instructions: string; link: string;
+}): Promise<'started' | 'permission-required'> {
+  if (!isNativeAndroid()) throw new Error('Android app required');
+  const permission = await MasterBubble.hasOverlayPermission();
+  if (!permission.granted) {
+    await MasterBubble.openOverlaySettings();
+    return 'permission-required';
+  }
+  await MasterBubble.startBubble(options);
+  return 'started';
+}
+
+export async function updateMasterBubble(options: {
+  slot: string; remaining: string; ready: boolean;
+}): Promise<void> {
+  if (isNativeAndroid()) await MasterBubble.updateBubble(options);
+}
+
+export async function stopMasterBubble(): Promise<void> {
+  if (isNativeAndroid()) await MasterBubble.stopBubble();
+}
