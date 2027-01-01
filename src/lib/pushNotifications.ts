@@ -1,4 +1,4 @@
-import { Capacitor, type PluginListenerHandle } from '@capacitor/core';
+import { Capacitor, registerPlugin, type PluginListenerHandle } from '@capacitor/core';
 import { PushNotifications } from '@capacitor/push-notifications';
 import {
   deleteToken,
@@ -24,6 +24,22 @@ export interface FcmPushEnableResult {
   token?: string;
   serverConfigured?: boolean;
   detail?: string;
+}
+
+interface CreatorStatusPlugin {
+  show(): Promise<{ visible: boolean }>;
+}
+
+const CreatorStatus = registerPlugin<CreatorStatusPlugin>('CreatorStatus');
+
+export async function showCreatorPersistentNotification(): Promise<boolean> {
+  if (!Capacitor.isNativePlatform() || Capacitor.getPlatform() !== 'android') return false;
+  try {
+    const result = await CreatorStatus.show();
+    return result.visible === true;
+  } catch {
+    return false;
+  }
 }
 
 const LOCAL_TOKEN_STORAGE_KEY = 'telltv_fcm_device_token_v1';
@@ -372,7 +388,7 @@ export async function unregisterFcmPush(): Promise<void> {
 }
 
 export function attachPushDeepLinkListeners(
-  onOpenTurnosUpload: (reservationId: string | null) => void,
+  onOpenTurnosUpload: (reservationId: string | null, notificationType?: string) => void,
 ): () => void {
   const cleanups: Array<() => void> = [];
 
@@ -382,7 +398,7 @@ export function attachPushDeepLinkListeners(
       const reservationId = extractReservationIdFromNotificationData(
         event.data as Record<string, unknown>,
       );
-      onOpenTurnosUpload(reservationId);
+      onOpenTurnosUpload(reservationId, typeof event.data?.notificationType === 'string' ? event.data.notificationType : undefined);
     };
     navigator.serviceWorker.addEventListener('message', onSwMessage);
     cleanups.push(() => navigator.serviceWorker.removeEventListener('message', onSwMessage));
@@ -396,7 +412,7 @@ export function attachPushDeepLinkListeners(
       const reservationId = extractReservationIdFromNotificationData(
         action.notification?.data as Record<string, unknown> | undefined,
       );
-      onOpenTurnosUpload(reservationId);
+      onOpenTurnosUpload(reservationId, typeof action.notification?.data?.type === 'string' ? action.notification.data.type : undefined);
     })
       .then((h) => {
         if (active) {

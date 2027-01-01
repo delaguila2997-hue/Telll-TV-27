@@ -21,6 +21,7 @@ import {
 } from 'firebase/firestore';
 import { Bell, FileText, Globe, HelpCircle, KeyRound, LogOut, Shield, Trash2, User, X } from 'lucide-react';
 import { auth, db } from '../../lib/firebase';
+import { enableAndRegisterFcmPush, showCreatorPersistentNotification } from '../../lib/pushNotifications';
 import { apiRequest } from '../../lib/api';
 import {
   confirmPhoneReauthChallenge,
@@ -99,6 +100,7 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
   const [privacyPublic, setPrivacyPublic] = useState(privateInfo?.privacyPublicProfile ?? true);
   const [notifEnabled, setNotifEnabled] = useState(privateInfo?.notificationsEnabled ?? true);
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
+  const isPrimaryCreator = firebaseUser?.email?.trim().toLowerCase() === 'delaguila2997@gmail.com';
 
   // Delete confirmation & recent reauthentication
   const [deleteConfirmText, setDeleteConfirmText] = useState('');
@@ -325,6 +327,42 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
     }
   };
 
+  const handleEnableCreatorPush = async () => {
+    setBusy(true);
+    setMsg(null);
+    try {
+      const result = await enableAndRegisterFcmPush();
+      if (result.status === 'registered') {
+        if (result.platform === 'android') {
+          const notificationVisible = await showCreatorPersistentNotification();
+          if (!notificationVisible) {
+            setMsg({ type: 'err', text: 'Los avisos se registraron, pero Android no pudo mostrar la notificación fija. Revisa el permiso de notificaciones.' });
+            return;
+          }
+        }
+        setMsg({
+          type: 'ok',
+          text: 'Avisos privados de Tell TV activados en este dispositivo.',
+        });
+      } else {
+        setMsg({
+          type: 'err',
+          text:
+            result.status === 'denied'
+              ? 'Permite las notificaciones de Tell TV en Android para recibir los avisos privados.'
+              : result.detail || 'No se pudieron activar las notificaciones en este dispositivo.',
+        });
+      }
+    } catch (error) {
+      setMsg({
+        type: 'err',
+        text: error instanceof Error ? error.message : 'No se pudieron activar las notificaciones.',
+      });
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const handleSavePreferences = async () => {
     if (!firebaseUser) return;
     setBusy(true);
@@ -456,7 +494,7 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
     { id: 'personal', label: t.settings.menuPersonal, icon: User },
     { id: 'password', label: t.settings.menuPassword, icon: KeyRound },
     { id: 'privacy', label: t.settings.menuPrivacy, icon: Shield },
-    { id: 'notifications', label: t.settings.menuNotifications, icon: Bell },
+    { id: 'notifications', label: isPrimaryCreator ? 'Avisos privados del creador' : t.settings.menuNotifications, icon: Bell },
     { id: 'terms', label: t.settings.menuTerms, icon: FileText },
     { id: 'help', label: t.settings.menuHelp, icon: HelpCircle },
     { id: 'delete', label: t.settings.menuDelete, icon: Trash2 },
@@ -746,6 +784,22 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
 
         {section === 'notifications' && (
           <div className="space-y-4">
+            {isPrimaryCreator && (
+              <div className="rounded-xl border border-red-500/30 bg-red-950/20 p-3.5 space-y-2">
+                <p className="text-sm font-semibold text-white">Avisos privados del creador</p>
+                <p className="text-xs text-zinc-300 leading-relaxed">
+                  Recibe una notificación cuando un video de los participantes entre en la cola. Solo esta cuenta recibe estos avisos.
+                </p>
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={() => void handleEnableCreatorPush()}
+                  className="w-full min-h-[44px] rounded-xl bg-red-600 text-white text-xs font-semibold disabled:opacity-50"
+                >
+                  {busy ? 'Activando…' : 'Activar avisos privados'}
+                </button>
+              </div>
+            )}
             <label className="flex items-center justify-between gap-3 rounded-xl bg-zinc-900 border border-zinc-800 p-3.5">
               <span className="text-sm text-zinc-200">{t.settings.notifAlertsToggle}</span>
               <input

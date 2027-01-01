@@ -98,6 +98,7 @@ self.addEventListener('notificationclick', (event) => {
           client.postMessage({
             type: 'TELLTV_NOTIFICATION_CLICKED',
             reservationId,
+            notificationType: typeof data.type === 'string' ? data.type : 'upload_authorized',
             url: targetUrl,
           });
           if ('navigate' in client) {

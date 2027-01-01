@@ -65,11 +65,11 @@ function TellTvShell() {
   }, []);
 
   useEffect(() => {
-    return attachPushDeepLinkListeners((reservationId) => {
+    return attachPushDeepLinkListeners((reservationId, notificationType) => {
       if (reservationId) {
         setUploadTargetReservationId(reservationId);
       }
-      setActiveTab('turnos');
+      setActiveTab(notificationType === 'creator_video_queued' ? 'live' : 'turnos');
       if (window.location.pathname.startsWith('/creator')) {
         window.history.pushState({}, '', '/');
         setRoutePath('/');
