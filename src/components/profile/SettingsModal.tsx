@@ -368,12 +368,11 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
     setBusy(true);
     setMsg(null);
     try {
-      await setDoc(doc(db, 'users', firebaseUser.uid, 'private', 'info'), {
-        uid: firebaseUser.uid,
+      await updateDoc(doc(db, 'users', firebaseUser.uid, 'private', 'info'), {
         privacyPublicProfile: privacyPublic,
         notificationsEnabled: notifEnabled,
         updatedAt: serverTimestamp(),
-      }, { merge: true });
+      });
       await refreshProfile();
       setMsg({ type: 'ok', text: t.settings.preferencesUpdated });
     } catch (err) {
