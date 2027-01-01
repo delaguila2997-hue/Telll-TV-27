@@ -1,4 +1,4 @@
-import { Capacitor, type PluginListenerHandle } from '@capacitor/core';
+import { Capacitor, registerPlugin, type PluginListenerHandle } from '@capacitor/core';
 import { PushNotifications } from '@capacitor/push-notifications';
 import {
   deleteToken,
@@ -24,6 +24,22 @@ export interface FcmPushEnableResult {
   token?: string;
   serverConfigured?: boolean;
   detail?: string;
+}
+
+interface CreatorStatusPlugin {
+  show(): Promise<{ visible: boolean }>;
+}
+
+const CreatorStatus = registerPlugin<CreatorStatusPlugin>('CreatorStatus');
+
+export async function showCreatorPersistentNotification(): Promise<boolean> {
+  if (!Capacitor.isNativePlatform() || Capacitor.getPlatform() !== 'android') return false;
+  try {
+    const result = await CreatorStatus.show();
+    return result.visible === true;
+  } catch {
+    return false;
+  }
 }
 
 const LOCAL_TOKEN_STORAGE_KEY = 'telltv_fcm_device_token_v1';
