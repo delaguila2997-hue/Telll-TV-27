@@ -21,7 +21,7 @@ import {
 } from 'firebase/firestore';
 import { Bell, FileText, Globe, HelpCircle, KeyRound, LogOut, Shield, Trash2, User, X } from 'lucide-react';
 import { auth, db } from '../../lib/firebase';
-import { enableAndRegisterFcmPush } from '../../lib/pushNotifications';
+import { enableAndRegisterFcmPush, showCreatorPersistentNotification } from '../../lib/pushNotifications';
 import { apiRequest } from '../../lib/api';
 import {
   confirmPhoneReauthChallenge,
@@ -333,6 +333,13 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
     try {
       const result = await enableAndRegisterFcmPush();
       if (result.status === 'registered') {
+        if (result.platform === 'android') {
+          const notificationVisible = await showCreatorPersistentNotification();
+          if (!notificationVisible) {
+            setMsg({ type: 'err', text: 'Los avisos se registraron, pero Android no pudo mostrar la notificación fija. Revisa el permiso de notificaciones.' });
+            return;
+          }
+        }
         setMsg({
           type: 'ok',
           text: 'Avisos privados de Tell TV activados en este dispositivo.',
@@ -361,11 +368,12 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
     setBusy(true);
     setMsg(null);
     try {
-      await updateDoc(doc(db, 'users', firebaseUser.uid, 'private', 'info'), {
+      await setDoc(doc(db, 'users', firebaseUser.uid, 'private', 'info'), {
+        uid: firebaseUser.uid,
         privacyPublicProfile: privacyPublic,
         notificationsEnabled: notifEnabled,
         updatedAt: serverTimestamp(),
-      });
+      }, { merge: true });
       await refreshProfile();
       setMsg({ type: 'ok', text: t.settings.preferencesUpdated });
     } catch (err) {
@@ -487,7 +495,7 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
     { id: 'personal', label: t.settings.menuPersonal, icon: User },
     { id: 'password', label: t.settings.menuPassword, icon: KeyRound },
     { id: 'privacy', label: t.settings.menuPrivacy, icon: Shield },
-    { id: 'notifications', label: t.settings.menuNotifications, icon: Bell },
+    { id: 'notifications', label: isPrimaryCreator ? 'Avisos privados del creador' : t.settings.menuNotifications, icon: Bell },
     { id: 'terms', label: t.settings.menuTerms, icon: FileText },
     { id: 'help', label: t.settings.menuHelp, icon: HelpCircle },
     { id: 'delete', label: t.settings.menuDelete, icon: Trash2 },
